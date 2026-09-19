@@ -1,0 +1,136 @@
+import Button from '../components/Button';
+import SectionLabel from '../components/SectionLabel';
+
+function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative flex min-h-screen items-center overflow-hidden px-5 pt-24 sm:px-8 lg:px-10"
+    >
+      {/* Background grid */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, white 1px, transparent 1px),
+            linear-gradient(to bottom, white 1px, transparent 1px)
+          `,
+          backgroundSize: '64px 64px',
+        }}
+      />
+
+      {/* Accent glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.04] blur-[120px]" />
+
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        {/* Main content */}
+        <div>
+          <SectionLabel>AI Engineer / Full-Stack Developer</SectionLabel>
+
+          <h1 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+            I build
+            <span className="block text-white/35">
+              intelligent systems
+            </span>
+            <span className="block text-[#00d9ff]">
+              for the real world.
+            </span>
+          </h1>
+
+          <p className="mt-8 max-w-xl text-base leading-7 text-white/50 sm:text-lg">
+            AI applications, intelligent interfaces, and production-ready
+            software built across machine learning, LLMs, RAG, and modern
+            full-stack technologies.
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button href="#projects">
+              Explore Projects
+            </Button>
+
+            <Button href="#contact" variant="secondary">
+              Let's Connect
+            </Button>
+          </div>
+        </div>
+
+        {/* System panel */}
+        <div className="relative mx-auto w-full max-w-md lg:ml-auto">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-sm sm:p-6">
+            {/* Panel header */}
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/35">
+                  System Interface
+                </p>
+
+                <p className="mt-1 text-sm text-white/75">
+                  AI_CORE_01
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_12px_#00d9ff]" />
+                <span className="text-[10px] uppercase tracking-widest text-[#00d9ff]">
+                  Online
+                </span>
+              </div>
+            </div>
+
+            {/* Visualization placeholder */}
+            <div className="relative my-6 flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707]">
+              <div className="absolute h-40 w-40 rounded-full border border-[#00d9ff]/20" />
+              <div className="absolute h-28 w-28 rounded-full border border-[#00d9ff]/25" />
+              <div className="absolute h-16 w-16 rounded-full border border-[#00d9ff]/35" />
+
+              <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#00d9ff] shadow-[0_0_20px_#00d9ff]" />
+              </div>
+
+              {/* Data points */}
+              <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+              <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+              <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+              <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+            </div>
+
+            {/* Metrics */}
+            <div className="grid grid-cols-3 gap-2">
+              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                <p className="text-[9px] uppercase tracking-widest text-white/30">
+                  MODELS
+                </p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  ML / LLM
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                <p className="text-[9px] uppercase tracking-widest text-white/30">
+                  SYSTEMS
+                </p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  RAG / API
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                <p className="text-[9px] uppercase tracking-widest text-white/30">
+                  STACK
+                </p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  Python
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Decorative corner */}
+          <div className="absolute -bottom-3 -right-3 -z-10 h-24 w-24 rounded-full bg-[#00d9ff]/10 blur-2xl" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Hero;

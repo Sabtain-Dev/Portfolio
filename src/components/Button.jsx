@@ -1,0 +1,26 @@
+function Button({
+  children,
+  href,
+  variant = 'primary',
+}) {
+  const baseClasses =
+    'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300';
+
+  const variants = {
+    primary:
+      'bg-[#00d9ff] text-black hover:scale-[1.03] hover:bg-[#33e2ff]',
+    secondary:
+      'border border-white/10 bg-white/[0.02] text-white hover:border-white/20 hover:bg-white/[0.05]',
+  };
+
+  return (
+    <a
+      href={href}
+      className={`${baseClasses} ${variants[variant]}`}
+    >
+      {children}
+    </a>
+  );
+}
+
+export default Button;

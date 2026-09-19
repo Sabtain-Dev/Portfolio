@@ -1,11 +1,22 @@
-const App = () => {
+import Navbar from './components/Navbar';
+import Hero from './sections/Hero';
+import About from './sections/About';
+import Projects from './sections/Projects';
+import Contact from './sections/Contact';
+
+function App() {
   return (
-    <main>
-      <div>
-        <h1>Welcome to My 3d Portfolio!!</h1>
-      </div>
-    </main>
+    <div className="min-h-screen overflow-x-hidden bg-[#050505] text-white">
+      <Navbar />
+
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
+    </div>
   );
-};
+}
 
 export default App;
