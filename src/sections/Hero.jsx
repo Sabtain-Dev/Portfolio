@@ -1,5 +1,6 @@
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
+import ThreeDemo from '../three/Threedemo';
 
 function Hero() {
   return (
@@ -78,20 +79,24 @@ function Hero() {
             </div>
 
             {/* Visualization placeholder */}
-            <div className="relative my-6 flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707]">
-              <div className="absolute h-40 w-40 rounded-full border border-[#00d9ff]/20" />
-              <div className="absolute h-28 w-28 rounded-full border border-[#00d9ff]/25" />
-              <div className="absolute h-16 w-16 rounded-full border border-[#00d9ff]/35" />
+            <div className="relative my-6 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707]">
+              <ThreeDemo />
 
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#00d9ff] shadow-[0_0_20px_#00d9ff]" />
+              <div className="absolute inset-0">
+                <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/20" />
+                <div className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/25" />
+                <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/35" />
+
+                <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#00d9ff] shadow-[0_0_20px_#00d9ff]" />
+                </div>
+
+                {/* Data points */}
+                <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
               </div>
-
-              {/* Data points */}
-              <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-              <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-              <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-              <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
             </div>
 
             {/* Metrics */}
