@@ -1,10 +1,76 @@
+// src/sections/Hero.jsx
+
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
 import ThreeDemo from '../three/Threedemo';
 
 function Hero() {
+  const heroRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const timeline = gsap.timeline({
+        defaults: {
+          ease: 'power3.out',
+        },
+      });
+
+      timeline
+        .from('.hero-label', {
+          opacity: 0,
+          y: 20,
+          duration: 0.6,
+        })
+        .from(
+          '.hero-title',
+          {
+            opacity: 0,
+            y: 45,
+            duration: 0.9,
+          },
+          '-=0.3'
+        )
+        .from(
+          '.hero-description',
+          {
+            opacity: 0,
+            y: 25,
+            duration: 0.7,
+          },
+          '-=0.45'
+        )
+        .from(
+          '.hero-actions',
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+          },
+          '-=0.35'
+        )
+        .from(
+          '.hero-panel',
+          {
+            opacity: 0,
+            y: 35,
+            scale: 0.97,
+            duration: 0.9,
+          },
+          '-=0.45'
+        );
+    },
+    {
+      scope: heroRef,
+    }
+  );
+
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden px-5 pt-24 sm:px-8 lg:px-10"
     >
@@ -26,9 +92,13 @@ function Hero() {
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         {/* Main content */}
         <div>
-          <SectionLabel>AI Engineer / Full-Stack Developer</SectionLabel>
+          <div className="hero-label">
+            <SectionLabel>
+              AI Engineer / Full-Stack Developer
+            </SectionLabel>
+          </div>
 
-          <h1 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
             I build
             <span className="block text-white/35">
               intelligent systems
@@ -38,13 +108,13 @@ function Hero() {
             </span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-base leading-7 text-white/50 sm:text-lg">
+          <p className="hero-description mt-8 max-w-xl text-base leading-7 text-white/50 sm:text-lg">
             AI applications, intelligent interfaces, and production-ready
             software built across machine learning, LLMs, RAG, and modern
             full-stack technologies.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href="#projects">
               Explore Projects
             </Button>
@@ -56,7 +126,7 @@ function Hero() {
         </div>
 
         {/* System panel */}
-        <div className="relative mx-auto w-full max-w-md lg:ml-auto">
+        <div className="hero-panel relative mx-auto w-full max-w-md lg:ml-auto">
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-sm sm:p-6">
             {/* Panel header */}
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
@@ -72,19 +142,22 @@ function Hero() {
 
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_12px_#00d9ff]" />
+
                 <span className="text-[10px] uppercase tracking-widest text-[#00d9ff]">
                   Online
                 </span>
               </div>
             </div>
 
-            {/* Visualization placeholder */}
+            {/* 3D visualization */}
             <div className="relative my-6 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707]">
               <ThreeDemo />
 
               <div className="absolute inset-0">
                 <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/20" />
+
                 <div className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/25" />
+
                 <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/35" />
 
                 <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
@@ -93,8 +166,11 @@ function Hero() {
 
                 {/* Data points */}
                 <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+
                 <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+
                 <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+
                 <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
               </div>
             </div>
@@ -105,6 +181,7 @@ function Hero() {
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   MODELS
                 </p>
+
                 <p className="mt-2 text-sm font-semibold text-white">
                   ML / LLM
                 </p>
@@ -114,6 +191,7 @@ function Hero() {
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   SYSTEMS
                 </p>
+
                 <p className="mt-2 text-sm font-semibold text-white">
                   RAG / API
                 </p>
@@ -123,6 +201,7 @@ function Hero() {
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   STACK
                 </p>
+
                 <p className="mt-2 text-sm font-semibold text-white">
                   Python
                 </p>
