@@ -2,71 +2,114 @@
 
 import { useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
 import ThreeDemo from '../three/Threedemo';
 
+gsap.registerPlugin(ScrollTrigger);
+
 function Hero() {
   const heroRef = useRef(null);
 
   useGSAP(
-    () => {
-      const timeline = gsap.timeline({
-        defaults: {
-          ease: 'power3.out',
-        },
-      });
+  () => {
+    const timeline = gsap.timeline({
+      defaults: {
+        ease: 'power3.out',
+      },
+    });
 
-      timeline
-        .from('.hero-label', {
+    timeline
+      .from('.hero-label', {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+      })
+      .from(
+        '.hero-title',
+        {
+          opacity: 0,
+          y: 45,
+          duration: 0.9,
+        },
+        '-=0.3'
+      )
+      .from(
+        '.hero-description',
+        {
+          opacity: 0,
+          y: 25,
+          duration: 0.7,
+        },
+        '-=0.45'
+      )
+      .from(
+        '.hero-actions',
+        {
           opacity: 0,
           y: 20,
           duration: 0.6,
-        })
-        .from(
-          '.hero-title',
-          {
-            opacity: 0,
-            y: 45,
-            duration: 0.9,
-          },
-          '-=0.3'
-        )
-        .from(
-          '.hero-description',
-          {
-            opacity: 0,
-            y: 25,
-            duration: 0.7,
-          },
-          '-=0.45'
-        )
-        .from(
-          '.hero-actions',
-          {
-            opacity: 0,
-            y: 20,
-            duration: 0.6,
-          },
-          '-=0.35'
-        )
-        .from(
-          '.hero-panel',
-          {
-            opacity: 0,
-            y: 35,
-            scale: 0.97,
-            duration: 0.9,
-          },
-          '-=0.45'
-        );
-    },
-    {
-      scope: heroRef,
-    }
-  );
+        },
+        '-=0.35'
+      )
+      .from(
+        '.hero-panel',
+        {
+          opacity: 0,
+          y: 35,
+          scale: 0.97,
+          duration: 0.9,
+        },
+        '-=0.45'
+      );
+
+    gsap.to('.hero-grid', {
+      yPercent: 12,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroRef.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    gsap.to('.hero-glow', {
+      y: 120,
+      scale: 1.25,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroRef.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    gsap.fromTo(
+      '.hero-title, .hero-description, .hero-actions',
+      { y: 0, opacity: 1 },
+      {
+        y: -40,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: '70% top',
+          scrub: true,
+        },
+      }
+    );
+  },
+  {
+    scope: heroRef,
+  }
+);
 
   return (
     <section
@@ -76,7 +119,7 @@ function Hero() {
     >
       {/* Background grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        className="hero-grid pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage: `
             linear-gradient(to right, white 1px, transparent 1px),
@@ -87,7 +130,7 @@ function Hero() {
       />
 
       {/* Accent glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.04] blur-[120px]" />
+      <div className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.04] blur-[120px]" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         {/* Main content */}
