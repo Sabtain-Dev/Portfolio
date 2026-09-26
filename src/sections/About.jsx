@@ -2,13 +2,45 @@
 
 import SectionLabel from '../components/SectionLabel';
 import Reveal from '../components/Reveal';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function About() {
+  const aboutRef = useRef(null);
+
+  useGSAP(
+    () => {
+      gsap.fromTo(
+        '.about-content',
+        {
+          y: 40,
+        },
+        {
+          y: -20,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: aboutRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    },
+    {
+      scope: aboutRef,
+    }
+  );
+
   return (
     <section
+      ref={aboutRef}
       id="about"
-      className="border-t border-white/[0.06] px-5 py-28 sm:px-8 lg:px-10"
-    >
+      className="border-t border-white/[0.06] px-5 py-28 sm:px-8 lg:px-10">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
         <div>
           <Reveal>
@@ -22,7 +54,7 @@ function About() {
           </Reveal>
         </div>
 
-        <div className="max-w-2xl">
+        <div className="about-content max-w-2xl">
           <Reveal delay={0.15}>
             <p className="text-lg leading-8 text-white/55">
               I work across machine learning, natural language processing,
@@ -39,6 +71,17 @@ function About() {
           </Reveal>
         </div>
       </div>
+      <div
+        className="
+          pointer-events-none
+          absolute bottom-0 left-1/2
+          h-24 w-px
+          -translate-x-1/2
+          bg-gradient-to-b
+          from-[#00d9ff]/20
+          to-transparent
+        "
+      />
     </section>
   );
 }

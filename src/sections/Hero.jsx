@@ -24,14 +24,14 @@ function Hero() {
 
     timeline
       .from('.hero-label', {
-        opacity: 0,
+        opacity: 100,
         y: 20,
         duration: 0.6,
       })
       .from(
         '.hero-title',
         {
-          opacity: 0,
+          opacity: 100,
           y: 45,
           duration: 0.9,
         },
@@ -40,7 +40,7 @@ function Hero() {
       .from(
         '.hero-description',
         {
-          opacity: 0,
+          opacity: 100,
           y: 25,
           duration: 0.7,
         },
@@ -49,7 +49,7 @@ function Hero() {
       .from(
         '.hero-actions',
         {
-          opacity: 0,
+          opacity: 100,
           y: 20,
           duration: 0.6,
         },
@@ -58,7 +58,7 @@ function Hero() {
       .from(
         '.hero-panel',
         {
-          opacity: 0,
+          opacity: 100,
           y: 35,
           scale: 0.97,
           duration: 0.9,
@@ -92,7 +92,7 @@ function Hero() {
 
     gsap.fromTo(
       '.hero-title, .hero-description, .hero-actions',
-      { y: 0, opacity: 1 },
+      { y: 0, opacity: 0 },
       {
         y: -40,
         opacity: 0,

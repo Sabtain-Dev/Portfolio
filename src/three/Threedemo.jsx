@@ -1,4 +1,4 @@
-// src/three/ThreeDemo.jsx
+// src/three/Threedemo.jsx
 
 import { Canvas } from '@react-three/fiber';
 import AIScene from './AIScene';

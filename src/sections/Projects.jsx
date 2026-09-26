@@ -60,14 +60,23 @@ function Projects() {
               y={30}
             >
               <article
-                className="
-                  group grid gap-6 py-8
+                className="group relative grid gap-6 py-8
                   transition-all duration-300
                   hover:px-3
                   md:grid-cols-[80px_1fr_1fr]
                   md:items-center
                 "
               >
+                <div
+                  className="
+                    pointer-events-none
+                    absolute left-0 top-1/2
+                    h-px w-0
+                    bg-[#00d9ff]
+                    transition-all duration-500
+                    group-hover:w-16
+                  "
+                />
                 <span className="font-mono text-xs text-[#00d9ff]/70 transition-transform duration-300 group-hover:translate-x-1">
                   {project.number}
                 </span>
