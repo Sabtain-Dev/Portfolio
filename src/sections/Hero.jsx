@@ -92,7 +92,7 @@ function Hero() {
 
     gsap.fromTo(
       '.hero-title, .hero-description, .hero-actions',
-      { y: 0, opacity: 0 },
+      { y: 0, opacity: 100 },
       {
         y: -40,
         opacity: 0,
