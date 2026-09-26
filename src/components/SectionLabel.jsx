@@ -1,3 +1,5 @@
+//src/components/SectionLabel.jsx
+
 function SectionLabel({ children }) {
   return (
     <div className="mb-5 flex items-center gap-3">

@@ -1,3 +1,5 @@
+//src/components/Navbar.jsx
+
 import { useState } from 'react';
 
 function Navbar() {
@@ -17,7 +19,7 @@ function Navbar() {
           href="#home"
           className="text-lg font-bold tracking-tight text-white"
         >
-          MSK<span className="text-[#00d9ff]">.</span>
+          Muhammad Sabtain Khan<span className="text-[#00d9ff]">.</span>
         </a>
 
         {/* Desktop navigation */}
