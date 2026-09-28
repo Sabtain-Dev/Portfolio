@@ -6,7 +6,7 @@ function Button({
   variant = 'primary',
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300';
+    'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]';
 
   const variants = {
     primary:
