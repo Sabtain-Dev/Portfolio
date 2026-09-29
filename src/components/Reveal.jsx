@@ -1,4 +1,4 @@
-//src/components/Reveal.jsx
+// src/components/Reveal.jsx
 
 import { useRef } from 'react';
 import gsap from 'gsap';
@@ -18,6 +18,19 @@ function Reveal({
 
   useGSAP(
     () => {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      if (prefersReducedMotion) {
+        gsap.set(ref.current, {
+          opacity: 1,
+          y: 0,
+        });
+
+        return;
+      }
+
       gsap.fromTo(
         ref.current,
         {
