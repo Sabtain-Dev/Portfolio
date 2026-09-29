@@ -43,18 +43,18 @@ function About() {
     <section
       ref={aboutRef}
       id="about"
-      className="relative border-t border-white/[0.06] px-5 py-28 sm:px-8 lg:px-10"
+      className="relative border-t border-white/[0.06] px-4 py-20 sm:px-8 sm:py-28 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
         {/* ABOUT INTRO */}
-        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+        <div className="grid gap-10 sm:gap-12 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
             <Reveal>
               <SectionLabel>About</SectionLabel>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <h2 className="mt-6 max-w-md text-4xl font-semibold tracking-tight sm:text-5xl">
+              <h2 className="mt-5 max-w-md text-3xl font-semibold tracking-tight min-[375px]:text-4xl sm:mt-6 sm:text-5xl">
                 From intelligent models to usable products.
               </h2>
             </Reveal>
@@ -62,7 +62,7 @@ function About() {
 
           <div className="about-content max-w-2xl">
             <Reveal delay={0.15}>
-              <p className="text-lg leading-8 text-white/55">
+              <p className="mt-5 text-base leading-7 text-white/55 sm:text-lg sm:leading-8">
                 I work across machine learning, natural language processing,
                 generative AI, and full-stack development to turn technical
                 ideas into practical software.
@@ -70,14 +70,14 @@ function About() {
             </Reveal>
 
             <Reveal delay={0.25}>
-              <p className="mt-6 text-lg leading-8 text-white/55">
+              <p className="mt-5 text-base leading-7 text-white/55 sm:text-lg sm:leading-8">
                 My work focuses on building systems that connect models,
                 APIs, data, interfaces, and deployment into complete products.
               </p>
             </Reveal>
 
             <Reveal delay={0.35}>
-              <p className="mt-6 text-lg leading-8 text-white/55">
+              <p className="mt-5 text-base leading-7 text-white/55 sm:text-lg sm:leading-8">
                 From fine-tuned speech recognition and multimodal detection
                 pipelines to production-oriented RAG applications, I focus on
                 turning AI capabilities into usable systems.
@@ -87,7 +87,7 @@ function About() {
         </div>
 
         {/* SKILLS */}
-        <div className="mt-28">
+        <div className="mt-20 sm:mt-28">
           <Reveal>
             <SectionLabel>Technical Stack</SectionLabel>
           </Reveal>
@@ -95,7 +95,7 @@ function About() {
           <div className="mt-10 grid border-t border-white/10 md:grid-cols-2">
             {skills.map((skillGroup) => (
               <Reveal key={skillGroup.category}>
-                <div className="border-b border-white/10 p-6 md:p-8">
+                <div className="border-b border-white/10 p-5 sm:p-6 md:p-8">
                   <h3 className="font-mono text-xs tracking-[0.18em] text-[#00d9ff]/70">
                     {skillGroup.category}
                   </h3>
@@ -104,7 +104,7 @@ function About() {
                     {skillGroup.items.map((skill) => (
                       <span
                         key={skill}
-                        className="border border-white/10 bg-white/[0.02] px-3 py-2 font-mono text-xs text-white/55 transition-colors hover:border-[#00d9ff]/30 hover:text-[#00d9ff]"
+                        className="border border-white/10 bg-white/[0.02] px-2.5 py-2 font-mono text-[11px] text-white/55 transition-colors hover:border-[#00d9ff]/30 hover:text-[#00d9ff] sm:px-3 sm:text-xs"
                       >
                         {skill}
                       </span>

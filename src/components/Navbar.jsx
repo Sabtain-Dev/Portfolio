@@ -60,7 +60,7 @@ function Navbar() {
         <a
           href="#home"
           onClick={handleNavigation}
-          className="text-lg font-bold tracking-tight text-white"
+          className="max-w-[220px] truncate text-base font-bold tracking-tight text-white sm:max-w-none sm:text-lg"
         >
           Muhammad Sabtain Khan
           <span className="text-[#00d9ff]">.</span>

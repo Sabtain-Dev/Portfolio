@@ -1,3 +1,5 @@
+//arc/sections/Projects.jsx
+
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -75,7 +77,7 @@ function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="border-t border-white/[0.06] px-5 py-28 sm:px-8 lg:px-10"
+      className="border-t border-white/[0.06] px-4 py-20 sm:px-8 sm:py-28 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
         <Reveal>
@@ -84,16 +86,16 @@ function Projects() {
 
         <Reveal delay={0.1}>
           <div className="mt-8 max-w-3xl">
-            <h2 className="max-w-2xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-white min-[375px]:text-4xl sm:text-5xl">
               Systems built around real problems.
             </h2>
           </div>
         </Reveal>
 
-        <div className="mt-16 border-t border-white/10">
+        <div className="mt-12 border-t border-white/10 sm:mt-16">
           {projects.map((project) => (
             <Reveal key={project.id}>
-              <article className="project-row group border-b border-white/10 py-8 md:py-10">
+              <article className="project-row group border-b border-white/10 py-7 sm:py-8 md:py-10">
                 <div className="grid gap-6 md:grid-cols-[80px_1fr_auto] md:items-start md:pl-0">
                   <div className="project-number font-mono text-sm text-white/30 md:pl-0">
                     {project.id}
@@ -104,11 +106,11 @@ function Projects() {
                       {project.category}
                     </div>
 
-                    <h3 className="project-title text-2xl font-medium tracking-tight text-white md:text-4xl">
+                    <h3 className="project-title text-xl font-medium tracking-tight text-white min-[375px]:text-2xl md:text-4xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-4 max-w-2xl text-sm leading-7 text-white/50 md:text-base">
+                    <p className="mt-4 max-w-2xl text-sm leading-7 text-white/50 sm:text-base">
                       {project.description}
                     </p>
 
@@ -140,7 +142,7 @@ function Projects() {
                           href={project.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-white/50 transition-colors hover:text-white"
+                          className="inline-flex min-h-10 items-center text-white/50 transition-colors hover:text-white"
                         >
                           GitHub
                         </a>
@@ -151,7 +153,7 @@ function Projects() {
                           href={project.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-white/50 transition-colors hover:text-white"
+                          className="inline-flex min-h-10 items-center text-white/50 transition-colors hover:text-white"
                         >
                           Live Demo
                         </a>
@@ -162,7 +164,7 @@ function Projects() {
                           href={project.model}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-white/50 transition-colors hover:text-white"
+                          className="inline-flex min-h-10 items-center text-white/50 transition-colors hover:text-white"
                         >
                           Model
                         </a>
@@ -173,7 +175,7 @@ function Projects() {
                           href={project.space}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-white/50 transition-colors hover:text-white"
+                          className="inline-flex min-h-10 items-center text-white/50 transition-colors hover:text-white"
                         >
                           HF Space
                         </a>
@@ -184,7 +186,7 @@ function Projects() {
                           href={project.video}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-white/50 transition-colors hover:text-white"
+                          className="inline-flex min-h-10 items-center text-white/50 transition-colors hover:text-white"
                         >
                           Video
                         </a>

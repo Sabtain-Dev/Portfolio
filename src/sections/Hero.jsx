@@ -92,7 +92,7 @@ function Hero() {
 
     gsap.fromTo(
       '.hero-title, .hero-description, .hero-actions',
-      { y: 0, opacity: 100 },
+      { y: 0, opacity: 1 },
       {
         y: -40,
         opacity: 0,
@@ -115,7 +115,7 @@ function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pt-24 sm:px-8 lg:px-10"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pt-24 sm:px-8 lg:px-10"
     >
       {/* Background grid */}
       <div
@@ -132,7 +132,7 @@ function Hero() {
       {/* Accent glow */}
       <div className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.04] blur-[120px]" />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 py-16 sm:gap-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         {/* Main content */}
         <div>
           <div className="hero-label">
@@ -141,7 +141,7 @@ function Hero() {
             </SectionLabel>
           </div>
 
-          <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          <h1 className="hero-title max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white min-[375px]:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem]">
             I build
             <span className="block text-white/35">
               intelligent systems
@@ -151,13 +151,13 @@ function Hero() {
             </span>
           </h1>
 
-          <p className="hero-description mt-8 max-w-xl text-base leading-7 text-white/50 sm:text-lg">
+          <p className="hero-description mt-6 max-w-xl text-sm leading-7 text-white/50 sm:mt-8 sm:text-lg">
             AI applications, intelligent interfaces, and production-ready
             software built across machine learning, LLMs, RAG, and modern
             full-stack technologies.
           </p>
 
-          <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="hero-actions mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
             <Button href="#projects">
               Explore Projects
             </Button>
@@ -169,8 +169,8 @@ function Hero() {
         </div>
 
         {/* System panel */}
-        <div className="hero-panel relative mx-auto w-full max-w-md lg:ml-auto">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-sm sm:p-6">
+        <div className="hero-panel relative mx-auto w-full max-w-sm sm:max-w-md lg:ml-auto">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-4 backdrop-blur-sm sm:p-6">
             {/* Panel header */}
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div>
@@ -193,7 +193,7 @@ function Hero() {
             </div>
 
             {/* 3D visualization */}
-            <div className="relative my-6 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707]">
+            <div className="relative my-5 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707] sm:my-6">
               <ThreeDemo />
 
               <div className="absolute inset-0">
@@ -220,12 +220,12 @@ function Hero() {
 
             {/* Metrics */}
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 sm:p-3">
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   MODELS
                 </p>
 
-                <p className="mt-2 text-sm font-semibold text-white">
+                <p className="mt-2 text-xs font-semibold text-white sm:text-sm">
                   ML / LLM
                 </p>
               </div>
