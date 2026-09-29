@@ -13,7 +13,7 @@ function ThreeDemo() {
           near: 0.1,
           far: 100,
         }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
       >
         <AIScene />
       </Canvas>

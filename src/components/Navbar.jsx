@@ -14,39 +14,60 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.href.slice(1)))
-      .filter(Boolean);
+      const sections = links
+        .map((link) => document.getElementById(link.href.slice(1)))
+        .filter(Boolean);
 
-    const updateActiveSection = () => {
-      const viewportAnchor = window.innerHeight * 0.38;
-      let closestSectionId = sections[0]?.id ?? 'home';
-      let closestDistance = Number.POSITIVE_INFINITY;
+      let animationFrameId = null;
 
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        const sectionCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(sectionCenter - viewportAnchor);
-
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestSectionId = section.id;
+      const updateActiveSection = () => {
+        if (animationFrameId !== null) {
+          return;
         }
+
+        animationFrameId = window.requestAnimationFrame(() => {
+          const viewportAnchor = window.innerHeight * 0.38;
+          let closestSectionId = sections[0]?.id ?? 'home';
+          let closestDistance = Number.POSITIVE_INFINITY;
+
+          sections.forEach((section) => {
+            const rect = section.getBoundingClientRect();
+            const sectionCenter = rect.top + rect.height / 2;
+            const distance = Math.abs(sectionCenter - viewportAnchor);
+
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              closestSectionId = section.id;
+            }
+          });
+
+          setActiveSection((previousSection) =>
+            previousSection === closestSectionId
+              ? previousSection
+              : closestSectionId
+          );
+
+          animationFrameId = null;
+        });
+      };
+
+      updateActiveSection();
+
+      window.addEventListener('scroll', updateActiveSection, {
+        passive: true,
       });
 
-      setActiveSection(closestSectionId);
-    };
+      window.addEventListener('resize', updateActiveSection);
 
-    updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection);
+      return () => {
+        window.removeEventListener('scroll', updateActiveSection);
+        window.removeEventListener('resize', updateActiveSection);
 
-    return () => {
-      window.removeEventListener('scroll', updateActiveSection);
-      window.removeEventListener('resize', updateActiveSection);
-    };
-  }, []);
-
+        if (animationFrameId !== null) {
+          window.cancelAnimationFrame(animationFrameId);
+        }
+      };
+    }, []);
   const handleNavigation = () => {
     setIsOpen(false);
   };

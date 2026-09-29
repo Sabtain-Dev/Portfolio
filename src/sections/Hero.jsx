@@ -7,7 +7,9 @@ import { useGSAP } from '@gsap/react';
 
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
-import ThreeDemo from '../three/Threedemo';
+import { lazy, Suspense } from 'react';
+
+const ThreeDemo = lazy(() => import('../three/Threedemo'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -194,7 +196,18 @@ function Hero() {
 
             {/* 3D visualization */}
             <div className="relative my-5 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707] sm:my-6">
-              <ThreeDemo />
+              <Suspense
+                fallback={
+                  <div
+                    className="flex aspect-square w-full items-center justify-center"
+                    aria-label="Loading 3D system visualization"
+                  >
+                    <div className="h-8 w-8 animate-spin rounded-full border border-white/10 border-t-[#00d9ff]" />
+                  </div>
+                }
+              >
+                <ThreeDemo />
+              </Suspense>
 
               <div className="absolute inset-0">
                 <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/20" />
