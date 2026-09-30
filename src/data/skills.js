@@ -1,3 +1,5 @@
+//src/data/skills.js
+
 const skills = [
   {
     category: 'AI / MACHINE LEARNING',

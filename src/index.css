@@ -14,7 +14,8 @@
   --accent: #00d9ff;
   --accent-soft: rgba(0, 217, 255, 0.12);
 
-  --border: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.14);
 
   font-family:
     Inter,
@@ -45,7 +46,23 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--background);
+  background:
+    radial-gradient(
+      circle at 75% 15%,
+      rgba(0, 217, 255, 0.025),
+      transparent 28rem
+    ),
+    var(--background);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 }
 
 a {
@@ -67,13 +84,11 @@ button {
   color: #000;
 }
 
-/* Responsive safety */
 html,
 body {
   overflow-x: hidden;
 }
 
-/* Prevent oversized text from causing horizontal overflow */
 h1,
 h2,
 h3,
@@ -81,26 +96,67 @@ p {
   overflow-wrap: break-word;
 }
 
-/* Better touch behavior for interactive elements */
 button,
 a {
   touch-action: manipulation;
 }
 
-/* Keep the 3D canvas contained inside its responsive panel */
 canvas {
   display: block;
   max-width: 100%;
 }
 
+/* Shared visual language */
+
+.section-surface {
+  position: relative;
+}
+
+.section-surface::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(90vw, 1100px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.09),
+    transparent
+  );
+}
+
+.glow-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 217, 255, 0.55),
+    transparent
+  );
+}
+
+/* Hero */
+
+.hero-grid {
+  will-change: transform;
+}
+
+.hero-orb {
+  will-change: transform, opacity;
+}
+
 /* Small-screen adjustments */
+
 @media (max-width: 374px) {
   .hero-grid {
     background-size: 48px 48px !important;
   }
 }
 
-/* Respect users who prefer reduced motion */
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -110,5 +166,8 @@ canvas {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

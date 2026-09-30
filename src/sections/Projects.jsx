@@ -1,4 +1,4 @@
-//arc/sections/Projects.jsx
+//src/sections/Projects.jsx
 
 import { useRef } from 'react';
 import gsap from 'gsap';

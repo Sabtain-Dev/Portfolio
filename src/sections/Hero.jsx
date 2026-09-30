@@ -1,117 +1,152 @@
-// src/sections/Hero.jsx
+//src/sections/Hero.jsx
 
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
-import { lazy, Suspense } from 'react';
 
 const ThreeDemo = lazy(() => import('../three/Threedemo'));
 
 gsap.registerPlugin(ScrollTrigger);
 
+const capabilityItems = [
+  {
+    label: 'AI / ML',
+    detail: 'Models & evaluation',
+    position: 'left-[4%] top-[18%]',
+  },
+  {
+    label: 'RAG',
+    detail: 'Knowledge systems',
+    position: 'right-[4%] top-[26%]',
+  },
+  {
+    label: 'LLM',
+    detail: 'Application layer',
+    position: 'right-[1%] bottom-[25%]',
+  },
+  {
+    label: 'API',
+    detail: 'Production backend',
+    position: 'left-[2%] bottom-[18%]',
+  },
+];
+
 function Hero() {
   const heroRef = useRef(null);
 
   useGSAP(
-  () => {
-    const timeline = gsap.timeline({
-      defaults: {
-        ease: 'power3.out',
-      },
-    });
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
 
-    timeline
-      .from('.hero-label', {
-        opacity: 100,
-        y: 20,
-        duration: 0.6,
-      })
-      .from(
-        '.hero-title',
-        {
-          opacity: 100,
-          y: 45,
-          duration: 0.9,
-        },
-        '-=0.3'
-      )
-      .from(
-        '.hero-description',
-        {
-          opacity: 100,
-          y: 25,
-          duration: 0.7,
-        },
-        '-=0.45'
-      )
-      .from(
-        '.hero-actions',
-        {
-          opacity: 100,
-          y: 20,
-          duration: 0.6,
-        },
-        '-=0.35'
-      )
-      .from(
-        '.hero-panel',
-        {
-          opacity: 100,
-          y: 35,
-          scale: 0.97,
-          duration: 0.9,
-        },
-        '-=0.45'
-      );
+      if (prefersReducedMotion) {
+        gsap.set(
+          '.hero-label, .hero-title, .hero-description, .hero-actions, .hero-visual',
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+          }
+        );
 
-    gsap.to('.hero-grid', {
-      yPercent: 12,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
+        return;
+      }
 
-    gsap.to('.hero-glow', {
-      y: 120,
-      scale: 1.25,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
+      const timeline = gsap.timeline({
+        defaults: {
+          ease: 'power3.out',
+        },
+      });
 
-    gsap.fromTo(
-      '.hero-title, .hero-description, .hero-actions',
-      { y: 0, opacity: 1 },
-      {
-        y: -40,
+      timeline
+        .from('.hero-label', {
+          opacity: 0,
+          y: 18,
+          duration: 0.55,
+        })
+        .from(
+          '.hero-title',
+          {
+            opacity: 0,
+            y: 42,
+            duration: 0.85,
+          },
+          '-=0.25'
+        )
+        .from(
+          '.hero-description',
+          {
+            opacity: 0,
+            y: 22,
+            duration: 0.65,
+          },
+          '-=0.4'
+        )
+        .from(
+          '.hero-actions',
+          {
+            opacity: 0,
+            y: 18,
+            duration: 0.55,
+          },
+          '-=0.35'
+        )
+        .from(
+          '.hero-visual',
+          {
+            opacity: 0,
+            y: 30,
+            scale: 0.96,
+            duration: 0.85,
+          },
+          '-=0.5'
+        );
+
+      gsap.to('.hero-grid', {
+        yPercent: 10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      gsap.to('.hero-orb', {
+        y: 100,
+        scale: 1.2,
         opacity: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '70% top',
+          end: 'bottom top',
           scrub: true,
         },
-      }
-    );
-  },
-  {
-    scope: heroRef,
-  }
-);
+      });
+
+      gsap.to('.hero-copy', {
+        y: -45,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: '65% top',
+          scrub: true,
+        },
+      });
+    },
+    {
+      scope: heroRef,
+    }
+  );
 
   return (
     <section
@@ -119,7 +154,7 @@ function Hero() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden px-4 pt-24 sm:px-8 lg:px-10"
     >
-      {/* Background grid */}
+      {/* Background spatial field */}
       <div
         className="hero-grid pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
@@ -127,147 +162,126 @@ function Hero() {
             linear-gradient(to right, white 1px, transparent 1px),
             linear-gradient(to bottom, white 1px, transparent 1px)
           `,
-          backgroundSize: '64px 64px',
+          backgroundSize: '72px 72px',
         }}
       />
 
-      {/* Accent glow */}
-      <div className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.04] blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_45%,rgba(0,217,255,0.08),transparent_28%),radial-gradient(circle_at_20%_70%,rgba(0,217,255,0.035),transparent_30%)]" />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 py-16 sm:gap-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        {/* Main content */}
-        <div>
+      <div className="hero-orb pointer-events-none absolute left-[68%] top-[48%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.035] blur-[130px]" />
+
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-16 py-16 sm:gap-20 sm:py-20 lg:grid-cols-[1fr_0.92fr] lg:gap-16">
+        {/* Hero copy */}
+        <div className="hero-copy relative z-10">
           <div className="hero-label">
-            <SectionLabel>
-              AI Engineer / Full-Stack Developer
-            </SectionLabel>
+            <SectionLabel>AI Engineer / Full-Stack Developer</SectionLabel>
           </div>
 
-          <h1 className="hero-title max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white min-[375px]:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-            I build
-            <span className="block text-white/35">
-              intelligent systems
-            </span>
-            <span className="block text-[#00d9ff]">
-              for the real world.
-            </span>
+          <h1 className="hero-title mt-6 max-w-5xl text-[2.9rem] font-semibold leading-[0.94] tracking-[-0.055em] text-white min-[375px]:text-5xl sm:mt-8 sm:text-6xl md:text-7xl lg:text-[5.7rem]">
+            Engineering
+            <span className="block text-white/35">intelligent</span>
+            <span className="block text-[#00d9ff]">systems.</span>
           </h1>
 
-          <p className="hero-description mt-6 max-w-xl text-sm leading-7 text-white/50 sm:mt-8 sm:text-lg">
-            AI applications, intelligent interfaces, and production-ready
-            software built across machine learning, LLMs, RAG, and modern
-            full-stack technologies.
+          <p className="hero-description mt-7 max-w-xl text-sm leading-7 text-white/50 sm:mt-8 sm:text-base sm:leading-8">
+            I build AI applications and production-ready software across
+            machine learning, LLMs, RAG, APIs, and modern web technologies.
           </p>
 
           <div className="hero-actions mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-            <Button href="#projects">
-              Explore Projects
-            </Button>
+            <Button href="#projects">Explore Projects</Button>
 
             <Button href="#contact" variant="secondary">
               Let's Connect
             </Button>
           </div>
+
+          {/* Real capability markers */}
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.07] pt-5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/25">
+              Focus
+            </span>
+
+            <span className="text-xs text-white/55">AI Systems</span>
+            <span className="h-1 w-1 rounded-full bg-[#00d9ff]/60" />
+            <span className="text-xs text-white/55">RAG / LLM</span>
+            <span className="h-1 w-1 rounded-full bg-[#00d9ff]/60" />
+            <span className="text-xs text-white/55">ML Engineering</span>
+          </div>
         </div>
 
-        {/* System panel */}
-        <div className="hero-panel relative mx-auto w-full max-w-sm sm:max-w-md lg:ml-auto">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-4 backdrop-blur-sm sm:p-6">
-            {/* Panel header */}
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/35">
-                  System Interface
-                </p>
+        {/* 3D system visual */}
+        <div className="hero-visual relative mx-auto w-full max-w-[560px] lg:ml-auto">
+          <div className="relative aspect-square">
+            {/* Capability labels */}
+            {capabilityItems.map((item) => (
+              <div
+                key={item.label}
+                className={`absolute z-20 hidden -translate-y-1/2 sm:block ${item.position}`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00d9ff] shadow-[0_0_12px_rgba(0,217,255,0.8)]" />
 
-                <p className="mt-1 text-sm text-white/75">
-                  AI_CORE_01
-                </p>
+                  <div>
+                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-white/60">
+                      {item.label}
+                    </p>
+
+                    <p className="mt-0.5 text-[9px] text-white/25">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
               </div>
+            ))}
 
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_12px_#00d9ff]" />
+            {/* Main 3D frame */}
+            <div className="absolute inset-[8%] overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#080808]/70 shadow-[0_0_80px_rgba(0,217,255,0.035)] backdrop-blur-sm">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,217,255,0.07),transparent_50%)]" />
 
-                <span className="text-[10px] uppercase tracking-widest text-[#00d9ff]">
-                  Online
-                </span>
-              </div>
-            </div>
-
-            {/* 3D visualization */}
-            <div className="relative my-5 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707] sm:my-6">
               <Suspense
                 fallback={
                   <div
-                    className="flex aspect-square w-full items-center justify-center"
+                    className="flex h-full w-full items-center justify-center"
                     aria-label="Loading 3D system visualization"
                   >
-                    <div className="h-8 w-8 animate-spin rounded-full border border-white/10 border-t-[#00d9ff]" />
+                    <div className="h-9 w-9 animate-spin rounded-full border border-white/10 border-t-[#00d9ff]" />
                   </div>
                 }
               >
                 <ThreeDemo />
               </Suspense>
 
-              <div className="absolute inset-0">
-                <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/20" />
+              {/* Minimal spatial guides */}
+              <div className="pointer-events-none absolute inset-0">
+                <div className="absolute left-1/2 top-1/2 h-[58%] w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/10" />
 
-                <div className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/25" />
+                <div className="absolute left-1/2 top-1/2 h-[42%] w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/10" />
 
-                <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/35" />
-
-                <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#00d9ff] shadow-[0_0_20px_#00d9ff]" />
+                <div className="absolute left-5 top-5 font-mono text-[8px] uppercase tracking-[0.25em] text-white/20">
+                  SYSTEM / 01
                 </div>
 
-                {/* Data points */}
-                <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-
-                <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-
-                <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-
-                <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                <div className="absolute bottom-5 right-5 font-mono text-[8px] uppercase tracking-[0.2em] text-white/20">
+                  AI ENGINEERING
+                </div>
               </div>
             </div>
 
-            {/* Metrics */}
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 sm:p-3">
-                <p className="text-[9px] uppercase tracking-widest text-white/30">
-                  MODELS
-                </p>
-
-                <p className="mt-2 text-xs font-semibold text-white sm:text-sm">
-                  ML / LLM
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="text-[9px] uppercase tracking-widest text-white/30">
-                  SYSTEMS
-                </p>
-
-                <p className="mt-2 text-sm font-semibold text-white">
-                  RAG / API
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="text-[9px] uppercase tracking-widest text-white/30">
-                  STACK
-                </p>
-
-                <p className="mt-2 text-sm font-semibold text-white">
-                  Python
-                </p>
-              </div>
-            </div>
+            {/* Outer frame accents */}
+            <div className="absolute right-[2%] top-[10%] h-12 w-12 border-r border-t border-[#00d9ff]/20" />
+            <div className="absolute bottom-[10%] left-[2%] h-12 w-12 border-b border-l border-[#00d9ff]/20" />
           </div>
-
-          {/* Decorative corner */}
-          <div className="absolute -bottom-3 -right-3 -z-10 h-24 w-24 rounded-full bg-[#00d9ff]/10 blur-2xl" />
         </div>
+      </div>
+
+      {/* Bottom spatial marker */}
+      <div className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-3 sm:flex">
+        <span className="h-px w-10 bg-white/10" />
+        <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/20">
+          Scroll to explore
+        </span>
+        <span className="h-px w-10 bg-white/10" />
       </div>
     </section>
   );
