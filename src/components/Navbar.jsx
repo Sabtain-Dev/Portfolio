@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
-const links = [
+const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -14,7 +15,7 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-      const sections = links
+      const sections = navItems
         .map((link) => document.getElementById(link.href.slice(1)))
         .filter(Boolean);
 
@@ -89,7 +90,7 @@ function Navbar() {
 
         {/* Desktop navigation */}
         <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => {
+          {navItems.map((link) => {
             const sectionId = link.href.slice(1);
             const isActive = activeSection === sectionId;
 
@@ -158,7 +159,7 @@ function Navbar() {
       >
         <div className="px-5 py-5 sm:px-8">
           <div className="flex flex-col">
-            {links.map((link) => {
+            {navItems.map((link) => {
               const sectionId = link.href.slice(1);
               const isActive = activeSection === sectionId;
 
