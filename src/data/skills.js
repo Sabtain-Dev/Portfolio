@@ -43,6 +43,16 @@ const skills = [
       'GSAP',
     ],
   },
+  {
+    category: 'CLOUD / DEPLOYMENT',
+    skills: [
+      'Vercel',
+      'Render',
+      'Docker',
+      'Netlify',
+      'Snapdeploy',
+    ],
+  },
 ];
 
 export default skills;

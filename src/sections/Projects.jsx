@@ -375,13 +375,13 @@ function Projects() {
     >
       <div className="mx-auto w-full max-w-7xl">
         {/* Section heading */}
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <div className="max-w-3xl">
           <Reveal>
             <SectionLabel>Selected Projects</SectionLabel>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="lg:ml-auto lg:max-w-2xl">
+            <div className="mt-8">
               <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#00d9ff]/60">
                 Systems / Applications / Research
               </p>
