@@ -1,13 +1,12 @@
 // src/sections/Hero.jsx
 
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
-import { lazy, Suspense } from 'react';
 
 const ThreeDemo = lazy(() => import('../three/Threedemo'));
 
@@ -17,101 +16,121 @@ function Hero() {
   const heroRef = useRef(null);
 
   useGSAP(
-  () => {
-    const timeline = gsap.timeline({
-      defaults: {
-        ease: 'power3.out',
-      },
-    });
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
 
-    timeline
-      .from('.hero-label', {
-        opacity: 100,
-        y: 20,
-        duration: 0.6,
-      })
-      .from(
-        '.hero-title',
-        {
-          opacity: 100,
-          y: 45,
-          duration: 0.9,
+      if (prefersReducedMotion) {
+        gsap.set(
+          '.hero-label, .hero-title, .hero-description, .hero-actions, .hero-panel',
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+          }
+        );
+
+        return;
+      }
+
+      const timeline = gsap.timeline({
+        defaults: {
+          ease: 'power3.out',
         },
-        '-=0.3'
-      )
-      .from(
-        '.hero-description',
-        {
-          opacity: 100,
-          y: 25,
-          duration: 0.7,
-        },
-        '-=0.45'
-      )
-      .from(
-        '.hero-actions',
-        {
-          opacity: 100,
+      });
+
+      timeline
+        .from('.hero-label', {
+          opacity: 1,
           y: 20,
           duration: 0.6,
-        },
-        '-=0.35'
-      )
-      .from(
-        '.hero-panel',
-        {
-          opacity: 100,
-          y: 35,
-          scale: 0.97,
-          duration: 0.9,
-        },
-        '-=0.45'
-      );
+        })
+        .from(
+          '.hero-title',
+          {
+            opacity: 1,
+            y: 45,
+            duration: 0.9,
+          },
+          '-=0.3'
+        )
+        .from(
+          '.hero-description',
+          {
+            opacity: 1,
+            y: 25,
+            duration: 0.7,
+          },
+          '-=0.45'
+        )
+        .from(
+          '.hero-actions',
+          {
+            opacity: 1,
+            y: 20,
+            duration: 0.6,
+          },
+          '-=0.35'
+        )
+        .from(
+          '.hero-panel',
+          {
+            opacity: 1,
+            y: 35,
+            scale: 0.97,
+            duration: 0.9,
+          },
+          '-=0.45'
+        );
 
-    gsap.to('.hero-grid', {
-      yPercent: 12,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
-
-    gsap.to('.hero-glow', {
-      y: 120,
-      scale: 1.25,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
-
-    gsap.fromTo(
-      '.hero-title, .hero-description, .hero-actions',
-      { y: 0, opacity: 1 },
-      {
-        y: -40,
-        opacity: 0,
+      gsap.to('.hero-grid', {
+        yPercent: 12,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '70% top',
+          end: 'bottom top',
           scrub: true,
         },
-      }
-    );
-  },
-  {
-    scope: heroRef,
+      });
+
+      gsap.to('.hero-glow', {
+        y: 120,
+        scale: 1.25,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      gsap.fromTo(
+        '.hero-title, .hero-description, .hero-actions',
+        {
+          y: 0,
+          opacity: 1,
+        },
+        {
+          y: -40,
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: '70% top',
+            scrub: true,
+          },
+        }
+      );
+    },
+    {
+      scope: heroRef,
   }
-);
+  );
 
   return (
     <section

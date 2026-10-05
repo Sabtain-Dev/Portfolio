@@ -1,4 +1,4 @@
-//erc/components/SkillMap.jsx
+// src/components/SkillMap.jsx
 
 import { useMemo, useState } from 'react';
 
@@ -32,6 +32,13 @@ function SkillMap({ skills }) {
     return null;
   }
 
+  const activeCategory =
+    activeGroup.category || activeGroup.title || 'Capability';
+
+  const focusedSkill = hoveredSkill
+    ? activeGroup.skills.indexOf(hoveredSkill)
+    : -1;
+
   return (
     <div className="relative mt-10 overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-white/[0.015]">
       {/* Background technical field */}
@@ -46,7 +53,14 @@ function SkillMap({ skills }) {
         }}
       />
 
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.025] blur-[100px]" />
+      {/* Ambient center glow */}
+      <div
+        className={`pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.025] blur-[100px] transition-all duration-700 ${
+          hoveredSkill
+            ? 'scale-125 bg-[#00d9ff]/[0.045]'
+            : 'scale-100'
+        }`}
+      />
 
       <div className="relative grid lg:grid-cols-[0.72fr_1.28fr]">
         {/* Category navigation */}
@@ -69,21 +83,32 @@ function SkillMap({ skills }) {
           <div className="mt-8 space-y-1.5">
             {groups.map((group, index) => {
               const active = index === activeIndex;
+              const category = group.category || group.title || 'Domain';
 
               return (
                 <button
-                  key={group.category || group.title || index}
+                  key={category || index}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setActiveIndex(index);
                     setHoveredSkill(null);
                   }}
-                  className={`group flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all duration-300 ${
+                  className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3.5 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] ${
                     active
                       ? 'border-[#00d9ff]/25 bg-[#00d9ff]/[0.07]'
                       : 'border-transparent hover:border-white/[0.07] hover:bg-white/[0.025]'
                   }`}
                 >
+                  {/* Active indicator */}
+                  <span
+                    className={`absolute bottom-0 left-0 top-0 w-px origin-bottom transition-transform duration-300 ${
+                      active
+                        ? 'scale-y-100 bg-[#00d9ff] shadow-[0_0_10px_#00d9ff]'
+                        : 'scale-y-0 bg-white/20 group-hover:scale-y-100'
+                    }`}
+                  />
+
                   <div className="flex items-center gap-3">
                     <span
                       className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
@@ -94,25 +119,37 @@ function SkillMap({ skills }) {
                     />
 
                     <span
-                      className={`font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                      className={`font-mono text-[9px] uppercase tracking-[0.12em] transition-colors duration-300 ${
                         active
                           ? 'text-[#00d9ff]'
                           : 'text-white/35 group-hover:text-white/65'
                       }`}
                     >
-                      {group.category || group.title}
+                      {category}
                     </span>
                   </div>
 
-                  <span
-                    className={`font-mono text-[8px] ${
-                      active
-                        ? 'text-[#00d9ff]/60'
-                        : 'text-white/15'
-                    }`}
-                  >
-                    {String(group.skills.length).padStart(2, '0')}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`font-mono text-[8px] transition-colors duration-300 ${
+                        active
+                          ? 'text-[#00d9ff]/60'
+                          : 'text-white/15'
+                      }`}
+                    >
+                      {String(group.skills.length).padStart(2, '0')}
+                    </span>
+
+                    <span
+                      className={`font-mono text-[9px] transition-all duration-300 ${
+                        active
+                          ? 'translate-x-0 text-[#00d9ff]/60'
+                          : '-translate-x-1 text-white/10 group-hover:translate-x-0 group-hover:text-white/30'
+                      }`}
+                    >
+                      →
+                    </span>
+                  </div>
                 </button>
               );
             })}
@@ -127,9 +164,17 @@ function SkillMap({ skills }) {
                 Active domain
               </p>
 
-              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
-                {activeGroup.category || activeGroup.title}
+              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white transition-colors duration-300 sm:text-3xl">
+                {activeCategory}
               </h3>
+
+              <div className="mt-3 flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-[#00d9ff] shadow-[0_0_8px_#00d9ff]" />
+
+                <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/25">
+                  {activeGroup.skills.length} capabilities connected
+                </span>
+              </div>
             </div>
 
             <span className="hidden font-mono text-[9px] text-white/15 sm:block">
@@ -141,14 +186,38 @@ function SkillMap({ skills }) {
           {/* Capability nodes */}
           <div className="relative mt-10 min-h-[220px]">
             {/* Connection lines */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#00d9ff]/20 to-transparent sm:block" />
+            <div
+              className={`pointer-events-none absolute left-1/2 top-1/2 hidden h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#00d9ff]/20 to-transparent transition-all duration-500 sm:block ${
+                hoveredSkill
+                  ? 'via-[#00d9ff]/35'
+                  : ''
+              }`}
+            />
 
-            <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[70%] w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-[#00d9ff]/15 to-transparent sm:block" />
+            <div
+              className={`pointer-events-none absolute left-1/2 top-1/2 hidden h-[70%] w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-[#00d9ff]/15 to-transparent transition-all duration-500 sm:block ${
+                hoveredSkill
+                  ? 'via-[#00d9ff]/30'
+                  : ''
+              }`}
+            />
 
-            {/* Center */}
-            <div className="absolute left-1/2 top-1/2 z-10 hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#00d9ff]/20 bg-[#071014]/90 shadow-[0_0_45px_rgba(0,217,255,0.08)] backdrop-blur sm:flex">
+            {/* Center system */}
+            <div
+              className={`absolute left-1/2 top-1/2 z-10 hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-[#071014]/90 backdrop-blur transition-all duration-500 sm:flex ${
+                hoveredSkill
+                  ? 'scale-110 border-[#00d9ff]/40 shadow-[0_0_60px_rgba(0,217,255,0.16)]'
+                  : 'border-[#00d9ff]/20 shadow-[0_0_45px_rgba(0,217,255,0.08)]'
+              }`}
+            >
               <div className="text-center">
-                <div className="mx-auto h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_12px_#00d9ff]" />
+                <div
+                  className={`mx-auto h-2 w-2 rounded-full bg-[#00d9ff] transition-all duration-500 ${
+                    hoveredSkill
+                      ? 'scale-150 shadow-[0_0_18px_#00d9ff]'
+                      : 'shadow-[0_0_12px_#00d9ff]'
+                  }`}
+                />
 
                 <p className="mt-2 font-mono text-[7px] uppercase tracking-[0.15em] text-white/30">
                   Systems
@@ -173,8 +242,14 @@ function SkillMap({ skills }) {
                 const position =
                   positions[index % positions.length];
 
-                const isHovered =
-                  hoveredSkill === skill;
+                const isHovered = hoveredSkill === skill;
+
+                /*
+                 * Skills that are not focused become slightly quieter
+                 * while the user explores one capability.
+                 */
+                const isDimmed =
+                  hoveredSkill !== null && !isHovered;
 
                 return (
                   <div
@@ -183,6 +258,7 @@ function SkillMap({ skills }) {
                   >
                     <button
                       type="button"
+                      aria-pressed={isHovered}
                       onMouseEnter={() =>
                         setHoveredSkill(skill)
                       }
@@ -195,21 +271,31 @@ function SkillMap({ skills }) {
                       onBlur={() =>
                         setHoveredSkill(null)
                       }
-                      className={`group relative flex items-center gap-2 rounded-full border px-3 py-2 font-mono text-[9px] transition-all duration-300 ${
+                      className={`group/skill relative flex items-center gap-2 rounded-full border px-3 py-2 font-mono text-[9px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] ${
                         isHovered
-                          ? 'border-[#00d9ff]/40 bg-[#00d9ff]/10 text-[#00d9ff] shadow-[0_0_25px_rgba(0,217,255,0.08)]'
-                          : 'border-white/[0.08] bg-black/30 text-white/45 hover:border-[#00d9ff]/25 hover:text-white/80'
+                          ? 'scale-105 border-[#00d9ff]/40 bg-[#00d9ff]/10 text-[#00d9ff] shadow-[0_0_25px_rgba(0,217,255,0.1)]'
+                          : isDimmed
+                            ? 'border-white/[0.05] bg-black/20 text-white/25'
+                            : 'border-white/[0.08] bg-black/30 text-white/45 hover:scale-[1.03] hover:border-[#00d9ff]/25 hover:text-white/80'
                       }`}
                     >
                       <span
-                        className={`h-1.5 w-1.5 rounded-full transition-all ${
+                        className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
                           isHovered
-                            ? 'bg-[#00d9ff] shadow-[0_0_9px_#00d9ff]'
-                            : 'bg-white/20 group-hover:bg-[#00d9ff]/70'
+                            ? 'scale-125 bg-[#00d9ff] shadow-[0_0_9px_#00d9ff]'
+                            : isDimmed
+                              ? 'bg-white/10'
+                              : 'bg-white/20 group-hover/skill:bg-[#00d9ff]/70'
                         }`}
                       />
 
                       {skill}
+
+                      {isHovered && (
+                        <span className="ml-1 text-[#00d9ff]/50">
+                          ↗
+                        </span>
+                      )}
                     </button>
                   </div>
                 );
@@ -218,44 +304,67 @@ function SkillMap({ skills }) {
 
             {/* Mobile capability list */}
             <div className="grid grid-cols-2 gap-2 sm:hidden">
-              {activeGroup.skills.map((skill) => (
-                <button
-                  key={skill}
-                  type="button"
-                  onClick={() =>
-                    setHoveredSkill(
-                      hoveredSkill === skill
-                        ? null
-                        : skill
-                    )
-                  }
-                  className={`rounded-xl border px-3 py-3 text-left font-mono text-[9px] transition-all ${
-                    hoveredSkill === skill
-                      ? 'border-[#00d9ff]/30 bg-[#00d9ff]/[0.07] text-[#00d9ff]'
-                      : 'border-white/[0.07] bg-white/[0.015] text-white/45'
-                  }`}
-                >
-                  <span className="mr-2 text-[#00d9ff]/60">
-                    +
-                  </span>
+              {activeGroup.skills.map((skill) => {
+                const isActive = hoveredSkill === skill;
 
-                  {skill}
-                </button>
-              ))}
+                return (
+                  <button
+                    key={skill}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() =>
+                      setHoveredSkill(
+                        isActive ? null : skill
+                      )
+                    }
+                    className={`rounded-xl border px-3 py-3 text-left font-mono text-[9px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] ${
+                      isActive
+                        ? 'border-[#00d9ff]/30 bg-[#00d9ff]/[0.07] text-[#00d9ff] shadow-[0_0_20px_rgba(0,217,255,0.06)]'
+                        : 'border-white/[0.07] bg-white/[0.015] text-white/45 hover:border-white/[0.12] hover:bg-white/[0.025] hover:text-white/70'
+                    }`}
+                  >
+                    <span
+                      className={`mr-2 transition-colors ${
+                        isActive
+                          ? 'text-[#00d9ff]'
+                          : 'text-[#00d9ff]/60'
+                      }`}
+                    >
+                      +
+                    </span>
+
+                    {skill}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* Bottom status */}
           <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between border-t border-white/[0.06] pt-4 sm:bottom-7 sm:left-7 sm:right-7 lg:bottom-8 lg:left-10 lg:right-10">
-            <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/20">
+            <span
+              className={`font-mono text-[8px] uppercase tracking-[0.16em] transition-colors duration-300 ${
+                hoveredSkill
+                  ? 'text-[#00d9ff]/55'
+                  : 'text-white/20'
+              }`}
+            >
               {hoveredSkill
                 ? `Focused / ${hoveredSkill}`
                 : 'Select a capability domain'}
             </span>
 
-            <span className="font-mono text-[8px] text-[#00d9ff]/40">
-              {activeGroup.skills.length} SKILLS
-            </span>
+            <div className="flex items-center gap-3">
+              {focusedSkill >= 0 && (
+                <span className="hidden font-mono text-[8px] text-white/15 sm:block">
+                  NODE {String(focusedSkill + 1).padStart(2, '0')}
+                </span>
+              )}
+
+              <span className="font-mono text-[8px] text-[#00d9ff]/40">
+                {activeGroup.skills.length} SKILLS
+              </span>
+            </div>
           </div>
         </div>
       </div>

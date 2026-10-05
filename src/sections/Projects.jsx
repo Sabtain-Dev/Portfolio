@@ -1,6 +1,7 @@
-//arc/sections/Projects.jsx
+// src/sections/Projects.jsx
 
 import { useRef } from 'react';
+
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
@@ -87,7 +88,7 @@ function ProjectLinks({ project }) {
           href={link.url}
           target="_blank"
           rel="noreferrer"
-          className="group/link inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.025] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45 transition-all duration-300 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.06] hover:text-[#00d9ff]"
+          className="group/link inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.025] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45 transition-all duration-300 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.06] hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
         >
           {link.type}
 
@@ -103,17 +104,30 @@ function ProjectLinks({ project }) {
 function ProjectVisual({ project, featured = false }) {
   const stack = getProjectStack(project);
 
+  const hoverGroup = featured
+    ? 'group-hover/featured'
+    : 'group-hover/card';
+
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#080808] ${
+      aria-hidden="true"
+      className={`relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#080808] transition-all duration-700 ${
         featured
           ? 'min-h-[300px] sm:min-h-[380px]'
           : 'min-h-[230px] sm:min-h-[260px]'
+      } ${
+        featured
+          ? 'group-hover/featured:border-[#00d9ff]/25'
+          : 'group-hover/card:border-[#00d9ff]/25'
       }`}
     >
       {/* Spatial background */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-60"
+        className={`pointer-events-none absolute inset-0 opacity-60 transition-all duration-700 ${
+          featured
+            ? 'group-hover/featured:scale-105 group-hover/featured:opacity-80'
+            : 'group-hover/card:scale-105 group-hover/card:opacity-80'
+        }`}
         style={{
           backgroundImage: `
             linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
@@ -123,7 +137,14 @@ function ProjectVisual({ project, featured = false }) {
         }}
       />
 
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,217,255,0.12),transparent_48%)]" />
+      {/* System glow */}
+      <div
+        className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,217,255,0.12),transparent_48%)] opacity-70 transition-all duration-700 ${
+          featured
+            ? 'group-hover/featured:scale-110 group-hover/featured:opacity-100'
+            : 'group-hover/card:scale-110 group-hover/card:opacity-100'
+        }`}
+      />
 
       {/* Technical frame */}
       <div className="absolute inset-5 rounded-xl border border-white/[0.06]" />
@@ -137,27 +158,114 @@ function ProjectVisual({ project, featured = false }) {
       </div>
 
       {/* Abstract system visualization */}
-      <div className="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 sm:h-44 sm:w-44">
-        <div className="absolute inset-0 rounded-full border border-[#00d9ff]/15" />
+      <div
+        className={`absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 transition-transform duration-700 sm:h-44 sm:w-44 ${
+          featured
+            ? 'group-hover/featured:scale-110 group-hover/featured:rotate-6'
+            : 'group-hover/card:scale-110 group-hover/card:rotate-6'
+        }`}
+      >
+        {/* Outer orbit */}
+        <div
+          className={`absolute inset-0 rounded-full border border-[#00d9ff]/15 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:border-[#00d9ff]/25'
+              : 'group-hover/card:border-[#00d9ff]/25'
+          }`}
+        />
 
-        <div className="absolute inset-[16%] rounded-full border border-[#00d9ff]/20" />
+        {/* Middle orbit */}
+        <div
+          className={`absolute inset-[16%] rounded-full border border-[#00d9ff]/20 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:border-[#00d9ff]/35'
+              : 'group-hover/card:border-[#00d9ff]/35'
+          }`}
+        />
 
-        <div className="absolute inset-[32%] rounded-full border border-[#00d9ff]/25" />
+        {/* Inner orbit */}
+        <div
+          className={`absolute inset-[32%] rounded-full border border-[#00d9ff]/25 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:border-[#00d9ff]/45'
+              : 'group-hover/card:border-[#00d9ff]/45'
+          }`}
+        />
 
-        <div className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/35 shadow-[0_0_35px_rgba(0,217,255,0.15)]">
-          <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff] shadow-[0_0_16px_#00d9ff]" />
+        {/* Core */}
+        <div
+          className={`absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/35 shadow-[0_0_35px_rgba(0,217,255,0.15)] transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:scale-125 group-hover/featured:bg-[#00d9ff]/15 group-hover/featured:shadow-[0_0_55px_rgba(0,217,255,0.3)]'
+              : 'group-hover/card:scale-125 group-hover/card:bg-[#00d9ff]/15 group-hover/card:shadow-[0_0_55px_rgba(0,217,255,0.3)]'
+          }`}
+        >
+          <span
+            className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff] shadow-[0_0_16px_#00d9ff] transition-all duration-500 ${
+              featured
+                ? 'group-hover/featured:scale-125'
+                : 'group-hover/card:scale-125'
+            }`}
+          />
         </div>
 
-        <span className="absolute left-[8%] top-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/80" />
-        <span className="absolute right-[12%] top-[20%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/60" />
-        <span className="absolute bottom-[17%] left-[24%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/70" />
-        <span className="absolute bottom-[28%] right-[17%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/50" />
+        {/* Data points */}
+        <span
+          className={`absolute left-[8%] top-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/80 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
+              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
+          }`}
+        />
 
-        <div className="absolute left-[9%] top-[31%] h-px w-[32%] rotate-[8deg] bg-gradient-to-r from-[#00d9ff]/50 to-transparent" />
+        <span
+          className={`absolute right-[12%] top-[20%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/60 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
+              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
+          }`}
+        />
 
-        <div className="absolute right-[10%] top-[22%] h-px w-[30%] -rotate-[25deg] bg-gradient-to-r from-[#00d9ff]/40 to-transparent" />
+        <span
+          className={`absolute bottom-[17%] left-[24%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/70 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
+              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
+          }`}
+        />
 
-        <div className="absolute bottom-[22%] left-[22%] h-px w-[30%] -rotate-[28deg] bg-gradient-to-r from-[#00d9ff]/40 to-transparent" />
+        <span
+          className={`absolute bottom-[28%] right-[17%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/50 transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
+              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
+          }`}
+        />
+
+        {/* Signal lines */}
+        <div
+          className={`absolute left-[9%] top-[31%] h-px w-[32%] rotate-[8deg] bg-gradient-to-r from-[#00d9ff]/50 to-transparent transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:from-[#00d9ff]/80'
+              : 'group-hover/card:from-[#00d9ff]/80'
+          }`}
+        />
+
+        <div
+          className={`absolute right-[10%] top-[22%] h-px w-[30%] -rotate-[25deg] bg-gradient-to-r from-[#00d9ff]/40 to-transparent transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:from-[#00d9ff]/70'
+              : 'group-hover/card:from-[#00d9ff]/70'
+          }`}
+        />
+
+        <div
+          className={`absolute bottom-[22%] left-[22%] h-px w-[30%] -rotate-[28deg] bg-gradient-to-r from-[#00d9ff]/40 to-transparent transition-all duration-500 ${
+            featured
+              ? 'group-hover/featured:from-[#00d9ff]/70'
+              : 'group-hover/card:from-[#00d9ff]/70'
+          }`}
+        />
       </div>
 
       {/* Technology signal */}
@@ -166,7 +274,11 @@ function ProjectVisual({ project, featured = false }) {
           {stack.slice(0, featured ? 6 : 4).map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-white/[0.07] bg-black/40 px-2 py-1 font-mono text-[8px] text-white/30 backdrop-blur-sm"
+              className={`rounded-full border border-white/[0.07] bg-black/40 px-2 py-1 font-mono text-[8px] text-white/30 backdrop-blur-sm transition-all duration-300 ${
+                featured
+                  ? 'group-hover/featured:border-[#00d9ff]/20 group-hover/featured:text-white/55'
+                  : 'group-hover/card:border-[#00d9ff]/20 group-hover/card:text-white/55'
+              }`}
             >
               {technology}
             </span>
@@ -182,7 +294,7 @@ function FeaturedProject({ project }) {
   const stack = getProjectStack(project);
 
   return (
-    <article className="project-featured group relative overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-white/[0.018] p-3 transition-colors duration-500 hover:border-[#00d9ff]/20 sm:p-4">
+    <article className="project-featured group/featured relative overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-white/[0.018] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-white/[0.025] sm:p-4">
       <div className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
         <ProjectVisual project={project} featured />
 
@@ -202,7 +314,7 @@ function FeaturedProject({ project }) {
               {getProjectCategory(project)}
             </p>
 
-            <h3 className="mt-3 max-w-xl text-3xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-4xl lg:text-[2.8rem]">
+            <h3 className="mt-3 max-w-xl text-3xl font-semibold leading-[1.02] tracking-[-0.035em] text-white transition-colors duration-300 group-hover/featured:text-[#00d9ff] sm:text-4xl lg:text-[2.8rem]">
               {project.title}
             </h3>
 
@@ -215,7 +327,7 @@ function FeaturedProject({ project }) {
                 {stack.map((technology) => (
                   <span
                     key={technology}
-                    className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 font-mono text-[9px] text-white/40"
+                    className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 font-mono text-[9px] text-white/40 transition-colors duration-300 group-hover/featured:border-[#00d9ff]/15 group-hover/featured:text-white/55"
                   >
                     {technology}
                   </span>
@@ -230,7 +342,7 @@ function FeaturedProject({ project }) {
                 {metrics.slice(0, 4).map((metric) => (
                   <div
                     key={metric}
-                    className="rounded-xl border border-white/[0.07] bg-black/20 p-3"
+                    className="rounded-xl border border-white/[0.07] bg-black/20 p-3 transition-colors duration-300 group-hover/featured:border-white/[0.1]"
                   >
                     <p className="text-xs leading-5 text-white/45">
                       {metric}
@@ -254,7 +366,7 @@ function ProjectCard({ project, index }) {
   const metrics = getProjectMetrics(project);
 
   return (
-    <article className="project-card group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-white/[0.018] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#00d9ff]/20 hover:bg-white/[0.025] sm:p-4">
+    <article className="project-card group/card relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-white/[0.018] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-white/[0.025] sm:p-4">
       <ProjectVisual project={project} />
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
@@ -268,7 +380,7 @@ function ProjectCard({ project, index }) {
           </span>
         </div>
 
-        <h3 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.025em] text-white transition-colors duration-300 group-hover:text-[#00d9ff] sm:text-2xl">
+        <h3 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.025em] text-white transition-colors duration-300 group-hover/card:text-[#00d9ff] sm:text-2xl">
           {project.title}
         </h3>
 
@@ -281,7 +393,7 @@ function ProjectCard({ project, index }) {
             {metrics.slice(0, 2).map((metric) => (
               <div
                 key={metric}
-                className="border-l border-[#00d9ff]/25 pl-3 text-[10px] leading-5 text-white/35"
+                className="border-l border-[#00d9ff]/25 pl-3 text-[10px] leading-5 text-white/35 transition-colors duration-300 group-hover/card:border-[#00d9ff]/45 group-hover/card:text-white/45"
               >
                 {metric}
               </div>
@@ -424,7 +536,8 @@ function Projects() {
           </span>
 
           <span className="font-mono text-[9px] text-white/25">
-            {projects.length} {projects.length === 1 ? 'SYSTEM' : 'SYSTEMS'}
+            {projects.length}{' '}
+            {projects.length === 1 ? 'SYSTEM' : 'SYSTEMS'}
           </span>
         </div>
       </div>

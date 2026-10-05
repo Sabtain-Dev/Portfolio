@@ -297,20 +297,47 @@ function About() {
               </Reveal>
 
               <Reveal delay={0.3}>
-                <div className="about-orbit relative mt-10 hidden h-32 w-32 sm:block">
-                  <div className="absolute inset-0 rounded-full border border-[#00d9ff]/15" />
+                <div className="mt-10 max-w-xl">
+                  <div className="mb-4 flex items-center justify-between">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/25">
+                      Engineering path
+                    </p>
 
-                  <div className="absolute inset-[18%] rounded-full border border-[#00d9ff]/20" />
+                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#00d9ff]/45">
+                      End-to-end
+                    </span>
+                  </div>
 
-                  <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff] shadow-[0_0_18px_rgba(0,217,255,0.8)]" />
+                  <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4">
+                    <div className="absolute inset-x-0 top-1/2 h-px bg-white/[0.07]" />
 
-                  <div className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#00d9ff]/70" />
+                    <div className="relative grid grid-cols-5 gap-1 font-size-[0.825rem] text-white/40 sm:gap-2">
+                      {[
+                        ['01', 'MODEL'],
+                        ['02', 'DATA'],
+                        ['03', 'API'],
+                        ['04', 'UI'],
+                        ['05', 'DEPLOY'],
+                      ].map(([number, label], index) => (
+                        <div
+                          key={label}
+                          className="group relative flex min-w-0 flex-col items-center"
+                        >
+                          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[8px] text-white/35 transition-all duration-300 group-hover:border-[#00d9ff]/40 group-hover:text-[#00d9ff]">
+                            {number}
+                          </div>
 
-                  <div className="absolute bottom-[12%] right-[8%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/40" />
+                          <span className="mt-3 font-mono text-[8px] uppercase tracking-[0.12em] text-white/40 transition-colors duration-300 group-hover:text-white/70">
+                            {label}
+                          </span>
 
-                  <span className="absolute -bottom-5 left-0 font-mono text-[8px] uppercase tracking-[0.2em] text-white/20">
-                    SYSTEM / CAPABILITIES
-                  </span>
+                          {index < 4 && (
+                            <span className="absolute left-[calc(50%+18px)] right-[calc(-50%+18px)] top-[18px] h-px bg-white/[0.08]" />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </Reveal>
             </div>
