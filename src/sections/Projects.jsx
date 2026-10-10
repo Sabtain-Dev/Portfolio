@@ -1,7 +1,7 @@
 // src/sections/Projects.jsx
 
-import { useRef } from 'react';
 
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
@@ -17,10 +17,7 @@ function getProjectLinks(project) {
   const links = [];
 
   if (project.github) {
-    links.push({
-      type: 'GitHub',
-      url: project.github,
-    });
+    links.push({ type: 'GitHub', url: project.github });
   }
 
   if (project.liveDemo || project.demo) {
@@ -38,10 +35,7 @@ function getProjectLinks(project) {
   }
 
   if (project.youtube) {
-    links.push({
-      type: 'YouTube',
-      url: project.youtube,
-    });
+    links.push({ type: 'YouTube', url: project.youtube });
   }
 
   return links;
@@ -56,29 +50,29 @@ function getProjectMetrics(project) {
 }
 
 function getProjectCategory(project) {
-  return (
-    project.category ||
-    project.type ||
-    project.domain ||
-    'AI / ENGINEERING'
-  );
+  return project.category || project.type || project.domain || 'AI / ENGINEERING';
 }
 
 function getProjectDescription(project) {
-  return (
-    project.description ||
-    project.summary ||
-    project.overview ||
-    ''
-  );
+  return project.description || project.summary || project.overview || '';
+}
+
+function getProjectFlow(project) {
+  if (Array.isArray(project.systemFlow) && project.systemFlow.length) {
+    return project.systemFlow;
+  }
+
+  return [
+    { type: 'INPUT', label: 'Input', detail: 'User request' },
+    { type: 'PROCESS', label: 'Processing', detail: 'Application logic' },
+    { type: 'OUTPUT', label: 'Output', detail: 'System result' },
+  ];
 }
 
 function ProjectLinks({ project }) {
   const links = getProjectLinks(project);
 
-  if (!links.length) {
-    return null;
-  }
+  if (!links.length) return null;
 
   return (
     <div className="flex flex-wrap gap-2">
@@ -88,11 +82,10 @@ function ProjectLinks({ project }) {
           href={link.url}
           target="_blank"
           rel="noreferrer"
-          className="group/link inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.025] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45 transition-all duration-300 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.06] hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+          className="group/link inline-flex min-h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-white/60 transition-colors hover:border-[#00d9ff]/40 hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60"
         >
           {link.type}
-
-          <span className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
+          <span className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
             ↗
           </span>
         </a>
@@ -101,224 +94,206 @@ function ProjectLinks({ project }) {
   );
 }
 
-function ProjectVisual({ project, featured = false }) {
-  const stack = getProjectStack(project);
+function ProjectSystemFlow({ project, featured = false }) {
+  const flowRef = useRef(null);
+  const stages = getProjectFlow(project);
 
-  const hoverGroup = featured
-    ? 'group-hover/featured'
-    : 'group-hover/card';
+  useGSAP(
+    () => {
+      const stageElements = gsap.utils.toArray('.system-stage');
+
+      if (!stageElements.length) return;
+
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
+      if (reducedMotion) {
+        gsap.set(stageElements, {
+          opacity: 1,
+          scale: 1,
+          boxShadow: '0 0 12px rgba(0, 217, 255, 0.16)',
+          borderColor: 'rgba(0, 217, 255, 0.3)',
+        });
+
+        return;
+      }
+
+      gsap.set(stageElements, {
+        opacity: 0.76,
+        scale: 0.99,
+        boxShadow: '0 0 0 rgba(0, 217, 255, 0)',
+        borderColor: 'rgba(255, 255, 255, 0.14)',
+      });
+
+      const timeline = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 0.7,
+      });
+
+      stageElements.forEach((stage, index) => {
+        timeline.to(
+          stage,
+          {
+            opacity: 1,
+            scale: 1,
+            boxShadow:
+              '0 0 18px rgba(0, 217, 255, 0.24), inset 0 0 12px rgba(0, 217, 255, 0.06)',
+            borderColor: 'rgba(0, 217, 255, 0.65)',
+            duration: 0.32,
+            ease: 'power2.out',
+          },
+          index === 0 ? 0 : '+=0.08',
+        );
+
+        timeline.to(stage, {
+          opacity: 0.82,
+          scale: 0.995,
+          boxShadow: '0 0 7px rgba(0, 217, 255, 0.1)',
+          borderColor: 'rgba(0, 217, 255, 0.22)',
+          duration: 0.28,
+          ease: 'power1.inOut',
+        });
+      });
+
+      return () => timeline.kill();
+    },
+    {
+      scope: flowRef,
+      dependencies: [project.id, featured, stages.length],
+    },
+  );
 
   return (
     <div
-      aria-hidden="true"
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#080808] transition-all duration-700 ${
-        featured
-          ? 'min-h-[300px] sm:min-h-[380px]'
-          : 'min-h-[230px] sm:min-h-[260px]'
-      } ${
-        featured
-          ? 'group-hover/featured:border-[#00d9ff]/25'
-          : 'group-hover/card:border-[#00d9ff]/25'
-      }`}
+      ref={flowRef}
+      role="group"
+      aria-label={`${project.title} system architecture`}
+      className="relative min-w-0 rounded-2xl border border-white/[0.09] bg-[#080808]"
     >
-      {/* Spatial background */}
+      {/* Subtle technical grid */}
       <div
-        className={`pointer-events-none absolute inset-0 opacity-60 transition-all duration-700 ${
-          featured
-            ? 'group-hover/featured:scale-105 group-hover/featured:opacity-80'
-            : 'group-hover/card:scale-105 group-hover/card:opacity-80'
-        }`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-60"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)
+            linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)
           `,
-          backgroundSize: featured ? '52px 52px' : '42px 42px',
+          backgroundSize: '32px 32px',
         }}
       />
 
-      {/* System glow */}
+      {/* Ambient cyan glow */}
       <div
-        className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,217,255,0.12),transparent_48%)] opacity-70 transition-all duration-700 ${
-          featured
-            ? 'group-hover/featured:scale-110 group-hover/featured:opacity-100'
-            : 'group-hover/card:scale-110 group-hover/card:opacity-100'
-        }`}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.09] blur-[65px]"
       />
 
-      {/* Technical frame */}
-      <div className="absolute inset-5 rounded-xl border border-white/[0.06]" />
+      <div className="relative z-10 min-w-0 p-3 sm:p-4">
+        {/* Architecture header */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 sm:text-[11px]">
+              System Architecture
+            </p>
 
-      <div className="absolute left-8 top-8 font-mono text-[8px] uppercase tracking-[0.25em] text-white/20">
-        SYSTEM / PROJECT
-      </div>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#00d9ff] sm:text-[11px]">
+              {featured ? 'Vertical Data Flow' : 'Data Flow Pipeline'}
+            </p>
+          </div>
 
-      <div className="absolute right-8 top-8 font-mono text-[8px] uppercase tracking-[0.2em] text-[#00d9ff]/35">
-        {getProjectCategory(project)}
-      </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_10px_rgba(0,217,255,0.9)]" />
 
-      {/* Abstract system visualization */}
-      <div
-        className={`absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 transition-transform duration-700 sm:h-44 sm:w-44 ${
-          featured
-            ? 'group-hover/featured:scale-110 group-hover/featured:rotate-6'
-            : 'group-hover/card:scale-110 group-hover/card:rotate-6'
-        }`}
-      >
-        {/* Outer orbit */}
-        <div
-          className={`absolute inset-0 rounded-full border border-[#00d9ff]/15 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:border-[#00d9ff]/25'
-              : 'group-hover/card:border-[#00d9ff]/25'
-          }`}
-        />
-
-        {/* Middle orbit */}
-        <div
-          className={`absolute inset-[16%] rounded-full border border-[#00d9ff]/20 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:border-[#00d9ff]/35'
-              : 'group-hover/card:border-[#00d9ff]/35'
-          }`}
-        />
-
-        {/* Inner orbit */}
-        <div
-          className={`absolute inset-[32%] rounded-full border border-[#00d9ff]/25 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:border-[#00d9ff]/45'
-              : 'group-hover/card:border-[#00d9ff]/45'
-          }`}
-        />
-
-        {/* Core */}
-        <div
-          className={`absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/35 shadow-[0_0_35px_rgba(0,217,255,0.15)] transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:scale-125 group-hover/featured:bg-[#00d9ff]/15 group-hover/featured:shadow-[0_0_55px_rgba(0,217,255,0.3)]'
-              : 'group-hover/card:scale-125 group-hover/card:bg-[#00d9ff]/15 group-hover/card:shadow-[0_0_55px_rgba(0,217,255,0.3)]'
-          }`}
-        >
-          <span
-            className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff] shadow-[0_0_16px_#00d9ff] transition-all duration-500 ${
-              featured
-                ? 'group-hover/featured:scale-125'
-                : 'group-hover/card:scale-125'
-            }`}
-          />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/55 sm:text-[11px]">
+              {String(stages.length).padStart(2, '0')} stages
+            </span>
+          </div>
         </div>
 
-        {/* Data points */}
-        <span
-          className={`absolute left-[8%] top-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/80 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
-              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
-          }`}
-        />
-
-        <span
-          className={`absolute right-[12%] top-[20%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/60 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
-              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
-          }`}
-        />
-
-        <span
-          className={`absolute bottom-[17%] left-[24%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/70 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
-              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
-          }`}
-        />
-
-        <span
-          className={`absolute bottom-[28%] right-[17%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]/50 transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:scale-150 group-hover/featured:shadow-[0_0_10px_#00d9ff]'
-              : 'group-hover/card:scale-150 group-hover/card:shadow-[0_0_10px_#00d9ff]'
-          }`}
-        />
-
-        {/* Signal lines */}
+        {/* Responsive workflow grid: no horizontal clipping */}
         <div
-          className={`absolute left-[9%] top-[31%] h-px w-[32%] rotate-[8deg] bg-gradient-to-r from-[#00d9ff]/50 to-transparent transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:from-[#00d9ff]/80'
-              : 'group-hover/card:from-[#00d9ff]/80'
+          className={`mt-4 grid min-w-0 grid-cols-2 gap-2 ${
+            featured ? 'sm:gap-2.5' : 'sm:grid-cols-3 lg:grid-cols-4'
           }`}
-        />
-
-        <div
-          className={`absolute right-[10%] top-[22%] h-px w-[30%] -rotate-[25deg] bg-gradient-to-r from-[#00d9ff]/40 to-transparent transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:from-[#00d9ff]/70'
-              : 'group-hover/card:from-[#00d9ff]/70'
-          }`}
-        />
-
-        <div
-          className={`absolute bottom-[22%] left-[22%] h-px w-[30%] -rotate-[28deg] bg-gradient-to-r from-[#00d9ff]/40 to-transparent transition-all duration-500 ${
-            featured
-              ? 'group-hover/featured:from-[#00d9ff]/70'
-              : 'group-hover/card:from-[#00d9ff]/70'
-          }`}
-        />
-      </div>
-
-      {/* Technology signal */}
-      <div className="absolute bottom-7 left-8 right-8">
-        <div className="flex flex-wrap gap-1.5">
-          {stack.slice(0, featured ? 6 : 4).map((technology) => (
-            <span
-              key={technology}
-              className={`rounded-full border border-white/[0.07] bg-black/40 px-2 py-1 font-mono text-[8px] text-white/30 backdrop-blur-sm transition-all duration-300 ${
-                featured
-                  ? 'group-hover/featured:border-[#00d9ff]/20 group-hover/featured:text-white/55'
-                  : 'group-hover/card:border-[#00d9ff]/20 group-hover/card:text-white/55'
-              }`}
+        >
+          {stages.map((stage, index) => (
+            <div
+              key={`${stage.label}-${index}`}
+              className="system-stage relative flex min-h-[76px] min-w-0 flex-col items-center justify-center rounded-xl border border-white/[0.14] bg-black/75 px-2 py-3 text-center transition-colors sm:min-h-[84px] sm:px-3"
             >
-              {technology}
-            </span>
+              <span className="absolute left-2 top-2 font-mono text-[9px] text-[#00d9ff]/65">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              <span className="mt-1 break-words font-mono text-[10px] uppercase leading-tight tracking-[0.1em] text-[#00d9ff]/90 sm:text-[11px]">
+                {stage.type}
+              </span>
+
+              <span className="mt-1.5 break-words text-sm font-semibold leading-snug text-white sm:text-base">
+                {stage.label}
+              </span>
+
+              {stage.detail && (
+                <span className="mt-1.5 break-words text-xs leading-relaxed text-white/60 sm:text-[13px]">
+                  {stage.detail}
+                </span>
+              )}
+
+              <span
+                aria-hidden="true"
+                className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#00d9ff]/80 shadow-[0_0_9px_rgba(0,217,255,0.8)]"
+              />
+            </div>
           ))}
+        </div>
+
+        {/* Architecture footer */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.1] pt-3">
+          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/45 sm:text-[10px]">
+            Input → Processing → Output
+          </span>
+
+          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#00d9ff]/80 sm:text-[10px]">
+            Architecture
+          </span>
         </div>
       </div>
     </div>
   );
 }
 
-function FeaturedProject({ project }) {
+function FeaturedProject({ project, index }) {
   const metrics = getProjectMetrics(project);
   const stack = getProjectStack(project);
 
   return (
-    <article className="project-featured group/featured relative overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-white/[0.018] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-white/[0.025] sm:p-4">
-      <div className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
-        <ProjectVisual project={project} featured />
+    <article className="project-featured group/featured min-w-0 overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-white/[0.02] p-3 transition-colors duration-500 hover:border-[#00d9ff]/25 sm:p-4">
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[1fr_1.1fr] lg:gap-6">
+        <ProjectSystemFlow project={project} featured />
 
-        <div className="flex flex-col justify-between p-4 sm:p-7 lg:p-8">
+        <div className="flex min-w-0 flex-col justify-between p-3 sm:p-6 lg:p-7">
           <div>
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#00d9ff]/65">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00d9ff]/75">
                 Featured System
               </span>
 
-              <span className="font-mono text-[9px] text-white/20">
-                01
+              <span className="font-mono text-[11px] text-white/35">
+                {String(index + 1).padStart(2, '0')}
               </span>
             </div>
 
-            <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.18em] text-white/25">
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-white/40">
               {getProjectCategory(project)}
             </p>
 
-            <h3 className="mt-3 max-w-xl text-3xl font-semibold leading-[1.02] tracking-[-0.035em] text-white transition-colors duration-300 group-hover/featured:text-[#00d9ff] sm:text-4xl lg:text-[2.8rem]">
+            <h3 className="mt-3 break-words text-3xl font-semibold leading-tight tracking-[-0.035em] text-white transition-colors group-hover/featured:text-[#00d9ff] sm:text-4xl">
               {project.title}
             </h3>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/45 sm:text-base sm:leading-8">
+            <p className="mt-5 text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
               {getProjectDescription(project)}
             </p>
 
@@ -327,7 +302,7 @@ function FeaturedProject({ project }) {
                 {stack.map((technology) => (
                   <span
                     key={technology}
-                    className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 font-mono text-[9px] text-white/40 transition-colors duration-300 group-hover/featured:border-[#00d9ff]/15 group-hover/featured:text-white/55"
+                    className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-white/60 transition-colors group-hover/featured:border-[#00d9ff]/20"
                   >
                     {technology}
                   </span>
@@ -342,11 +317,9 @@ function FeaturedProject({ project }) {
                 {metrics.slice(0, 4).map((metric) => (
                   <div
                     key={metric}
-                    className="rounded-xl border border-white/[0.07] bg-black/20 p-3 transition-colors duration-300 group-hover/featured:border-white/[0.1]"
+                    className="rounded-xl border border-white/[0.08] bg-black/20 p-3.5"
                   >
-                    <p className="text-xs leading-5 text-white/45">
-                      {metric}
-                    </p>
+                    <p className="text-sm leading-6 text-white/60">{metric}</p>
                   </div>
                 ))}
               </div>
@@ -366,34 +339,37 @@ function ProjectCard({ project, index }) {
   const metrics = getProjectMetrics(project);
 
   return (
-    <article className="project-card group/card relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-white/[0.018] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-white/[0.025] sm:p-4">
-      <ProjectVisual project={project} />
+    <article className="project-card group/card flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-white/[0.02] p-3 transition-colors duration-500 hover:border-[#00d9ff]/25 sm:p-4">
+      {/* The responsive grid keeps every stage inside the card. */}
+      <div className="min-w-0">
+        <ProjectSystemFlow project={project} />
+      </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <div className="flex items-center justify-between gap-4">
-          <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#00d9ff]/60">
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#00d9ff]/75 sm:text-[11px]">
             {getProjectCategory(project)}
           </span>
 
-          <span className="font-mono text-[8px] text-white/20">
-            {String(index + 2).padStart(2, '0')}
+          <span className="font-mono text-[11px] text-white/35">
+            {String(index + 1).padStart(2, '0')}
           </span>
         </div>
 
-        <h3 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.025em] text-white transition-colors duration-300 group-hover/card:text-[#00d9ff] sm:text-2xl">
+        <h3 className="mt-4 break-words text-2xl font-semibold leading-tight tracking-[-0.025em] text-white transition-colors group-hover/card:text-[#00d9ff] sm:text-3xl">
           {project.title}
         </h3>
 
-        <p className="mt-3 line-clamp-4 text-xs leading-6 text-white/40 sm:text-sm">
+        <p className="mt-4 text-sm leading-7 text-white/55 sm:text-base sm:leading-7">
           {getProjectDescription(project)}
         </p>
 
         {metrics.length > 0 && (
-          <div className="mt-5 space-y-1.5">
-            {metrics.slice(0, 2).map((metric) => (
+          <div className="mt-5 space-y-2">
+            {metrics.slice(0, 3).map((metric) => (
               <div
                 key={metric}
-                className="border-l border-[#00d9ff]/25 pl-3 text-[10px] leading-5 text-white/35 transition-colors duration-300 group-hover/card:border-[#00d9ff]/45 group-hover/card:text-white/45"
+                className="border-l border-[#00d9ff]/35 pl-3 text-sm leading-6 text-white/55"
               >
                 {metric}
               </div>
@@ -411,73 +387,74 @@ function ProjectCard({ project, index }) {
 
 function Projects() {
   const sectionRef = useRef(null);
-
   const projects = portfolio.projects ?? [];
+
+  const featuredProjects = projects.filter(
+    (project) => project.featured === true,
+  );
+
+  const regularProjects = projects.filter(
+    (project) => project.featured !== true,
+  );
 
   useGSAP(
     () => {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
       ).matches;
 
-      if (prefersReducedMotion) {
-        gsap.set('.project-featured, .project-card', {
-          opacity: 1,
-          y: 0,
-        });
+      const elements = gsap.utils.toArray(
+        '.project-featured, .project-card',
+      );
 
+      if (reducedMotion) {
+        gsap.set(elements, { opacity: 1, y: 0 });
         return;
       }
 
       gsap.fromTo(
         '.project-featured',
-        {
-          opacity: 0,
-          y: 45,
-        },
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.85,
-          ease: 'power3.out',
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
+            start: 'top 80%',
             toggleActions: 'play none none none',
           },
-        }
+        },
       );
 
-      gsap.fromTo(
-        '.project-card',
-        {
-          opacity: 0,
-          y: 35,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.project-grid',
-            start: 'top 82%',
-            toggleActions: 'play none none none',
+      if (regularProjects.length > 0) {
+        gsap.fromTo(
+          '.project-card',
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            stagger: 0.15,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.project-grid',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
           },
-        }
-      );
+        );
+      }
     },
     {
       scope: sectionRef,
-    }
+      dependencies: [projects.length, featuredProjects.length],
+    },
   );
 
-  if (!projects.length) {
-    return null;
-  }
-
-  const [featuredProject, ...remainingProjects] = projects;
+  if (!projects.length) return null;
 
   return (
     <section
@@ -486,7 +463,6 @@ function Projects() {
       className="relative px-4 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32"
     >
       <div className="mx-auto w-full max-w-7xl">
-        {/* Section heading */}
         <div className="max-w-3xl">
           <Reveal>
             <SectionLabel>Selected Projects</SectionLabel>
@@ -494,16 +470,16 @@ function Projects() {
 
           <Reveal delay={0.08}>
             <div className="mt-8">
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#00d9ff]/60">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00d9ff]/70 sm:text-[11px]">
                 Systems / Applications / Research
               </p>
 
               <h2 className="mt-4 text-4xl font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
                 Built to solve
-                <span className="text-white/35"> real problems.</span>
+                <span className="text-white/40"> real problems.</span>
               </h2>
 
-              <p className="mt-5 max-w-xl text-sm leading-7 text-white/40 sm:text-base sm:leading-8">
+              <p className="mt-5 max-w-xl text-base leading-7 text-white/55 sm:text-lg sm:leading-8">
                 A selection of AI, machine learning, backend, and full-stack
                 systems developed through practical engineering work.
               </p>
@@ -511,16 +487,10 @@ function Projects() {
           </Reveal>
         </div>
 
-        {/* Featured project */}
-        <div className="mt-12 sm:mt-16">
-          <FeaturedProject project={featuredProject} />
-        </div>
-
-        {/* Remaining projects */}
-        {remainingProjects.length > 0 && (
-          <div className="project-grid mt-4 grid gap-4 md:grid-cols-2">
-            {remainingProjects.map((project, index) => (
-              <ProjectCard
+        {featuredProjects.length > 0 && (
+          <div className="mt-12 space-y-5 sm:mt-16">
+            {featuredProjects.map((project, index) => (
+              <FeaturedProject
                 key={project.id ?? project.title}
                 project={project}
                 index={index}
@@ -529,15 +499,29 @@ function Projects() {
           </div>
         )}
 
-        {/* Project count */}
-        <div className="mt-10 flex items-center justify-between border-t border-white/[0.07] pt-5">
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/20">
+        {regularProjects.length > 0 && (
+          <div
+            className={`project-grid grid min-w-0 gap-5 md:grid-cols-2 ${
+              featuredProjects.length > 0 ? 'mt-5' : 'mt-12 sm:mt-16'
+            }`}
+          >
+            {regularProjects.map((project) => (
+              <ProjectCard
+                key={project.id ?? project.title}
+                project={project}
+                index={projects.indexOf(project)}
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-10 flex items-center justify-between border-t border-white/[0.08] pt-5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
             Project Archive
           </span>
 
-          <span className="font-mono text-[9px] text-white/25">
-            {projects.length}{' '}
-            {projects.length === 1 ? 'SYSTEM' : 'SYSTEMS'}
+          <span className="font-mono text-[11px] text-white/40">
+            {projects.length} {projects.length === 1 ? 'SYSTEM' : 'SYSTEMS'}
           </span>
         </div>
       </div>
