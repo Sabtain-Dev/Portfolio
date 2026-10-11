@@ -72,6 +72,31 @@ const portfolio = {
         'Word Error Rate: 43.83% (Evaluated down from a baseline error rate of >100%)',
       ],
     },
+    {
+      id: 'experience-2',
+      company: 'Brainex World Pvt. Ltd',
+      role: 'Python Developer',
+      type: 'Internship',
+      location: 'Hybrid / Pakistan',
+      startDate: 'July 2023',
+      endDate: 'August 2023',
+      current: false,
+      description:
+        'Built a strong foundation in Python programming by learning core concepts and developing mini-projects to apply theoretical knowledge in practical scenarios. Utilized Git for version control and strengthened problem-solving abilities through hands-on coding, debugging, and project-based learning.',
+      responsibilities: [
+        'Actively contributed to the development and maintenance of Python-based applications, managed source code using Git, participated in debugging and code optimization activities, and applied analytical thinking to solve programming challenges while following software development best practices.',
+      ],
+      technologies: [
+        'Python',
+        'Git',
+        'GitHub',
+        'Streamlit',
+      ],
+      achievements: [
+        'Successfully developed and delivered multiple Python mini-projects, demonstrating strong proficiency in programming fundamentals and practical software development.',
+        'Improved coding efficiency and collaboration readiness by adopting Git version control and strengthening problem-solving skills through hands-on debugging and project implementation.',
+      ],
+    },
   ],
 
   projects: [

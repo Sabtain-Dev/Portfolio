@@ -1,5 +1,6 @@
 // src/sections/Hero.jsx
 
+
 import { lazy, Suspense, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,10 +8,16 @@ import { useGSAP } from '@gsap/react';
 
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
+import portfolio from '../data/portfolio';
 
 const ThreeDemo = lazy(() => import('../three/Threedemo'));
 
 gsap.registerPlugin(ScrollTrigger);
+
+// OPTIONAL FEATURE: Set portfolio.resume.url to a valid path or URL
+// to show the resume button. Use an empty string or '#' to hide it.
+const resumeUrl = portfolio.resume?.url;
+const showResumeButton = Boolean(resumeUrl && resumeUrl !== '#');
 
 function Hero() {
   const heroRef = useRef(null);
@@ -129,7 +136,7 @@ function Hero() {
     },
     {
       scope: heroRef,
-  }
+    }
   );
 
   return (
@@ -158,7 +165,7 @@ function Hero() {
         <div>
           <div className="hero-label">
             <SectionLabel>
-              AI Engineer / Full-Stack Developer
+              {portfolio.profile.role}
             </SectionLabel>
           </div>
 
@@ -173,12 +180,10 @@ function Hero() {
           </h1>
 
           <p className="hero-description mt-6 max-w-xl text-sm leading-7 text-white/50 sm:mt-8 sm:text-lg">
-            AI applications, intelligent interfaces, and production-ready
-            software built across machine learning, LLMs, RAG, and modern
-            full-stack technologies.
+            {portfolio.profile.shortBio}
           </p>
 
-          <div className="hero-actions mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
+          <div className="hero-actions mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
             <Button href="#projects">
               Explore Projects
             </Button>
@@ -186,6 +191,31 @@ function Hero() {
             <Button href="#contact" variant="secondary">
               Let's Connect
             </Button>
+
+            {/* OPTIONAL FEATURE: Remove this block to remove the resume action. */}
+            {showResumeButton && (
+              <a
+                href={resumeUrl}
+                download
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#00d9ff]/30 bg-[#00d9ff]/[0.06] px-5 py-3 text-sm font-medium text-[#00d9ff] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d9ff]/60 hover:bg-[#00d9ff]/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-4 w-4"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 17v3h14v-3" />
+                </svg>
+                {portfolio.resume.label || 'Download Resume'}
+              </a>
+            )}
           </div>
         </div>
 
@@ -206,7 +236,6 @@ function Hero() {
 
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_12px_#00d9ff]" />
-
                 <span className="text-[10px] uppercase tracking-widest text-[#00d9ff]">
                   Online
                 </span>
@@ -230,9 +259,7 @@ function Hero() {
 
               <div className="absolute inset-0">
                 <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/20" />
-
                 <div className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/25" />
-
                 <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/35" />
 
                 <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
@@ -241,11 +268,8 @@ function Hero() {
 
                 {/* Data points */}
                 <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-
                 <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-
                 <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-
                 <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
               </div>
             </div>
@@ -256,7 +280,6 @@ function Hero() {
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   MODELS
                 </p>
-
                 <p className="mt-2 text-xs font-semibold text-white sm:text-sm">
                   ML / LLM
                 </p>
@@ -266,7 +289,6 @@ function Hero() {
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   SYSTEMS
                 </p>
-
                 <p className="mt-2 text-sm font-semibold text-white">
                   RAG / API
                 </p>
@@ -276,7 +298,6 @@ function Hero() {
                 <p className="text-[9px] uppercase tracking-widest text-white/30">
                   STACK
                 </p>
-
                 <p className="mt-2 text-sm font-semibold text-white">
                   Python
                 </p>

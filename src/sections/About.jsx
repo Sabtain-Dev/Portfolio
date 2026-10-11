@@ -5,12 +5,12 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-
 import SectionLabel from '../components/SectionLabel';
 import Reveal from '../components/Reveal';
-import services from '../data/services';
 import SkillMap from '../components/SkillMap';
+import services from '../data/services';
 import skills from '../data/skills';
+import portfolio from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,10 +62,7 @@ function About() {
       ).matches;
 
       if (prefersReducedMotion) {
-        gsap.set('.about-accent-line', {
-          scaleY: 1,
-        });
-
+        gsap.set('.about-accent-line', { scaleY: 1 });
         return;
       }
 
@@ -96,7 +93,6 @@ function About() {
         {/* =========================================================
             ABOUT / ENGINEERING PROFILE
         ========================================================= */}
-
         <div className="relative">
           <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
             {/* Left column */}
@@ -180,11 +176,9 @@ function About() {
                         <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors duration-300 group-hover/layer:text-[#00d9ff]/60">
                           Layer 01
                         </p>
-
                         <p className="mt-2 text-sm font-medium text-white/70 transition-colors duration-300 group-hover/layer:text-white">
                           Intelligence
                         </p>
-
                         <p className="mt-1 text-xs leading-5 text-white/35">
                           ML, LLMs, NLP and multimodal systems.
                         </p>
@@ -195,11 +189,9 @@ function About() {
                         <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors duration-300 group-hover/layer:text-[#00d9ff]/60">
                           Layer 02
                         </p>
-
                         <p className="mt-2 text-sm font-medium text-white/70 transition-colors duration-300 group-hover/layer:text-white">
                           Infrastructure
                         </p>
-
                         <p className="mt-1 text-xs leading-5 text-white/35">
                           APIs, databases, containers and deployment.
                         </p>
@@ -210,11 +202,9 @@ function About() {
                         <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors duration-300 group-hover/layer:text-[#00d9ff]/60">
                           Layer 03
                         </p>
-
                         <p className="mt-2 text-sm font-medium text-white/70 transition-colors duration-300 group-hover/layer:text-white">
                           Experience
                         </p>
-
                         <p className="mt-1 text-xs leading-5 text-white/35">
                           Interfaces people can actually use.
                         </p>
@@ -235,24 +225,21 @@ function About() {
                       {/* Active edge */}
                       <div className="absolute bottom-0 left-0 top-0 w-px origin-bottom scale-y-0 bg-[#00d9ff] shadow-[0_0_12px_#00d9ff] transition-transform duration-500 group-hover/principle:scale-y-100" />
 
-                      {/* Number + signal */}
+                      {/* Number and signal */}
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/45 transition-colors duration-300 group-hover/principle:text-[#00d9ff]">
                           {principle.number}
                         </span>
-
                         <span className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]/25 transition-all duration-300 group-hover/principle:bg-[#00d9ff] group-hover/principle:shadow-[0_0_12px_rgba(0,217,255,0.7)]" />
                       </div>
 
-                      {/* Small divider */}
+                      {/* Divider */}
                       <div className="mt-5 h-px w-7 bg-white/[0.08] transition-all duration-500 group-hover/principle:w-12 group-hover/principle:bg-[#00d9ff]/30" />
 
-                      {/* Title */}
                       <h3 className="mt-5 text-sm font-semibold text-white/80 transition-colors duration-300 group-hover/principle:text-[#00d9ff]">
                         {principle.title}
                       </h3>
 
-                      {/* Description */}
                       <p className="mt-2 text-xs leading-5 text-white/35 transition-colors duration-300 group-hover/principle:text-white/50">
                         {principle.description}
                       </p>
@@ -262,7 +249,6 @@ function About() {
                         <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/15 transition-colors duration-300 group-hover/principle:text-white/30">
                           Engineering principle
                         </span>
-
                         <span className="translate-x-0 font-mono text-[11px] text-white/15 transition-all duration-300 group-hover/principle:translate-x-1 group-hover/principle:text-[#00d9ff]">
                           →
                         </span>
@@ -276,10 +262,150 @@ function About() {
         </div>
 
         {/* =========================================================
+            OPTIONAL FEATURE: EDUCATION
+            Manage entries in portfolio.education in portfolio.js.
+            Remove this conditional block to remove Education entirely.
+            An empty or missing array hides this block automatically.
+        ========================================================= */}
+        {portfolio.education?.length > 0 && (
+          <div className="mt-24 sm:mt-28">
+            <Reveal>
+              <SectionLabel>Education</SectionLabel>
+
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+                Academic <span className="text-white/35">background.</span>
+              </h2>
+            </Reveal>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {portfolio.education.map((item, index) => (
+                <Reveal
+                  key={item.id || item.institution}
+                  delay={index * 0.08}
+                >
+                  <article className="group/education relative h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-[#00d9ff]/[0.025] sm:p-7">
+                    <div className="absolute bottom-0 left-0 top-0 w-px bg-[#00d9ff]/30 transition-colors group-hover/education:bg-[#00d9ff]" />
+
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#00d9ff]/65">
+                      {item.startDate || ''}
+                      {item.startDate && item.endDate ? ' — ' : ''}
+                      {item.endDate || ''}
+                    </p>
+
+                    <h3 className="mt-4 text-lg font-semibold leading-snug text-white/90">
+                      {item.degree}
+                    </h3>
+
+                    {item.field && (
+                      <p className="mt-1 text-sm text-white/55">
+                        {item.field}
+                      </p>
+                    )}
+
+                    <p className="mt-3 text-sm leading-6 text-white/70">
+                      {item.institution}
+                    </p>
+
+                    {item.description &&
+                      !item.description.startsWith(
+                        'Optional short description'
+                      ) && (
+                        <p className="mt-4 text-xs leading-6 text-white/40">
+                          {item.description}
+                        </p>
+                      )}
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* =========================================================
+            OPTIONAL FEATURE: CERTIFICATIONS
+            Manage entries in portfolio.certifications in portfolio.js.
+            Remove this conditional block to remove Certifications.
+            An empty or missing array hides this block automatically.
+        ========================================================= */}
+        {portfolio.certifications?.length > 0 && (
+          <div className="mt-20 sm:mt-24">
+            <Reveal>
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <SectionLabel>Certifications</SectionLabel>
+
+                  <h2 className="mt-5 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+                    Verified <span className="text-white/35">learning.</span>
+                  </h2>
+                </div>
+
+                <p className="max-w-sm text-xs leading-6 text-white/30 sm:text-right">
+                  Credentials and structured learning relevant to my
+                  engineering work.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {portfolio.certifications.map((item, index) => (
+                <Reveal
+                  key={item.id || item.title}
+                  delay={index * 0.08}
+                >
+                  <article className="group/certification flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.015] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-white/[0.025] sm:p-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.05] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#00d9ff]/80">
+                        Certificate
+                      </span>
+
+                      {item.date && (
+                        <span className="text-right text-xs text-white/35">
+                          {item.date}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-5 text-lg font-semibold leading-snug text-white/90 transition-colors group-hover/certification:text-[#00d9ff]">
+                      {item.title}
+                    </h3>
+
+                    {item.issuer && (
+                      <p className="mt-2 text-sm text-white/55">
+                        Issued by {item.issuer}
+                      </p>
+                    )}
+
+                    {item.description && (
+                      <p className="mt-4 text-xs leading-6 text-white/40">
+                        {item.description}
+                      </p>
+                    )}
+
+                    <div className="mt-auto pt-6">
+                      {item.credentialUrl &&
+                        item.credentialUrl !== '#' && (
+                          <a
+                            href={item.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-xs font-medium text-[#00d9ff]/80 transition-colors hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
+                          >
+                            Verify credential
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* =========================================================
             TECHNICAL STACK
             Existing SkillMap is intentionally preserved.
         ========================================================= */}
-
         <div className="mt-28 sm:mt-36">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -307,7 +433,6 @@ function About() {
         {/* =========================================================
             SERVICES
         ========================================================= */}
-
         <div className="mt-32 sm:mt-40">
           <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
             {/* Services introduction */}
@@ -456,10 +581,7 @@ function About() {
         </div>
       </div>
 
-      {/* =========================================================
-          SECTION ACCENT
-      ========================================================= */}
-
+      {/* Section accent */}
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-28 w-px -translate-x-1/2 overflow-hidden bg-white/[0.05]">
         <div className="about-accent-line h-full w-full origin-top scale-y-0 bg-gradient-to-b from-[#00d9ff]/30 to-transparent" />
       </div>
