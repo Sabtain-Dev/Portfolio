@@ -1,16 +1,14 @@
 // src/sections/About.jsx
 
 import { useRef } from 'react';
-
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+
 import SectionLabel from '../components/SectionLabel';
 import Reveal from '../components/Reveal';
 import SkillMap from '../components/SkillMap';
-import services from '../data/services';
-import skills from '../data/skills';
-import portfolio from '../data/portfolio';
+import portfolio from '../data/portfolio.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,15 +33,6 @@ const engineeringPrinciples = [
   },
 ];
 
-const focusAreas = [
-  'Machine Learning',
-  'LLM Applications',
-  'RAG Systems',
-  'Backend APIs',
-  'Full-Stack Development',
-  'AI Engineering',
-];
-
 const engineeringPath = [
   ['01', 'MODEL'],
   ['02', 'DATA'],
@@ -54,14 +43,15 @@ const engineeringPath = [
 
 function About() {
   const aboutRef = useRef(null);
+  const services = portfolio.services ?? [];
 
   useGSAP(
     () => {
-      const prefersReducedMotion = window.matchMedia(
+      const reduceMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       ).matches;
 
-      if (prefersReducedMotion) {
+      if (reduceMotion) {
         gsap.set('.about-accent-line', { scaleY: 1 });
         return;
       }
@@ -80,6 +70,7 @@ function About() {
     },
     {
       scope: aboutRef,
+      revertOnUpdate: true,
     }
   );
 
@@ -87,22 +78,24 @@ function About() {
     <section
       ref={aboutRef}
       id="about"
+      aria-labelledby="about-heading"
       className="relative overflow-hidden border-t border-white/[0.06] px-4 py-24 sm:px-8 sm:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
-        {/* =========================================================
-            ABOUT / ENGINEERING PROFILE
-        ========================================================= */}
+        {/* ABOUT / ENGINEERING PROFILE */}
         <div className="relative">
           <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-            {/* Left column */}
+            {/* Introduction */}
             <div className="relative">
               <Reveal>
                 <SectionLabel>About / Engineering</SectionLabel>
               </Reveal>
 
               <Reveal delay={0.1}>
-                <h2 className="mt-6 max-w-lg text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-5xl lg:text-[4.2rem]">
+                <h2
+                  id="about-heading"
+                  className="mt-6 max-w-lg text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-5xl lg:text-[4.2rem]"
+                >
                   Building the layer between
                   <span className="text-white/35"> intelligence </span>
                   and
@@ -129,10 +122,10 @@ function About() {
                   </p>
 
                   <div className="mt-4 flex max-w-md flex-wrap gap-2">
-                    {focusAreas.map((area) => (
+                    {(portfolio.focus ?? []).map((area) => (
                       <span
                         key={area}
-                        className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-white/45 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.05] hover:text-[#00d9ff]"
+                        className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-white/45 transition-colors duration-300 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.05] hover:text-[#00d9ff]"
                       >
                         {area}
                       </span>
@@ -142,15 +135,19 @@ function About() {
               </Reveal>
             </div>
 
-            {/* Right column */}
+            {/* Engineering approach */}
             <div className="about-content relative">
               <Reveal delay={0.15}>
-                <div className="group/approach relative overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-white/[0.018] p-6 transition-all duration-500 hover:border-[#00d9ff]/15 hover:bg-white/[0.025] sm:p-8 lg:p-10">
-                  {/* System corner */}
-                  <div className="absolute right-0 top-0 h-24 w-24 border-r border-t border-[#00d9ff]/20 transition-all duration-500 group-hover/approach:h-28 group-hover/approach:w-28 group-hover/approach:border-[#00d9ff]/30" />
+                <div className="group/approach relative overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-white/[0.018] p-6 transition-colors duration-500 hover:border-[#00d9ff]/15 hover:bg-white/[0.025] sm:p-8 lg:p-10">
+                  <div
+                    aria-hidden="true"
+                    className="absolute right-0 top-0 h-24 w-24 border-r border-t border-[#00d9ff]/20 transition-all duration-500 group-hover/approach:h-28 group-hover/approach:w-28"
+                  />
 
-                  {/* Ambient glow */}
-                  <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#00d9ff]/[0.035] opacity-0 blur-3xl transition-opacity duration-500 group-hover/approach:opacity-100" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#00d9ff]/[0.035] opacity-0 blur-3xl transition-opacity duration-500 group-hover/approach:opacity-100"
+                  />
 
                   <div className="relative">
                     <div className="flex items-center justify-between gap-4">
@@ -171,44 +168,37 @@ function About() {
                     </p>
 
                     <div className="mt-8 grid gap-4 border-t border-white/[0.07] pt-6 sm:grid-cols-3">
-                      {/* Layer 01 */}
-                      <div className="group/layer">
-                        <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors duration-300 group-hover/layer:text-[#00d9ff]/60">
-                          Layer 01
-                        </p>
-                        <p className="mt-2 text-sm font-medium text-white/70 transition-colors duration-300 group-hover/layer:text-white">
-                          Intelligence
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-white/35">
-                          ML, LLMs, NLP and multimodal systems.
-                        </p>
-                      </div>
+                      {[
+                        {
+                          number: '01',
+                          title: 'Intelligence',
+                          description: 'ML, LLMs, NLP and multimodal systems.',
+                        },
+                        {
+                          number: '02',
+                          title: 'Infrastructure',
+                          description: 'APIs, databases, containers and deployment.',
+                        },
+                        {
+                          number: '03',
+                          title: 'Experience',
+                          description: 'Interfaces people can actually use.',
+                        },
+                      ].map((layer) => (
+                        <div key={layer.number} className="group/layer">
+                          <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors group-hover/layer:text-[#00d9ff]/60">
+                            Layer {layer.number}
+                          </p>
 
-                      {/* Layer 02 */}
-                      <div className="group/layer">
-                        <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors duration-300 group-hover/layer:text-[#00d9ff]/60">
-                          Layer 02
-                        </p>
-                        <p className="mt-2 text-sm font-medium text-white/70 transition-colors duration-300 group-hover/layer:text-white">
-                          Infrastructure
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-white/35">
-                          APIs, databases, containers and deployment.
-                        </p>
-                      </div>
+                          <p className="mt-2 text-sm font-medium text-white/70 transition-colors group-hover/layer:text-white">
+                            {layer.title}
+                          </p>
 
-                      {/* Layer 03 */}
-                      <div className="group/layer">
-                        <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors duration-300 group-hover/layer:text-[#00d9ff]/60">
-                          Layer 03
-                        </p>
-                        <p className="mt-2 text-sm font-medium text-white/70 transition-colors duration-300 group-hover/layer:text-white">
-                          Experience
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-white/35">
-                          Interfaces people can actually use.
-                        </p>
-                      </div>
+                          <p className="mt-1 text-xs leading-5 text-white/35">
+                            {layer.description}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -222,34 +212,41 @@ function About() {
                     delay={0.2 + index * 0.08}
                   >
                     <article className="group/principle relative h-full overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.012] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-[#00d9ff]/[0.025] sm:p-6">
-                      {/* Active edge */}
-                      <div className="absolute bottom-0 left-0 top-0 w-px origin-bottom scale-y-0 bg-[#00d9ff] shadow-[0_0_12px_#00d9ff] transition-transform duration-500 group-hover/principle:scale-y-100" />
+                      <div
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 top-0 w-px origin-bottom scale-y-0 bg-[#00d9ff] transition-transform duration-500 group-hover/principle:scale-y-100"
+                      />
 
-                      {/* Number and signal */}
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/45 transition-colors duration-300 group-hover/principle:text-[#00d9ff]">
+                        <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/45 transition-colors group-hover/principle:text-[#00d9ff]">
                           {principle.number}
                         </span>
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]/25 transition-all duration-300 group-hover/principle:bg-[#00d9ff] group-hover/principle:shadow-[0_0_12px_rgba(0,217,255,0.7)]" />
+
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]/25 transition-colors group-hover/principle:bg-[#00d9ff]"
+                        />
                       </div>
 
-                      {/* Divider */}
                       <div className="mt-5 h-px w-7 bg-white/[0.08] transition-all duration-500 group-hover/principle:w-12 group-hover/principle:bg-[#00d9ff]/30" />
 
-                      <h3 className="mt-5 text-sm font-semibold text-white/80 transition-colors duration-300 group-hover/principle:text-[#00d9ff]">
+                      <h3 className="mt-5 text-sm font-semibold text-white/80 transition-colors group-hover/principle:text-[#00d9ff]">
                         {principle.title}
                       </h3>
 
-                      <p className="mt-2 text-xs leading-5 text-white/35 transition-colors duration-300 group-hover/principle:text-white/50">
+                      <p className="mt-2 text-xs leading-5 text-white/35 transition-colors group-hover/principle:text-white/50">
                         {principle.description}
                       </p>
 
-                      {/* Interaction marker */}
                       <div className="mt-7 flex items-center justify-between">
-                        <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/15 transition-colors duration-300 group-hover/principle:text-white/30">
+                        <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/15">
                           Engineering principle
                         </span>
-                        <span className="translate-x-0 font-mono text-[11px] text-white/15 transition-all duration-300 group-hover/principle:translate-x-1 group-hover/principle:text-[#00d9ff]">
+
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-[11px] text-white/15 transition-colors group-hover/principle:text-[#00d9ff]"
+                        >
                           →
                         </span>
                       </div>
@@ -261,151 +258,7 @@ function About() {
           </div>
         </div>
 
-        {/* =========================================================
-            OPTIONAL FEATURE: EDUCATION
-            Manage entries in portfolio.education in portfolio.js.
-            Remove this conditional block to remove Education entirely.
-            An empty or missing array hides this block automatically.
-        ========================================================= */}
-        {portfolio.education?.length > 0 && (
-          <div className="mt-24 sm:mt-28">
-            <Reveal>
-              <SectionLabel>Education</SectionLabel>
-
-              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-                Academic <span className="text-white/35">background.</span>
-              </h2>
-            </Reveal>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {portfolio.education.map((item, index) => (
-                <Reveal
-                  key={item.id || item.institution}
-                  delay={index * 0.08}
-                >
-                  <article className="group/education relative h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-[#00d9ff]/[0.025] sm:p-7">
-                    <div className="absolute bottom-0 left-0 top-0 w-px bg-[#00d9ff]/30 transition-colors group-hover/education:bg-[#00d9ff]" />
-
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#00d9ff]/65">
-                      {item.startDate || ''}
-                      {item.startDate && item.endDate ? ' — ' : ''}
-                      {item.endDate || ''}
-                    </p>
-
-                    <h3 className="mt-4 text-lg font-semibold leading-snug text-white/90">
-                      {item.degree}
-                    </h3>
-
-                    {item.field && (
-                      <p className="mt-1 text-sm text-white/55">
-                        {item.field}
-                      </p>
-                    )}
-
-                    <p className="mt-3 text-sm leading-6 text-white/70">
-                      {item.institution}
-                    </p>
-
-                    {item.description &&
-                      !item.description.startsWith(
-                        'Optional short description'
-                      ) && (
-                        <p className="mt-4 text-xs leading-6 text-white/40">
-                          {item.description}
-                        </p>
-                      )}
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* =========================================================
-            OPTIONAL FEATURE: CERTIFICATIONS
-            Manage entries in portfolio.certifications in portfolio.js.
-            Remove this conditional block to remove Certifications.
-            An empty or missing array hides this block automatically.
-        ========================================================= */}
-        {portfolio.certifications?.length > 0 && (
-          <div className="mt-20 sm:mt-24">
-            <Reveal>
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                  <SectionLabel>Certifications</SectionLabel>
-
-                  <h2 className="mt-5 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-                    Verified <span className="text-white/35">learning.</span>
-                  </h2>
-                </div>
-
-                <p className="max-w-sm text-xs leading-6 text-white/30 sm:text-right">
-                  Credentials and structured learning relevant to my
-                  engineering work.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {portfolio.certifications.map((item, index) => (
-                <Reveal
-                  key={item.id || item.title}
-                  delay={index * 0.08}
-                >
-                  <article className="group/certification flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.015] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#00d9ff]/25 hover:bg-white/[0.025] sm:p-7">
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.05] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#00d9ff]/80">
-                        Certificate
-                      </span>
-
-                      {item.date && (
-                        <span className="text-right text-xs text-white/35">
-                          {item.date}
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-5 text-lg font-semibold leading-snug text-white/90 transition-colors group-hover/certification:text-[#00d9ff]">
-                      {item.title}
-                    </h3>
-
-                    {item.issuer && (
-                      <p className="mt-2 text-sm text-white/55">
-                        Issued by {item.issuer}
-                      </p>
-                    )}
-
-                    {item.description && (
-                      <p className="mt-4 text-xs leading-6 text-white/40">
-                        {item.description}
-                      </p>
-                    )}
-
-                    <div className="mt-auto pt-6">
-                      {item.credentialUrl &&
-                        item.credentialUrl !== '#' && (
-                          <a
-                            href={item.credentialUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-xs font-medium text-[#00d9ff]/80 transition-colors hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
-                          >
-                            Verify credential
-                            <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* =========================================================
-            TECHNICAL STACK
-            Existing SkillMap is intentionally preserved.
-        ========================================================= */}
+        {/* TECHNICAL STACK */}
         <div className="mt-28 sm:mt-36">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -426,13 +279,11 @@ function About() {
           </Reveal>
 
           <div className="mt-10">
-            <SkillMap skills={skills} />
+            <SkillMap />
           </div>
         </div>
 
-        {/* =========================================================
-            SERVICES
-        ========================================================= */}
+        {/* SERVICES */}
         <div className="mt-32 sm:mt-40">
           <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
             {/* Services introduction */}
@@ -477,27 +328,25 @@ function About() {
                     </span>
                   </div>
 
-                  <div className="group/path relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-all duration-500 hover:border-[#00d9ff]/20 hover:bg-white/[0.02]">
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,217,255,0.035),transparent_55%)] opacity-0 transition-opacity duration-500 group-hover/path:opacity-100" />
-
+                  <div className="group/path relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-colors duration-500 hover:border-[#00d9ff]/20 hover:bg-white/[0.02]">
                     <div className="relative grid grid-cols-5 gap-1 text-white/40 sm:gap-2">
                       {engineeringPath.map(([number, label], index) => (
                         <div
                           key={label}
                           className="group/path-node relative flex min-w-0 flex-col items-center"
                         >
-                          {/* Connecting line */}
                           {index < engineeringPath.length - 1 && (
-                            <span className="absolute left-[calc(50%+18px)] right-[calc(-50%+18px)] top-[18px] h-px bg-white/[0.08] transition-colors duration-500 group-hover/path-node:bg-[#00d9ff]/20" />
+                            <span
+                              aria-hidden="true"
+                              className="absolute left-[calc(50%+18px)] right-[calc(-50%+18px)] top-[18px] h-px bg-white/[0.08]"
+                            />
                           )}
 
-                          {/* Node */}
-                          <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[8px] text-white/35 transition-all duration-300 group-hover/path-node:-translate-y-0.5 group-hover/path-node:border-[#00d9ff]/40 group-hover/path-node:bg-[#071014] group-hover/path-node:text-[#00d9ff] group-hover/path-node:shadow-[0_0_20px_rgba(0,217,255,0.08)]">
+                          <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[8px] text-white/35 transition-all duration-300 group-hover/path-node:border-[#00d9ff]/40 group-hover/path-node:text-[#00d9ff]">
                             {number}
                           </div>
 
-                          {/* Label */}
-                          <span className="mt-3 text-center font-mono text-[8px] uppercase tracking-[0.12em] text-white/40 transition-colors duration-300 group-hover/path-node:text-white/70">
+                          <span className="mt-3 text-center font-mono text-[8px] uppercase tracking-[0.12em] text-white/40 transition-colors group-hover/path-node:text-white/70">
                             {label}
                           </span>
                         </div>
@@ -508,11 +357,11 @@ function About() {
               </Reveal>
             </div>
 
-            {/* Service composition */}
+            {/* Service cards from portfolio.js */}
             <div className="grid gap-3 sm:grid-cols-2">
               {services.map((service, index) => (
                 <Reveal
-                  key={service.number}
+                  key={service.id}
                   delay={0.08 + index * 0.08}
                 >
                   <article
@@ -524,30 +373,34 @@ function About() {
                           : ''
                     }`}
                   >
-                    {/* Active vertical signal */}
-                    <div className="absolute bottom-0 left-0 top-0 w-px origin-bottom scale-y-0 bg-[#00d9ff] shadow-[0_0_14px_#00d9ff] transition-transform duration-500 group-hover/service:scale-y-100" />
+                    <div
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 top-0 w-px origin-bottom scale-y-0 bg-[#00d9ff] transition-transform duration-500 group-hover/service:scale-y-100"
+                    />
 
-                    {/* Hover glow */}
-                    <div className="pointer-events-none absolute -bottom-20 -right-20 h-40 w-40 rounded-full bg-[#00d9ff]/[0.04] opacity-0 blur-3xl transition-opacity duration-500 group-hover/service:opacity-100" />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-20 -right-20 h-40 w-40 rounded-full bg-[#00d9ff]/[0.04] opacity-0 blur-3xl transition-opacity duration-500 group-hover/service:opacity-100"
+                    />
 
-                    {/* Corner system marker */}
-                    <div className="absolute right-5 top-5 h-7 w-7 border-r border-t border-white/[0.08] transition-all duration-300 group-hover/service:h-9 group-hover/service:w-9 group-hover/service:border-[#00d9ff]/30" />
+                    <div
+                      aria-hidden="true"
+                      className="absolute right-5 top-5 h-7 w-7 border-r border-t border-white/[0.08] transition-all duration-300 group-hover/service:h-9 group-hover/service:w-9 group-hover/service:border-[#00d9ff]/30"
+                    />
 
                     <div className="relative flex h-full flex-col">
-                      {/* Header */}
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/60 transition-colors duration-300 group-hover/service:text-[#00d9ff]">
-                          {service.number}
+                        <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/60">
+                          {String(index + 1).padStart(2, '0')}
                         </span>
 
-                        <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/15 transition-colors duration-300 group-hover/service:text-white/30">
+                        <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/15">
                           SERVICE
                         </span>
                       </div>
 
-                      {/* Service content */}
                       <div className="mt-12">
-                        <h3 className="max-w-xs text-xl font-semibold tracking-[-0.025em] text-white transition-all duration-300 group-hover/service:translate-x-1 group-hover/service:text-[#00d9ff] sm:text-2xl">
+                        <h3 className="max-w-xs text-xl font-semibold tracking-[-0.025em] text-white transition-colors duration-300 group-hover/service:text-[#00d9ff] sm:text-2xl">
                           {service.title}
                         </h3>
 
@@ -556,21 +409,24 @@ function About() {
                         </p>
                       </div>
 
-                      {/* Interaction marker */}
-                      <div className="mt-auto pt-8">
-                        <div className="flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-2">
-                            <span className="h-px w-8 bg-[#00d9ff]/30 transition-all duration-300 group-hover/service:w-14 group-hover/service:bg-[#00d9ff]" />
+                      <div className="mt-auto flex items-center justify-between gap-4 pt-8">
+                        <div className="flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="h-px w-8 bg-[#00d9ff]/30 transition-all duration-300 group-hover/service:w-14 group-hover/service:bg-[#00d9ff]"
+                          />
 
-                            <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/20 transition-colors duration-300 group-hover/service:text-[#00d9ff]/60">
-                              Explore capability
-                            </span>
-                          </div>
-
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-[11px] text-white/20 transition-all duration-300 group-hover/service:border-[#00d9ff]/30 group-hover/service:bg-[#00d9ff]/[0.08] group-hover/service:text-[#00d9ff]">
-                            →
+                          <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/20 transition-colors duration-300 group-hover/service:text-[#00d9ff]/60">
+                            Engineering capability
                           </span>
                         </div>
+
+                        <span
+                          aria-hidden="true"
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-[11px] text-white/20 transition-colors duration-300 group-hover/service:border-[#00d9ff]/30 group-hover/service:text-[#00d9ff]"
+                        >
+                          →
+                        </span>
                       </div>
                     </div>
                   </article>
@@ -582,7 +438,10 @@ function About() {
       </div>
 
       {/* Section accent */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-28 w-px -translate-x-1/2 overflow-hidden bg-white/[0.05]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-28 w-px -translate-x-1/2 overflow-hidden bg-white/[0.05]"
+      >
         <div className="about-accent-line h-full w-full origin-top scale-y-0 bg-gradient-to-b from-[#00d9ff]/30 to-transparent" />
       </div>
     </section>

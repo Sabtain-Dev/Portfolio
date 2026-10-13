@@ -292,8 +292,24 @@ const portfolio = {
         'HTML',
         'CSS',
         'Tailwind CSS',
+        'Streamlit',
+        'Gradio',
         'Three.js',
         'GSAP',
+      ],
+    },
+
+    cloudanddeployment: {
+      label: 'CLOUD & DEPLOYMENT',
+      skills: [
+        'Docker',
+        'Vercel',
+        'Render',
+        'Snapdeploy',
+        'MongoDB Atlas',
+        'Hugging Face Spaces',
+        'Netlify',
+        'Superbase',
       ],
     },
   },
@@ -349,6 +365,17 @@ const portfolio = {
         'https://www.coursera.org/account/accomplishments/verify/EQ1X7C8LAIIQ',
       description:
         'Understand why version control is a fundamental tool for coding and collaboration, install and run Git on your local machine, use and interact with GitHub, collaborate with others through remote repositories',
+    },
+
+    {
+      id: 'certification-2',
+      title: 'Introduction to AI Agents',
+      issuer: 'Datacamp',
+      date: 'February 2026',
+      credentialUrl:
+        'https://www.datacamp.com/completed/statement-of-accomplishment/course/e07884bd5eb8049d480b420697e9cabe58e8e392?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa',
+      description:
+        'Get introduced to what AI agents are, how they differ from traditional automation and AI systems, how AI agents think and act through frameworks and how to use and design AI agents with intention and care.',
     },
   ],
 
