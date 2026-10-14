@@ -1,36 +1,47 @@
 //src/sections/Contact.jsx
 
-
-import portfolio from '../data/portfolio';
+import portfolio from '../data/portfolio.js';
 
 import SectionLabel from '../components/SectionLabel';
 import Button from '../components/Button';
 import Reveal from '../components/Reveal';
 
 function formatSocialUrl(url = '') {
-  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  if (typeof url !== 'string' || !url.trim()) {
+    return '';
+  }
+
+  return url
+    .trim()
+    .replace(/^https?:\/\/(www\.)?/i, '')
+    .replace(/\/+$/, '');
 }
 
 function Contact() {
-  const { profile } = portfolio;
+  const profile = portfolio.profile ?? {};
+
+  const email =
+    typeof profile.email === 'string' ? profile.email.trim() : '';
+
+  const social = profile.social ?? {};
 
   const contactLinks = [
     {
       label: 'Email',
-      value: profile.email,
-      href: `mailto:${profile.email}`,
+      value: email,
+      href: email ? `mailto:${email}` : '',
       external: false,
     },
     {
       label: 'GitHub',
-      value: formatSocialUrl(profile.social.github),
-      href: profile.social.github,
+      value: formatSocialUrl(social.github),
+      href: social.github || '',
       external: true,
     },
     {
       label: 'LinkedIn',
-      value: formatSocialUrl(profile.social.linkedin),
-      href: profile.social.linkedin,
+      value: formatSocialUrl(social.linkedin),
+      href: social.linkedin || '',
       external: true,
     },
   ].filter((link) => link.value && link.href);
@@ -75,13 +86,15 @@ function Contact() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.3}>
-              <div className="mt-8 sm:mt-10">
-                <Button href={`mailto:${profile.email}`}>
-                  Start a Conversation
-                </Button>
-              </div>
-            </Reveal>
+            {email && (
+              <Reveal delay={0.3}>
+                <div className="mt-8 sm:mt-10">
+                  <Button href={`mailto:${email}`}>
+                    Start a Conversation
+                  </Button>
+                </div>
+              </Reveal>
+            )}
           </div>
 
           {/* Contact methods */}
@@ -105,7 +118,9 @@ function Contact() {
                   <a
                     href={link.href}
                     target={link.external ? '_blank' : undefined}
-                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    rel={
+                      link.external ? 'noopener noreferrer' : undefined
+                    }
                     aria-label={
                       link.external
                         ? `${link.label}: ${link.value} (opens in a new tab)`
@@ -134,37 +149,28 @@ function Contact() {
               ))}
             </div>
 
-            <Reveal delay={0.5}>
-              <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <span
-                  aria-hidden="true"
-                  className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#00d9ff] shadow-[0_0_10px_rgba(0,217,255,0.7)]"
-                />
+            {profile.availability && (
+              <Reveal delay={0.5}>
+                <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#00d9ff] shadow-[0_0_10px_rgba(0,217,255,0.7)]"
+                  />
 
-                <div>
-                  <p className="text-sm font-medium text-white/80">
-                    Open to opportunities
-                  </p>
+                  <div>
+                    <p className="text-sm font-medium text-white/80">
+                      Open to opportunities
+                    </p>
 
-                  <p className="mt-1 text-sm leading-6 text-white/50">
-                    {profile.availability}
-                  </p>
+                    <p className="mt-1 text-sm leading-6 text-white/50">
+                      {profile.availability}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            )}
           </div>
         </div>
-
-        {/* Footer */}
-        <Reveal delay={0.4}>
-          <footer className="mt-16 flex flex-col gap-4 border-t border-white/[0.12] pt-6 font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-white/40 sm:mt-24 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <span>{profile.role}</span>
-
-            <span className="text-[#00d9ff]/75">
-              {profile.location}
-            </span>
-          </footer>
-        </Reveal>
       </div>
     </section>
   );
