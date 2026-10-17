@@ -13,76 +13,111 @@ const navItems = [
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-      const sections = navItems
-        .map((link) => document.getElementById(link.href.slice(1)))
-        .filter(Boolean);
+    const sections = navItems
+      .map((item) => document.getElementById(item.href.slice(1)))
+      .filter(Boolean);
 
-      let animationFrameId = null;
+    let animationFrameId = null;
 
-      const updateActiveSection = () => {
-        if (animationFrameId !== null) {
-          return;
-        }
+    const updateNavigation = () => {
+      if (animationFrameId !== null) return;
 
-        animationFrameId = window.requestAnimationFrame(() => {
-          const viewportAnchor = window.innerHeight * 0.38;
-          let closestSectionId = sections[0]?.id ?? 'home';
-          let closestDistance = Number.POSITIVE_INFINITY;
+      animationFrameId = window.requestAnimationFrame(() => {
+        const viewportAnchor = window.innerHeight * 0.3;
+        let currentSection = sections[0]?.id ?? 'home';
+        let closestDistance = Infinity;
 
-          sections.forEach((section) => {
-            const rect = section.getBoundingClientRect();
-            const sectionCenter = rect.top + rect.height / 2;
-            const distance = Math.abs(sectionCenter - viewportAnchor);
-
-            if (distance < closestDistance) {
-              closestDistance = distance;
-              closestSectionId = section.id;
-            }
-          });
-
-          setActiveSection((previousSection) =>
-            previousSection === closestSectionId
-              ? previousSection
-              : closestSectionId
+        for (const section of sections) {
+          const distance = Math.abs(
+            section.getBoundingClientRect().top - viewportAnchor,
           );
 
-          animationFrameId = null;
-        });
-      };
-
-      updateActiveSection();
-
-      window.addEventListener('scroll', updateActiveSection, {
-        passive: true,
-      });
-
-      window.addEventListener('resize', updateActiveSection);
-
-      return () => {
-        window.removeEventListener('scroll', updateActiveSection);
-        window.removeEventListener('resize', updateActiveSection);
-
-        if (animationFrameId !== null) {
-          window.cancelAnimationFrame(animationFrameId);
+          if (section.getBoundingClientRect().top <= viewportAnchor) {
+            currentSection = section.id;
+            closestDistance = distance;
+          } else if (closestDistance === Infinity && distance < closestDistance) {
+            currentSection = section.id;
+            closestDistance = distance;
+          }
         }
-      };
-    }, []);
+
+        setActiveSection((previous) =>
+          previous === currentSection ? previous : currentSection,
+        );
+
+        setIsScrolled(window.scrollY > 12);
+
+        animationFrameId = null;
+      });
+    };
+
+    updateNavigation();
+
+    window.addEventListener('scroll', updateNavigation, {
+      passive: true,
+    });
+    window.addEventListener('resize', updateNavigation);
+
+    return () => {
+      window.removeEventListener('scroll', updateNavigation);
+      window.removeEventListener('resize', updateNavigation);
+
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+    };
+  }, []);
+
+  // Close the mobile menu with Escape or when desktop width is reached.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isOpen]);
+
   const handleNavigation = () => {
     setIsOpen(false);
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#050505]/80 backdrop-blur-xl">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        isScrolled
+          ? 'border-white/10 bg-[#050505]/95 shadow-lg shadow-black/10'
+          : 'border-white/[0.06] bg-[#050505]/80'
+      } backdrop-blur-xl`}
+    >
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
       >
+        {/* Brand */}
         <a
           href="#home"
           onClick={handleNavigation}
-          className="max-w-[220px] truncate text-base font-bold tracking-tight text-white sm:max-w-none sm:text-lg"
+          aria-label="Muhammad Sabtain Khan — Home"
+          className="max-w-[220px] truncate rounded-sm text-base font-bold tracking-tight text-white transition-colors duration-200 hover:text-[#00d9ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00d9ff] sm:max-w-none sm:text-lg"
         >
           Muhammad Sabtain Khan
           <span className="text-[#00d9ff]">.</span>
@@ -90,26 +125,27 @@ function Navbar() {
 
         {/* Desktop navigation */}
         <div className="hidden items-center gap-8 md:flex">
-          {navItems.map((link) => {
-            const sectionId = link.href.slice(1);
+          {navItems.map((item) => {
+            const sectionId = item.href.slice(1);
             const isActive = activeSection === sectionId;
 
             return (
               <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-sm transition-colors duration-200 ${
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`group relative rounded-sm py-2 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00d9ff] ${
                   isActive
                     ? 'text-white'
-                    : 'text-white/45 hover:text-white'
+                    : 'text-white/55 hover:text-white'
                 }`}
               >
-                {link.label}
+                {item.label}
 
                 <span
-                  className={`absolute bottom-0 left-0 h-px bg-[#00d9ff] transition-all duration-300 ${
-                    isActive ? 'w-full' : 'w-0'
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 h-px bg-[#00d9ff] transition-[width] duration-300 ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
               </a>
@@ -117,64 +153,68 @@ function Navbar() {
           })}
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu toggle */}
         <button
           type="button"
           aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsOpen((previous) => !previous)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors hover:border-white/20 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors duration-200 hover:border-[#00d9ff]/50 hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00d9ff] md:hidden"
         >
-          <div className="space-y-1.5">
+          <span className="flex flex-col gap-1.5" aria-hidden="true">
             <span
               className={`block h-px w-4 bg-white transition-transform duration-300 ${
-                isOpen ? 'translate-y-2 rotate-45' : ''
+                isOpen ? 'translate-y-[7px] rotate-45' : ''
               }`}
             />
 
             <span
-              className={`block h-px w-4 bg-white transition-opacity duration-300 ${
-                isOpen ? 'opacity-0' : ''
+              className={`block h-px w-4 bg-white transition-opacity duration-200 ${
+                isOpen ? 'opacity-0' : 'opacity-100'
               }`}
             />
 
             <span
               className={`block h-px w-4 bg-white transition-transform duration-300 ${
-                isOpen ? '-translate-y-1.5 -rotate-45' : ''
+                isOpen ? '-translate-y-[7px] -rotate-45' : ''
               }`}
             />
-          </div>
+          </span>
         </button>
       </nav>
 
       {/* Mobile navigation */}
       <div
         id="mobile-navigation"
-        className={`overflow-hidden border-t border-white/[0.06] bg-[#050505] transition-[max-height,opacity] duration-300 md:hidden ${
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`overflow-hidden border-t border-white/[0.06] bg-[#050505] transition-[max-height,opacity] duration-300 motion-reduce:transition-none md:hidden ${
           isOpen
             ? 'max-h-96 opacity-100'
-            : 'pointer-events-none max-h-0 opacity-0'
+            : 'pointer-events-none max-h-0 border-t-transparent opacity-0'
         }`}
       >
         <div className="px-5 py-5 sm:px-8">
           <div className="flex flex-col">
-            {navItems.map((link) => {
-              const sectionId = link.href.slice(1);
+            {navItems.map((item) => {
+              const sectionId = item.href.slice(1);
               const isActive = activeSection === sectionId;
 
               return (
                 <a
-                  key={link.href}
-                  href={link.href}
+                  key={item.href}
+                  href={item.href}
+                  tabIndex={isOpen ? 0 : -1}
+                  aria-current={isActive ? 'location' : undefined}
                   onClick={handleNavigation}
-                  className={`border-b border-white/[0.06] py-4 text-sm transition-colors ${
+                  className={`rounded-sm border-b border-white/[0.06] py-4 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#00d9ff] ${
                     isActive
                       ? 'text-[#00d9ff]'
-                      : 'text-white/55 hover:text-white'
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  {item.label}
                 </a>
               );
             })}

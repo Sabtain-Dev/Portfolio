@@ -1,17 +1,21 @@
 // src/sections/Projects.jsx
 
-
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
 import Reveal from '../components/Reveal';
 import SectionLabel from '../components/SectionLabel';
-import portfolio from '../data/portfolio';
+import portfolio from '../data/portfolio.js';
 
 function getProjectLinks(project) {
   if (Array.isArray(project.links)) {
-    return project.links.filter((link) => link?.url);
+    return project.links.filter(
+      (link) =>
+        link?.url &&
+        typeof link.url === 'string' &&
+        /^(https?:\/\/|mailto:)/i.test(link.url),
+    );
   }
 
   const links = [];
@@ -38,23 +42,42 @@ function getProjectLinks(project) {
     links.push({ type: 'YouTube', url: project.youtube });
   }
 
-  return links;
+  return links.filter(
+    (link) =>
+      typeof link.url === 'string' &&
+      /^(https?:\/\/|mailto:)/i.test(link.url),
+  );
 }
 
 function getProjectStack(project) {
-  return project.stack || project.technologies || project.tech || [];
+  const stack =
+    project.stack || project.technologies || project.tech || [];
+
+  return Array.isArray(stack) ? stack : [];
 }
 
 function getProjectMetrics(project) {
-  return project.metrics || project.highlights || [];
+  const metrics = project.metrics || project.highlights || [];
+
+  return Array.isArray(metrics) ? metrics : [];
 }
 
 function getProjectCategory(project) {
-  return project.category || project.type || project.domain || 'AI / ENGINEERING';
+  return (
+    project.category ||
+    project.type ||
+    project.domain ||
+    'AI / ENGINEERING'
+  );
 }
 
 function getProjectDescription(project) {
-  return project.description || project.summary || project.overview || '';
+  return (
+    project.description ||
+    project.summary ||
+    project.overview ||
+    ''
+  );
 }
 
 function getProjectFlow(project) {
@@ -64,7 +87,11 @@ function getProjectFlow(project) {
 
   return [
     { type: 'INPUT', label: 'Input', detail: 'User request' },
-    { type: 'PROCESS', label: 'Processing', detail: 'Application logic' },
+    {
+      type: 'PROCESS',
+      label: 'Processing',
+      detail: 'Application logic',
+    },
     { type: 'OUTPUT', label: 'Output', detail: 'System result' },
   ];
 }
@@ -76,16 +103,20 @@ function ProjectLinks({ project }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {links.map((link) => (
+      {links.map((link, index) => (
         <a
-          key={`${project.id || project.title}-${link.type}`}
+          key={`${project.id || project.title}-${link.type}-${index}`}
           href={link.url}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
+          aria-label={`${link.type}: ${project.title} (opens in a new tab)`}
           className="group/link inline-flex min-h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-white/60 transition-colors hover:border-[#00d9ff]/40 hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/60"
         >
           {link.type}
-          <span className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
+          <span
+            aria-hidden="true"
+            className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+          >
             ↗
           </span>
         </a>
@@ -100,7 +131,10 @@ function ProjectSystemFlow({ project, featured = false }) {
 
   useGSAP(
     () => {
-      const stageElements = gsap.utils.toArray('.system-stage');
+      const stageElements = gsap.utils.toArray(
+        '.system-stage',
+        flowRef.current,
+      );
 
       if (!stageElements.length) return;
 
@@ -171,7 +205,6 @@ function ProjectSystemFlow({ project, featured = false }) {
       aria-label={`${project.title} system architecture`}
       className="relative min-w-0 rounded-2xl border border-white/[0.09] bg-[#080808]"
     >
-      {/* Subtle technical grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-60"
@@ -184,14 +217,12 @@ function ProjectSystemFlow({ project, featured = false }) {
         }}
       />
 
-      {/* Ambient cyan glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.09] blur-[65px]"
       />
 
       <div className="relative z-10 min-w-0 p-3 sm:p-4">
-        {/* Architecture header */}
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 sm:text-[11px]">
@@ -204,7 +235,10 @@ function ProjectSystemFlow({ project, featured = false }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_10px_rgba(0,217,255,0.9)]" />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_10px_rgba(0,217,255,0.9)]"
+            />
 
             <span className="font-mono text-[10px] uppercase tracking-wider text-white/55 sm:text-[11px]">
               {String(stages.length).padStart(2, '0')} stages
@@ -212,7 +246,6 @@ function ProjectSystemFlow({ project, featured = false }) {
           </div>
         </div>
 
-        {/* Responsive workflow grid: no horizontal clipping */}
         <div
           className={`mt-4 grid min-w-0 grid-cols-2 gap-2 ${
             featured ? 'sm:gap-2.5' : 'sm:grid-cols-3 lg:grid-cols-4'
@@ -221,7 +254,7 @@ function ProjectSystemFlow({ project, featured = false }) {
           {stages.map((stage, index) => (
             <div
               key={`${stage.label}-${index}`}
-              className="system-stage relative flex min-h-[76px] min-w-0 flex-col items-center justify-center rounded-xl border border-white/[0.14] bg-black/75 px-2 py-3 text-center transition-colors sm:min-h-[84px] sm:px-3"
+              className="system-stage relative flex min-h-[76px] min-w-0 flex-col items-center justify-center rounded-xl border border-white/[0.14] bg-black/75 px-2 py-3 text-center sm:min-h-[84px] sm:px-3"
             >
               <span className="absolute left-2 top-2 font-mono text-[9px] text-[#00d9ff]/65">
                 {String(index + 1).padStart(2, '0')}
@@ -249,7 +282,6 @@ function ProjectSystemFlow({ project, featured = false }) {
           ))}
         </div>
 
-        {/* Architecture footer */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.1] pt-3">
           <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/45 sm:text-[10px]">
             Input → Processing → Output
@@ -299,9 +331,9 @@ function FeaturedProject({ project, index }) {
 
             {stack.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-2">
-                {stack.map((technology) => (
+                {stack.map((technology, index) => (
                   <span
-                    key={technology}
+                    key={`${technology}-${index}`}
                     className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-white/60 transition-colors group-hover/featured:border-[#00d9ff]/20"
                   >
                     {technology}
@@ -314,12 +346,14 @@ function FeaturedProject({ project, index }) {
           <div className="mt-8">
             {metrics.length > 0 && (
               <div className="grid gap-2 sm:grid-cols-2">
-                {metrics.slice(0, 4).map((metric) => (
+                {metrics.slice(0, 4).map((metric, index) => (
                   <div
-                    key={metric}
+                    key={`${metric}-${index}`}
                     className="rounded-xl border border-white/[0.08] bg-black/20 p-3.5"
                   >
-                    <p className="text-sm leading-6 text-white/60">{metric}</p>
+                    <p className="text-sm leading-6 text-white/60">
+                      {metric}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -340,7 +374,6 @@ function ProjectCard({ project, index }) {
 
   return (
     <article className="project-card group/card flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-white/[0.02] p-3 transition-colors duration-500 hover:border-[#00d9ff]/25 sm:p-4">
-      {/* The responsive grid keeps every stage inside the card. */}
       <div className="min-w-0">
         <ProjectSystemFlow project={project} />
       </div>
@@ -366,9 +399,9 @@ function ProjectCard({ project, index }) {
 
         {metrics.length > 0 && (
           <div className="mt-5 space-y-2">
-            {metrics.slice(0, 3).map((metric) => (
+            {metrics.slice(0, 3).map((metric, index) => (
               <div
-                key={metric}
+                key={`${metric}-${index}`}
                 className="border-l border-[#00d9ff]/35 pl-3 text-sm leading-6 text-white/55"
               >
                 {metric}
@@ -387,7 +420,9 @@ function ProjectCard({ project, index }) {
 
 function Projects() {
   const sectionRef = useRef(null);
-  const projects = portfolio.projects ?? [];
+  const projects = Array.isArray(portfolio.projects)
+    ? portfolio.projects
+    : [];
 
   const featuredProjects = projects.filter(
     (project) => project.featured === true,
@@ -403,35 +438,46 @@ function Projects() {
         '(prefers-reduced-motion: reduce)',
       ).matches;
 
-      const elements = gsap.utils.toArray(
-        '.project-featured, .project-card',
+      const featuredElements = gsap.utils.toArray(
+        '.project-featured',
+        sectionRef.current,
+      );
+
+      const regularElements = gsap.utils.toArray(
+        '.project-card',
+        sectionRef.current,
       );
 
       if (reducedMotion) {
-        gsap.set(elements, { opacity: 1, y: 0 });
+        gsap.set([...featuredElements, ...regularElements], {
+          opacity: 1,
+          y: 0,
+        });
         return;
       }
 
-      gsap.fromTo(
-        '.project-featured',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none none',
-          },
-        },
-      );
-
-      if (regularProjects.length > 0) {
+      if (featuredElements.length) {
         gsap.fromTo(
-          '.project-card',
+          featuredElements,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+            },
+          },
+        );
+      }
+
+      if (regularElements.length) {
+        gsap.fromTo(
+          regularElements,
           { opacity: 0, y: 20 },
           {
             opacity: 1,
@@ -440,7 +486,7 @@ function Projects() {
             stagger: 0.15,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: '.project-grid',
+              trigger: regularElements[0],
               start: 'top 85%',
               toggleActions: 'play none none none',
             },
@@ -460,6 +506,7 @@ function Projects() {
     <section
       ref={sectionRef}
       id="projects"
+      aria-labelledby="projects-heading"
       className="relative px-4 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32"
     >
       <div className="mx-auto w-full max-w-7xl">
@@ -474,7 +521,10 @@ function Projects() {
                 Systems / Applications / Research
               </p>
 
-              <h2 className="mt-4 text-4xl font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+              <h2
+                id="projects-heading"
+                className="mt-4 text-4xl font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl"
+              >
                 Built to solve
                 <span className="text-white/40"> real problems.</span>
               </h2>
@@ -505,17 +555,17 @@ function Projects() {
               featuredProjects.length > 0 ? 'mt-5' : 'mt-12 sm:mt-16'
             }`}
           >
-            {regularProjects.map((project) => (
+            {regularProjects.map((project, index) => (
               <ProjectCard
                 key={project.id ?? project.title}
                 project={project}
-                index={projects.indexOf(project)}
+                index={index}
               />
             ))}
           </div>
         )}
 
-        <div className="mt-10 flex items-center justify-between border-t border-white/[0.08] pt-5">
+        <div className="mt-10 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
             Project Archive
           </span>

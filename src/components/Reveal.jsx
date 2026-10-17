@@ -18,41 +18,58 @@ function Reveal({
 
   useGSAP(
     () => {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
+      const element = ref.current;
 
-      if (prefersReducedMotion) {
-        gsap.set(ref.current, {
-          opacity: 1,
-          y: 0,
-        });
+      if (!element) return;
 
-        return;
-      }
+      const media = gsap.matchMedia();
 
-      gsap.fromTo(
-        ref.current,
-        {
-          opacity: 0,
-          y,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration,
-          delay,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: ref.current,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
+      // Respect the visitor's motion preference.
+      media.add(
+        '(prefers-reduced-motion: reduce)',
+        () => {
+          gsap.set(element, {
+            autoAlpha: 1,
+            y: 0,
+          });
         }
       );
+
+      // Animate only when motion is permitted.
+      media.add(
+        '(prefers-reduced-motion: no-preference)',
+        () => {
+          gsap.fromTo(
+            element,
+            {
+              autoAlpha: 0,
+              y,
+            },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration,
+              delay,
+              ease: 'power3.out',
+              overwrite: 'auto',
+              scrollTrigger: {
+                trigger: element,
+                start: 'top 85%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+            }
+          );
+        }
+      );
+
+      // Clean up animations and ScrollTriggers created by matchMedia.
+      return () => media.revert();
     },
     {
       scope: ref,
+      dependencies: [y, duration, delay],
+      revertOnUpdate: true,
     }
   );
 
