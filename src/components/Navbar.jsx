@@ -1,6 +1,5 @@
 //src/components/Navbar.jsx
 
-
 import { useEffect, useState } from 'react';
 
 const navItems = [
@@ -28,20 +27,25 @@ function Navbar() {
 
       animationFrameId = window.requestAnimationFrame(() => {
         const viewportAnchor = window.innerHeight * 0.3;
-
-        // Highlight the last section that has reached the viewport anchor.
         let currentSection = sections[0]?.id ?? 'home';
+        let closestDistance = Infinity;
 
         for (const section of sections) {
+          const distance = Math.abs(
+            section.getBoundingClientRect().top - viewportAnchor,
+          );
+
           if (section.getBoundingClientRect().top <= viewportAnchor) {
             currentSection = section.id;
-          } else {
-            break;
+            closestDistance = distance;
+          } else if (closestDistance === Infinity && distance < closestDistance) {
+            currentSection = section.id;
+            closestDistance = distance;
           }
         }
 
         setActiveSection((previous) =>
-          previous === currentSection ? previous : currentSection
+          previous === currentSection ? previous : currentSection,
         );
 
         setIsScrolled(window.scrollY > 12);
@@ -50,7 +54,6 @@ function Navbar() {
       });
     };
 
-    // Initial state.
     updateNavigation();
 
     window.addEventListener('scroll', updateNavigation, {
@@ -68,7 +71,7 @@ function Navbar() {
     };
   }, []);
 
-  // Close the mobile menu when Escape is pressed or desktop width is reached.
+  // Close the mobile menu with Escape or when desktop width is reached.
   useEffect(() => {
     if (!isOpen) return;
 

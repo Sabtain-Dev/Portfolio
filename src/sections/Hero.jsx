@@ -1,6 +1,5 @@
 // src/sections/Hero.jsx
 
-
 import { lazy, Suspense, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -25,7 +24,7 @@ function Hero() {
   useGSAP(
     () => {
       const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
+        '(prefers-reduced-motion: reduce)',
       ).matches;
 
       if (prefersReducedMotion) {
@@ -35,7 +34,7 @@ function Hero() {
             opacity: 1,
             y: 0,
             scale: 1,
-          }
+          },
         );
 
         return;
@@ -60,7 +59,7 @@ function Hero() {
             y: 45,
             duration: 0.9,
           },
-          '-=0.3'
+          '-=0.3',
         )
         .from(
           '.hero-description',
@@ -69,7 +68,7 @@ function Hero() {
             y: 25,
             duration: 0.7,
           },
-          '-=0.45'
+          '-=0.45',
         )
         .from(
           '.hero-actions',
@@ -78,7 +77,7 @@ function Hero() {
             y: 20,
             duration: 0.6,
           },
-          '-=0.35'
+          '-=0.35',
         )
         .from(
           '.hero-panel',
@@ -88,7 +87,7 @@ function Hero() {
             scale: 0.97,
             duration: 0.9,
           },
-          '-=0.45'
+          '-=0.45',
         );
 
       gsap.to('.hero-grid', {
@@ -131,19 +130,19 @@ function Hero() {
             end: '70% top',
             scrub: true,
           },
-        }
+        },
       );
     },
     {
       scope: heroRef,
-    }
+    },
   );
 
   return (
     <section
       ref={heroRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pt-24 sm:px-8 lg:px-10"
+      className="hero-viewport relative flex min-h-screen items-center overflow-hidden px-4 pt-24 sm:px-8 lg:px-10"
     >
       {/* Background grid */}
       <div
@@ -164,9 +163,7 @@ function Hero() {
         {/* Main content */}
         <div>
           <div className="hero-label">
-            <SectionLabel>
-              {portfolio.profile.role}
-            </SectionLabel>
+            <SectionLabel>{portfolio.profile.role}</SectionLabel>
           </div>
 
           <h1 className="hero-title max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white min-[375px]:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem]">
@@ -184,9 +181,7 @@ function Hero() {
           </p>
 
           <div className="hero-actions mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
-            <Button href="#projects">
-              Explore Projects
-            </Button>
+            <Button href="#projects">Explore Projects</Button>
 
             <Button href="#contact" variant="secondary">
               Let's Connect
