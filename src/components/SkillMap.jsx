@@ -1,7 +1,150 @@
 // src/components/SkillMap.jsx
 
 import { useMemo, useState } from 'react';
+import {
+  siCss,
+  siDocker,
+  siFastapi,
+  siGradio,
+  siGsap,
+  siGithubactions,
+  siHtml5,
+  siHuggingface,
+  siJavascript,
+  siLangchain,
+  siLanggraph,
+  siMongodb,
+  siNetlify,
+  siNumpy,
+  siPandas,
+  siPython,
+  siPytorch,
+  siReact,
+  siRender,
+  siStreamlit,
+  siSupabase,
+  siTailwindcss,
+  siTensorflow,
+  siThreedotjs,
+  siVercel,
+} from 'simple-icons';
 import portfolio from '../data/portfolio.js';
+
+const skillIcons = {
+  Python: siPython,
+  PyTorch: siPytorch,
+  Tensorflow: siTensorflow,
+  Pandas: siPandas,
+  NumPy: siNumpy,
+  Transformers: siHuggingface,
+  'Hugging Face': siHuggingface,
+  Langchain: siLangchain,
+  LangGraph: siLanggraph,
+  FastAPI: siFastapi,
+  'Docker Compose': siDocker,
+  Docker: siDocker,
+  'GitHub Actions': siGithubactions,
+  React: siReact,
+  JavaScript: siJavascript,
+  HTML: siHtml5,
+  CSS: siCss,
+  'Tailwind CSS': siTailwindcss,
+  Streamlit: siStreamlit,
+  Gradio: siGradio,
+  'Three.js': siThreedotjs,
+  GSAP: siGsap,
+  Vercel: siVercel,
+  Render: siRender,
+  'MongoDB Atlas': siMongodb,
+  'Hugging Face Spaces': siHuggingface,
+  Netlify: siNetlify,
+  Superbase: siSupabase,
+};
+
+function normalizeSkillLabel(label) {
+  return label.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+const brandSkillIcons = Object.fromEntries(
+  Object.entries(skillIcons).map(([label, icon]) => [
+    normalizeSkillLabel(label),
+    icon,
+  ]),
+);
+
+const skillIconComponents = Object.fromEntries(
+  Object.entries({
+    Whisper: 'openai',
+    'LLM Applications': 'brain',
+    Embeddings: 'vector',
+    ChromaDB: 'database',
+    'Model Evaluation': 'chart',
+    RAG: 'rag',
+    'REST APIs': 'api',
+    'PEFT / LoRA': 'lora',
+  }).map(([label, icon]) => [normalizeSkillLabel(label), icon]),
+);
+
+const skillIconPaths = {
+  openai: [
+    'M11.217 19.384a3.501 3.501 0 0 0 6.783 -1.217v-5.167l-6 -3.35',
+    'M5.214 15.014a3.501 3.501 0 0 0 4.446 5.266l4.34 -2.534v-6.946',
+    'M6 7.63c-1.391 -.236 -2.787 .395 -3.534 1.689a3.474 3.474 0 0 0 1.271 4.745l4.263 2.514l6 -3.348',
+    'M12.783 4.616a3.501 3.501 0 0 0 -6.783 1.217v5.067l6 3.45',
+    'M18.786 8.986a3.501 3.501 0 0 0 -4.446 -5.266l-4.34 2.534v6.946',
+    'M18 16.302c1.391 .236 2.787 -.395 3.534 -1.689a3.474 3.474 0 0 0 -1.271 -4.745l-4.308 -2.514l-5.955 3.42',
+  ],
+  brain: [
+    'M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8',
+    'M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8',
+    'M17.5 16a3.5 3.5 0 0 0 0 -7h-.5',
+    'M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0',
+    'M6.5 16a3.5 3.5 0 0 1 0 -7h.5',
+    'M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10',
+  ],
+  vector: [
+    'M3 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2',
+    'M17 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2',
+    'M17 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2',
+    'M3 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2',
+    'M5 7v10M19 7v10M7 5h10M7 19h10',
+  ],
+  database: [
+    'M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0',
+    'M4 6v6a8 3 0 0 0 16 0v-6',
+    'M4 12v6a8 3 0 0 0 16 0v-6',
+  ],
+  chart: [
+    'M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6',
+    'M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10',
+    'M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14',
+    'M4 20h14',
+  ],
+  rag: [
+    'M4 5h8v6H4zM12 13h8v6h-8z',
+    'M12 8h3a2 2 0 0 1 2 2v3',
+    'M8 11v4a2 2 0 0 0 2 2h2',
+  ],
+  api: [
+    'M5 7h14M5 12h14M5 17h14',
+    'M8 5v4M16 10v4M10 15v4',
+  ],
+  lora: [
+    'M5 4v16M19 4v16',
+    'M5 8h5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h5',
+    'M5 16h5a2 2 0 0 0 2-2v-4a2 2 0 0 1 2-2h5',
+  ],
+};
+
+function getSkillInitials(label) {
+  return label
+    .split(/[^a-z0-9]+/i)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+}
 
 function normalizeSkills(source) {
   if (Array.isArray(source)) {
@@ -127,11 +270,103 @@ function SkillMap() {
 
                 if (!label) return null;
 
+                const normalizedLabel = normalizeSkillLabel(label);
+                const icon = brandSkillIcons[normalizedLabel];
+                const skillIcon =
+                  skillIconComponents[normalizedLabel] ||
+                  (normalizedLabel.includes('lora') ||
+                  normalizedLabel.includes('peft')
+                    ? 'lora'
+                    : undefined);
+                const isSnapdeploy = normalizedLabel === 'snapdeploy';
+                const needsLightBackground = ['pandas', 'numpy'].includes(
+                  normalizedLabel,
+                );
+                const iconColor =
+                  icon?.hex === '000000' ? '#f4f4f5' : `#${icon?.hex}`;
+
                 return (
                   <li
                     key={`${activeGroup.id}-${label}-${index}`}
-                    className="max-w-full rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5 text-sm leading-5 text-white/65 transition-colors duration-200 hover:border-[#00d9ff]/30 hover:text-[#00d9ff]"
+                    className="group/skill flex max-w-full items-center gap-2.5 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5 text-sm leading-5 text-white/65 transition-colors duration-200 hover:border-[#00d9ff]/30 hover:text-[#00d9ff]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-5 w-5 shrink-0 items-center justify-center text-[#00d9ff] transition-transform duration-300 group-hover/skill:-translate-y-0.5 group-hover/skill:scale-110 group-hover/skill:-rotate-6 motion-reduce:transition-none"
+                      style={{
+                        ...(skillIcon && {
+                          color:
+                            label === 'Whisper' ? '#f4f4f5' : '#00d9ff',
+                        }),
+                        ...(icon && {
+                          color: iconColor,
+                          filter: `drop-shadow(0 0 5px ${iconColor}66)`,
+                          backgroundColor: needsLightBackground
+                            ? '#ffffff'
+                            : undefined,
+                          borderRadius: needsLightBackground
+                            ? '4px'
+                            : undefined,
+                          padding: needsLightBackground ? '2px' : undefined,
+                        }),
+                      }}
+                    >
+                      {skillIcon ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-full w-full"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          {skillIconPaths[skillIcon].map((path) => (
+                            <path key={path} d={path} />
+                          ))}
+                        </svg>
+                      ) : isSnapdeploy ? (
+                        <span className="relative h-5 w-5 overflow-hidden">
+                          <img
+                            src="/snapdeploy-icon.png"
+                            alt=""
+                            className="absolute left-[-5px] top-0 h-[30px] w-[30px] max-w-none"
+                          />
+                        </span>
+                      ) : icon ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-full w-full fill-current"
+                        >
+                          <path d={icon.path} />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" className="h-full w-full">
+                          <rect
+                            x="1"
+                            y="1"
+                            width="22"
+                            height="22"
+                            rx="6"
+                            fill="currentColor"
+                            fillOpacity="0.12"
+                            stroke="currentColor"
+                            strokeOpacity="0.55"
+                          />
+                          <text
+                            x="12"
+                            y="12"
+                            dominantBaseline="central"
+                            textAnchor="middle"
+                            fill="currentColor"
+                            fontSize="8"
+                            fontWeight="700"
+                          >
+                            {getSkillInitials(label)}
+                          </text>
+                        </svg>
+                      )}
+                    </span>
                     <span className="break-words">{label}</span>
                   </li>
                 );
