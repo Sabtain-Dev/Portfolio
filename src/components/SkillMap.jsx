@@ -5,8 +5,10 @@ import {
   siCss,
   siDocker,
   siFastapi,
+  siGit,
   siGradio,
   siGsap,
+  siGithub,
   siGithubactions,
   siHtml5,
   siHuggingface,
@@ -43,6 +45,8 @@ const skillIcons = {
   FastAPI: siFastapi,
   'Docker Compose': siDocker,
   Docker: siDocker,
+  Git: siGit,
+  GitHub: siGithub,
   'GitHub Actions': siGithubactions,
   React: siReact,
   JavaScript: siJavascript,
@@ -146,6 +150,96 @@ function getSkillInitials(label) {
     .toUpperCase();
 }
 
+export function SkillIcon({ label }) {
+  const normalizedLabel = normalizeSkillLabel(label);
+  const icon = brandSkillIcons[normalizedLabel];
+  const skillIcon =
+    skillIconComponents[normalizedLabel] ||
+    (normalizedLabel.includes('lora') || normalizedLabel.includes('peft')
+      ? 'lora'
+      : undefined);
+  const isSnapdeploy = normalizedLabel === 'snapdeploy';
+  const needsLightBackground = ['pandas', 'numpy'].includes(normalizedLabel);
+  const iconColor =
+    normalizedLabel === 'github'
+      ? '#f4f4f5'
+      : icon?.hex === '000000'
+        ? '#f4f4f5'
+        : `#${icon?.hex}`;
+
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-4 w-4 shrink-0 items-center justify-center text-[#00d9ff] transition-transform duration-300 group-hover/skill:-translate-y-0.5 group-hover/skill:scale-110 group-hover/skill:-rotate-6 motion-reduce:transition-none"
+      style={{
+        ...(skillIcon && {
+          color: label === 'Whisper' ? '#f4f4f5' : '#00d9ff',
+        }),
+        ...(icon && {
+          color: iconColor,
+          filter: `drop-shadow(0 0 5px ${iconColor}66)`,
+          backgroundColor: needsLightBackground ? '#ffffff' : undefined,
+          borderRadius: needsLightBackground ? '4px' : undefined,
+          padding: needsLightBackground ? '2px' : undefined,
+        }),
+      }}
+    >
+      {skillIcon ? (
+        <svg
+          viewBox="0 0 24 24"
+          className="h-full w-full"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {skillIconPaths[skillIcon].map((path) => (
+            <path key={path} d={path} />
+          ))}
+        </svg>
+      ) : isSnapdeploy ? (
+        <span className="relative h-4 w-4 overflow-hidden">
+          <img
+            src="/snapdeploy-icon.png"
+            alt=""
+            className="absolute left-[-5px] top-0 h-[30px] w-[30px] max-w-none"
+          />
+        </span>
+      ) : icon ? (
+        <svg viewBox="0 0 24 24" className="h-full w-full fill-current">
+          <path d={icon.path} />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="h-full w-full">
+          <rect
+            x="1"
+            y="1"
+            width="22"
+            height="22"
+            rx="6"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeOpacity="0.55"
+          />
+          <text
+            x="12"
+            y="12"
+            dominantBaseline="central"
+            textAnchor="middle"
+            fill="currentColor"
+            fontSize="8"
+            fontWeight="700"
+          >
+            {getSkillInitials(label)}
+          </text>
+        </svg>
+      )}
+    </span>
+  );
+}
+
 function normalizeSkills(source) {
   if (Array.isArray(source)) {
     return source.map((group, index) => ({
@@ -202,10 +296,10 @@ function SkillMap() {
       <div className="relative grid min-w-0 lg:grid-cols-[0.72fr_1.28fr]">
         <div className="min-w-0 border-b border-white/[0.07] p-4 sm:p-7 lg:border-b-0 lg:border-r lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00d9ff]/70">
+            <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.2em] text-[#00d9ff]/70">
               Capability Map
             </p>
-            <span className="font-mono text-[10px] text-white/35">
+            <span className="font-mono text-[length:var(--section-label-font-size)] text-white/35">
               {String(groups.length).padStart(2, '0')} DOMAINS
             </span>
           </div>
@@ -231,11 +325,11 @@ function SkillMap() {
                       : 'border-white/[0.06] bg-white/[0.015] text-white/55 hover:border-white/[0.14] hover:text-white/85'
                   }`}
                 >
-                  <span className="min-w-0 break-words font-mono text-[10px] uppercase leading-5 tracking-[0.08em] sm:text-[11px]">
+                  <span className="min-w-0 break-words font-mono text-[length:var(--section-label-font-size)] uppercase leading-5 tracking-[0.08em]">
                     {group.label}
                   </span>
 
-                  <span className="shrink-0 font-mono text-[10px] text-white/35">
+                  <span className="shrink-0 font-mono text-[length:var(--section-label-font-size)] text-white/35">
                     {String(group.skills.length).padStart(2, '0')}
                   </span>
                 </button>
@@ -247,7 +341,7 @@ function SkillMap() {
         <div className="min-w-0 p-4 sm:p-7 lg:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.07] pb-5">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
+              <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.2em] text-white/35">
                 Selected domain
               </p>
               <h3 className="mt-2 break-words text-xl font-semibold leading-snug text-white sm:text-2xl">
@@ -255,7 +349,7 @@ function SkillMap() {
               </h3>
             </div>
 
-            <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.05] px-3 py-1.5 font-mono text-[10px] text-[#00d9ff]/80">
+            <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.05] px-3 py-1.5 font-mono text-[length:var(--section-label-font-size)] text-[#00d9ff]/80">
               {activeGroup.skills.length} skills
             </span>
           </div>
@@ -270,103 +364,12 @@ function SkillMap() {
 
                 if (!label) return null;
 
-                const normalizedLabel = normalizeSkillLabel(label);
-                const icon = brandSkillIcons[normalizedLabel];
-                const skillIcon =
-                  skillIconComponents[normalizedLabel] ||
-                  (normalizedLabel.includes('lora') ||
-                  normalizedLabel.includes('peft')
-                    ? 'lora'
-                    : undefined);
-                const isSnapdeploy = normalizedLabel === 'snapdeploy';
-                const needsLightBackground = ['pandas', 'numpy'].includes(
-                  normalizedLabel,
-                );
-                const iconColor =
-                  icon?.hex === '000000' ? '#f4f4f5' : `#${icon?.hex}`;
-
                 return (
                   <li
                     key={`${activeGroup.id}-${label}-${index}`}
                     className="group/skill flex max-w-full items-center gap-2.5 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5 text-sm leading-5 text-white/65 transition-colors duration-200 hover:border-[#00d9ff]/30 hover:text-[#00d9ff]"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="flex h-5 w-5 shrink-0 items-center justify-center text-[#00d9ff] transition-transform duration-300 group-hover/skill:-translate-y-0.5 group-hover/skill:scale-110 group-hover/skill:-rotate-6 motion-reduce:transition-none"
-                      style={{
-                        ...(skillIcon && {
-                          color:
-                            label === 'Whisper' ? '#f4f4f5' : '#00d9ff',
-                        }),
-                        ...(icon && {
-                          color: iconColor,
-                          filter: `drop-shadow(0 0 5px ${iconColor}66)`,
-                          backgroundColor: needsLightBackground
-                            ? '#ffffff'
-                            : undefined,
-                          borderRadius: needsLightBackground
-                            ? '4px'
-                            : undefined,
-                          padding: needsLightBackground ? '2px' : undefined,
-                        }),
-                      }}
-                    >
-                      {skillIcon ? (
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-full w-full"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          {skillIconPaths[skillIcon].map((path) => (
-                            <path key={path} d={path} />
-                          ))}
-                        </svg>
-                      ) : isSnapdeploy ? (
-                        <span className="relative h-5 w-5 overflow-hidden">
-                          <img
-                            src="/snapdeploy-icon.png"
-                            alt=""
-                            className="absolute left-[-5px] top-0 h-[30px] w-[30px] max-w-none"
-                          />
-                        </span>
-                      ) : icon ? (
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-full w-full fill-current"
-                        >
-                          <path d={icon.path} />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" className="h-full w-full">
-                          <rect
-                            x="1"
-                            y="1"
-                            width="22"
-                            height="22"
-                            rx="6"
-                            fill="currentColor"
-                            fillOpacity="0.12"
-                            stroke="currentColor"
-                            strokeOpacity="0.55"
-                          />
-                          <text
-                            x="12"
-                            y="12"
-                            dominantBaseline="central"
-                            textAnchor="middle"
-                            fill="currentColor"
-                            fontSize="8"
-                            fontWeight="700"
-                          >
-                            {getSkillInitials(label)}
-                          </text>
-                        </svg>
-                      )}
-                    </span>
+                    <SkillIcon label={label} />
                     <span className="break-words">{label}</span>
                   </li>
                 );

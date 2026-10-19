@@ -91,6 +91,8 @@ const portfolio = {
         'Git',
         'GitHub',
         'Streamlit',
+        'Numpy',
+        'Pandas',
       ],
       achievements: [
         'Successfully developed and delivered multiple Python mini-projects, demonstrating strong proficiency in programming fundamentals and practical software development.',
@@ -280,6 +282,8 @@ const portfolio = {
         'REST APIs',
         'Docker',
         'Docker Compose',
+        'Git',
+        'GitHub',
         'GitHub Actions',
       ],
     },

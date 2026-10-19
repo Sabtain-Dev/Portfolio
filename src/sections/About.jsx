@@ -117,7 +117,7 @@ function About() {
               {/* Focus areas */}
               <Reveal delay={0.3}>
                 <div className="mt-9">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/25">
+                  <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.24em] text-white/25">
                     Current focus
                   </p>
 
@@ -125,7 +125,7 @@ function About() {
                     {(portfolio.focus ?? []).map((area) => (
                       <span
                         key={area}
-                        className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-white/45 transition-colors duration-300 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.05] hover:text-[#00d9ff]"
+                        className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.08em] text-white/45 transition-colors duration-300 hover:border-[#00d9ff]/30 hover:bg-[#00d9ff]/[0.05] hover:text-[#00d9ff]"
                       >
                         {area}
                       </span>
@@ -151,11 +151,11 @@ function About() {
 
                   <div className="relative">
                     <div className="flex items-center justify-between gap-4">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#00d9ff]/65">
+                      <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.24em] text-[#00d9ff]/65">
                         Engineering approach
                       </p>
 
-                      <span className="hidden font-mono text-[8px] uppercase tracking-[0.18em] text-white/15 sm:block">
+                      <span className="hidden font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-white/15 sm:block">
                         SYSTEMS / 01
                       </span>
                     </div>
@@ -186,7 +186,7 @@ function About() {
                         },
                       ].map((layer) => (
                         <div key={layer.number} className="group/layer">
-                          <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 transition-colors group-hover/layer:text-[#00d9ff]/60">
+                          <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.2em] text-white/25 transition-colors group-hover/layer:text-[#00d9ff]/60">
                             Layer {layer.number}
                           </p>
 
@@ -194,7 +194,7 @@ function About() {
                             {layer.title}
                           </p>
 
-                          <p className="mt-1 text-xs leading-5 text-white/35">
+                          <p className="mt-1 text-[length:var(--section-copy-font-size)] leading-6 text-white/35">
                             {layer.description}
                           </p>
                         </div>
@@ -218,7 +218,7 @@ function About() {
                       />
 
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/45 transition-colors group-hover/principle:text-[#00d9ff]">
+                        <span className="font-mono text-[length:var(--section-label-font-size)] tracking-[0.2em] text-[#00d9ff]/45 transition-colors group-hover/principle:text-[#00d9ff]">
                           {principle.number}
                         </span>
 
@@ -234,12 +234,12 @@ function About() {
                         {principle.title}
                       </h3>
 
-                      <p className="mt-2 text-xs leading-5 text-white/35 transition-colors group-hover/principle:text-white/50">
+                      <p className="mt-2 text-[length:var(--section-copy-font-size)] leading-6 text-white/35 transition-colors group-hover/principle:text-white/50">
                         {principle.description}
                       </p>
 
                       <div className="mt-7 flex items-center justify-between">
-                        <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/15">
+                        <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-white/15">
                           Engineering principle
                         </span>
 
@@ -271,7 +271,7 @@ function About() {
                 </h2>
               </div>
 
-              <p className="max-w-sm text-xs leading-6 text-white/30 sm:text-right">
+              <p className="max-w-sm text-[length:var(--section-copy-font-size)] leading-6 text-white/30 sm:text-right">
                 A connected view of the technologies I use across AI,
                 backend, infrastructure, and frontend engineering.
               </p>
@@ -319,11 +319,11 @@ function About() {
               <Reveal delay={0.3}>
                 <div className="mt-10 max-w-xl">
                   <div className="mb-4 flex items-center justify-between">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/25">
+                    <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.24em] text-white/25">
                       Engineering path
                     </p>
 
-                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#00d9ff]/45">
+                    <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.2em] text-[#00d9ff]/45">
                       End-to-end
                     </span>
                   </div>
@@ -342,11 +342,11 @@ function About() {
                             />
                           )}
 
-                          <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[8px] text-white/35 transition-all duration-300 group-hover/path-node:border-[#00d9ff]/40 group-hover/path-node:text-[#00d9ff]">
+                          <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[length:var(--section-label-font-size)] text-white/35 transition-all duration-300 group-hover/path-node:border-[#00d9ff]/40 group-hover/path-node:text-[#00d9ff]">
                             {number}
                           </div>
 
-                          <span className="mt-3 text-center font-mono text-[8px] uppercase tracking-[0.12em] text-white/40 transition-colors group-hover/path-node:text-white/70">
+                          <span className="mt-3 text-center font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.12em] text-white/40 transition-colors group-hover/path-node:text-white/70">
                             {label}
                           </span>
                         </div>
@@ -390,11 +390,11 @@ function About() {
 
                     <div className="relative flex h-full flex-col">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] tracking-[0.2em] text-[#00d9ff]/60">
+                        <span className="font-mono text-[length:var(--section-label-font-size)] tracking-[0.2em] text-[#00d9ff]/60">
                           {String(index + 1).padStart(2, '0')}
                         </span>
 
-                        <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/15">
+                        <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.16em] text-white/15">
                           SERVICE
                         </span>
                       </div>
@@ -404,7 +404,7 @@ function About() {
                           {service.title}
                         </h3>
 
-                        <p className="mt-4 max-w-sm text-xs leading-6 text-white/40 transition-colors duration-300 group-hover/service:text-white/50 sm:text-sm sm:leading-7">
+                        <p className="mt-4 max-w-sm text-[length:var(--section-copy-font-size)] leading-6 text-white/40 transition-colors duration-300 group-hover/service:text-white/50 sm:leading-7">
                           {service.description}
                         </p>
                       </div>
@@ -416,7 +416,7 @@ function About() {
                             className="h-px w-8 bg-[#00d9ff]/30 transition-all duration-300 group-hover/service:w-14 group-hover/service:bg-[#00d9ff]"
                           />
 
-                          <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/20 transition-colors duration-300 group-hover/service:text-[#00d9ff]/60">
+                          <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-white/20 transition-colors duration-300 group-hover/service:text-[#00d9ff]/60">
                             Engineering capability
                           </span>
                         </div>

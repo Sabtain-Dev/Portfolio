@@ -2,7 +2,127 @@
 
 import Reveal from '../components/Reveal';
 import SectionLabel from '../components/SectionLabel';
+import { SkillIcon } from '../components/SkillMap';
 import portfolio from '../data/portfolio.js';
+
+const monthNames = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+];
+
+function getDateDay(value, boundary) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+
+  const dateOnlyMatch = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnlyMatch) {
+    const year = Number(dateOnlyMatch[1]);
+    const month = Number(dateOnlyMatch[2]);
+    const day = Number(dateOnlyMatch[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year &&
+      date.getUTCMonth() === month - 1 &&
+      date.getUTCDate() === day
+      ? Math.floor(date.getTime() / 86400000)
+      : null;
+  }
+
+  const yearOnlyMatch = value.trim().match(/^(\d{4})$/);
+  if (yearOnlyMatch) {
+    const year = Number(yearOnlyMatch[1]);
+    const date = new Date(Date.UTC(year, boundary === 'end' ? 11 : 0, boundary === 'end' ? 31 : 1));
+    return Math.floor(date.getTime() / 86400000);
+  }
+
+  const monthYearMatch = value.trim().match(/^([a-z]+)\s+(\d{4})$/i);
+  if (monthYearMatch) {
+    const month = monthNames.indexOf(monthYearMatch[1].toLowerCase());
+    if (month !== -1) {
+      const year = Number(monthYearMatch[2]);
+      const date = boundary === 'end'
+        ? new Date(Date.UTC(year, month + 1, 0))
+        : new Date(Date.UTC(year, month, 1));
+      return Math.floor(date.getTime() / 86400000);
+    }
+  }
+
+  return null;
+}
+
+function getExperienceStatus(experience) {
+  const startDay = getDateDay(experience.startDate, 'start');
+  const endDay = getDateDay(experience.endDate, 'end');
+  const today = new Date();
+  const currentDay = Math.floor(
+    Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000,
+  );
+
+  if (startDay === null || (experience.endDate && endDay === null)) {
+    return 'unknown';
+  }
+  if (endDay !== null && endDay < startDay) return 'unknown';
+  if (startDay > currentDay) return 'upcoming';
+  if (endDay !== null && endDay < currentDay) return 'completed';
+  if (endDay !== null || experience.current) return 'in-progress';
+  return 'unknown';
+}
+
+function getTypeStyle(type) {
+  const normalizedType = type?.toLowerCase().trim();
+  if (normalizedType === 'internship') {
+    return 'border-[#00d9ff]/25 bg-[#00d9ff]/[0.06] text-[#00d9ff]/80';
+  }
+  if (normalizedType === 'job' || normalizedType === 'full-time') {
+    return 'border-violet-400/25 bg-violet-400/[0.07] text-violet-300/90';
+  }
+  if (normalizedType === 'contract' || normalizedType === 'freelance') {
+    return 'border-amber-300/25 bg-amber-300/[0.06] text-amber-200/85';
+  }
+  return 'border-white/[0.08] bg-white/[0.02] text-white/50';
+}
+
+function getStatusStyle(status) {
+  if (status === 'in-progress') {
+    return 'border-[#00d9ff]/25 bg-[#00d9ff]/[0.06] text-[#00d9ff]/85';
+  }
+  if (status === 'completed') {
+    return 'border-emerald-300/20 bg-emerald-300/[0.05] text-emerald-200/75';
+  }
+  if (status === 'upcoming') {
+    return 'border-violet-300/25 bg-violet-300/[0.06] text-violet-200/85';
+  }
+  return 'border-white/[0.08] bg-white/[0.02] text-white/45';
+}
+
+function getStatusLabel(status) {
+  if (status === 'in-progress') return 'In progress';
+  if (status === 'completed') return 'Completed';
+  if (status === 'upcoming') return 'Upcoming';
+  return 'Dates unavailable';
+}
+
+function getLocationStyle(location) {
+  const normalizedLocation = location?.toLowerCase() ?? '';
+  if (normalizedLocation.includes('remote')) {
+    return 'border-[#00d9ff]/20 bg-[#00d9ff]/[0.04] text-[#00d9ff]/70';
+  }
+  if (normalizedLocation.includes('hybrid')) {
+    return 'border-violet-300/20 bg-violet-300/[0.05] text-violet-200/75';
+  }
+  if (normalizedLocation.includes('on-site') || normalizedLocation.includes('onsite')) {
+    return 'border-amber-300/20 bg-amber-300/[0.05] text-amber-200/75';
+  }
+  return 'border-white/[0.08] bg-white/[0.02] text-white/50';
+}
 
 function Experience() {
   const experiences = portfolio.experience ?? [];
@@ -49,7 +169,7 @@ function Experience() {
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#00d9ff]" />
                 </span>
 
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+                <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-white/40">
                   Professional journey
                 </span>
               </div>
@@ -65,11 +185,11 @@ function Experience() {
 
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#00d9ff]/65">
+                <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.22em] text-[#00d9ff]/65">
                   Experience overview
                 </span>
 
-                <span className="rounded-full border border-white/[0.08] px-3 py-1.5 font-mono text-[9px] text-white/35">
+                <span className="rounded-full border border-fuchsia-300/20 bg-fuchsia-300/[0.05] px-3 py-1.5 font-mono text-[length:var(--section-label-font-size)] text-fuchsia-200/75">
                   {String(experiences.length).padStart(2, '0')} RECORDS
                 </span>
               </div>
@@ -93,11 +213,11 @@ function Experience() {
                     key={item.label}
                     className="min-w-0 rounded-2xl border border-white/[0.06] bg-black/20 p-4 sm:p-5"
                   >
-                    <p className="font-mono text-[8px] uppercase leading-4 tracking-[0.14em] text-white/30">
+                    <p className="font-mono text-[length:var(--section-label-font-size)] uppercase leading-5 tracking-[0.14em] text-white/30">
                       {item.label}
                     </p>
 
-                    <p className="mt-3 break-words text-sm font-medium leading-5 text-white/75">
+                    <p className="mt-3 break-words text-base font-medium leading-6 text-white/75">
                       {item.value}
                     </p>
                   </div>
@@ -106,7 +226,7 @@ function Experience() {
 
               <div className="mt-7 h-px bg-gradient-to-r from-[#00d9ff]/30 via-white/[0.08] to-transparent" />
 
-              <p className="mt-5 max-w-xl text-xs leading-6 text-white/35">
+              <p className="mt-5 max-w-xl text-[length:var(--section-copy-font-size)] leading-6 text-white/35">
                 Each role represents an opportunity to connect technical
                 knowledge with practical engineering challenges.
               </p>
@@ -125,9 +245,10 @@ function Experience() {
 
               <div className="space-y-6 sm:space-y-8">
                 {experiences.map((experience, index) => {
+                  const status = getExperienceStatus(experience);
                   const period = [
                     experience.startDate,
-                    experience.current
+                    !experience.endDate && status === 'in-progress'
                       ? 'Present'
                       : experience.endDate,
                   ]
@@ -158,21 +279,19 @@ function Experience() {
                           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#00d9ff]/65">
+                                <span className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-[#00d9ff]/65">
                                   EXPERIENCE {String(index + 1).padStart(2, '0')}
                                 </span>
 
                                 {experience.type && (
-                                  <span className="rounded-full border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[9px] text-white/40">
+                                  <span className={`rounded-full border px-2.5 py-1 font-mono text-[length:var(--section-label-font-size)] ${getTypeStyle(experience.type)}`}>
                                     {experience.type}
                                   </span>
                                 )}
 
-                                {experience.current && (
-                                  <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.06] px-2.5 py-1 font-mono text-[9px] text-[#00d9ff]/80">
-                                    Current
+                                <span className={`rounded-full border px-2.5 py-1 font-mono text-[length:var(--section-label-font-size)] ${getStatusStyle(status)}`}>
+                                    {getStatusLabel(status)}
                                   </span>
-                                )}
                               </div>
 
                               <h3 className="mt-4 break-words text-xl font-semibold leading-snug tracking-[-0.025em] text-white sm:text-2xl lg:text-3xl">
@@ -186,13 +305,13 @@ function Experience() {
 
                             <div className="shrink-0 lg:max-w-[240px] lg:text-right">
                               {period && (
-                                <p className="font-mono text-[10px] leading-5 text-[#00d9ff]/70">
+                                <p className="font-mono text-[length:var(--section-label-font-size)] leading-5 text-[#00d9ff]/70">
                                   {period}
                                 </p>
                               )}
 
                               {experience.location && (
-                                <p className="mt-1 text-xs leading-5 text-white/30">
+                                <p className={`mt-1 inline-flex rounded-full border px-2.5 py-1 font-mono text-[length:var(--section-label-font-size)] leading-5 ${getLocationStyle(experience.location)}`}>
                                   {experience.location}
                                 </p>
                               )}
@@ -209,7 +328,7 @@ function Experience() {
                           {/* Responsibilities */}
                           {experience.responsibilities?.length > 0 && (
                             <div className="mt-7 border-t border-white/[0.06] pt-6">
-                              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
+                              <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-white/30">
                                 Responsibilities
                               </p>
 
@@ -218,7 +337,7 @@ function Experience() {
                                   (responsibility, responsibilityIndex) => (
                                     <li
                                       key={`${experience.id}-responsibility-${responsibilityIndex}`}
-                                      className="flex min-w-0 items-start gap-3 text-xs leading-6 text-white/45 sm:text-sm"
+                                      className="flex min-w-0 items-start gap-3 text-[length:var(--section-copy-font-size)] leading-6 text-white/45"
                                     >
                                       <span
                                         aria-hidden="true"
@@ -238,7 +357,7 @@ function Experience() {
                           {/* Achievements */}
                           {experience.achievements?.length > 0 && (
                             <div className="mt-7 border-t border-white/[0.06] pt-6">
-                              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
+                              <p className="font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.18em] text-white/30">
                                 Key Outcomes
                               </p>
 
@@ -247,7 +366,7 @@ function Experience() {
                                   (achievement, achievementIndex) => (
                                     <div
                                       key={`${experience.id}-achievement-${achievementIndex}`}
-                                      className="rounded-xl border border-white/[0.06] bg-black/20 p-4 text-xs leading-6 text-white/45 transition-colors duration-300 hover:border-[#00d9ff]/15 hover:text-white/65"
+                                      className="rounded-xl border border-white/[0.06] bg-black/20 p-4 text-[length:var(--section-copy-font-size)] leading-6 text-white/45 transition-colors duration-300 hover:border-[#00d9ff]/15 hover:text-white/65"
                                     >
                                       {achievement}
                                     </div>
@@ -264,8 +383,9 @@ function Experience() {
                                 (technology) => (
                                   <span
                                     key={technology}
-                                    className="max-w-full break-words rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 font-mono text-[9px] leading-4 text-white/40 transition-colors duration-300 hover:border-[#00d9ff]/20 hover:text-[#00d9ff]/80"
+                                    className="group/skill inline-flex max-w-full items-center gap-2 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2 font-mono text-[length:var(--section-label-font-size)] leading-5 text-white/55 transition-colors duration-200 hover:border-[#00d9ff]/30 hover:text-[#00d9ff]"
                                   >
+                                    <SkillIcon label={technology} />
                                     {technology}
                                   </span>
                                 )
