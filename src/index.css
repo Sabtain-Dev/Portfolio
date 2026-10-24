@@ -55,6 +55,20 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
+.download-progress {
+  animation: download-progress 5s ease-out forwards;
+}
+
+@keyframes download-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -127,5 +141,9 @@ canvas {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+
+  .download-progress {
+    animation-duration: 0.01ms;
   }
 }

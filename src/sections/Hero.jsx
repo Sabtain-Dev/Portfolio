@@ -1,6 +1,6 @@
 // src/sections/Hero.jsx
 
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -20,6 +20,28 @@ const showResumeButton = Boolean(resumeUrl && resumeUrl !== '#');
 
 function Hero() {
   const heroRef = useRef(null);
+  const downloadTimeoutRef = useRef(null);
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(downloadTimeoutRef.current);
+    },
+    [],
+  );
+
+  const handleResumeDownload = (event) => {
+    if (isDownloading) {
+      event.preventDefault();
+      return;
+    }
+
+    setIsDownloading(true);
+    downloadTimeoutRef.current = window.setTimeout(() => {
+      setIsDownloading(false);
+      downloadTimeoutRef.current = null;
+    }, 5000);
+  };
 
   useGSAP(
     () => {
@@ -192,7 +214,9 @@ function Hero() {
               <a
                 href={resumeUrl}
                 download
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#00d9ff]/30 bg-[#00d9ff]/[0.06] px-5 py-3 text-sm font-medium text-[#00d9ff] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d9ff]/60 hover:bg-[#00d9ff]/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                onClick={handleResumeDownload}
+                aria-busy={isDownloading}
+                className="relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full border border-[#00d9ff]/30 bg-[#00d9ff]/[0.06] px-5 py-3 text-sm font-medium text-[#00d9ff] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d9ff]/60 hover:bg-[#00d9ff]/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
               >
                 <svg
                   aria-hidden="true"
@@ -208,7 +232,17 @@ function Hero() {
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 17v3h14v-3" />
                 </svg>
-                {portfolio.resume.label || 'Download Resume'}
+                <span aria-live="polite">
+                  {isDownloading
+                    ? 'Downloading...'
+                    : portfolio.resume.label || 'Download Resume'}
+                </span>
+                {isDownloading && (
+                  <span
+                    aria-hidden="true"
+                    className="download-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#00d9ff]"
+                  />
+                )}
               </a>
             )}
           </div>

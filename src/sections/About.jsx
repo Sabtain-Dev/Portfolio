@@ -160,7 +160,7 @@ function About() {
                       </span>
                     </div>
 
-                    <p className="mt-6 max-w-3xl text-xl leading-8 tracking-[-0.02em] text-white/80 sm:text-2xl sm:leading-9 lg:text-[1.7rem] lg:leading-10">
+                    <p className="mt-6 max-w-3xl text-xl font-semibold leading-8 tracking-[-0.02em] text-white/90 sm:text-2xl sm:leading-9 lg:text-[1.7rem] lg:leading-10">
                       I build systems where models are only one part of the
                       solution. The real value comes from connecting
                       intelligence with reliable data, APIs, interfaces,

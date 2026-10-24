@@ -1,6 +1,7 @@
 //src/components/Navbar.jsx
 
 import { useEffect, useState } from 'react';
+import scrollToSection from '../utils/scrollToSection';
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -96,7 +97,8 @@ function Navbar() {
     };
   }, [isOpen]);
 
-  const handleNavigation = () => {
+  const handleNavigation = (event) => {
+    scrollToSection(event);
     setIsOpen(false);
   };
 
@@ -133,6 +135,7 @@ function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
+                onClick={handleNavigation}
                 aria-current={isActive ? 'location' : undefined}
                 className={`group relative rounded-sm py-2 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00d9ff] ${
                   isActive
