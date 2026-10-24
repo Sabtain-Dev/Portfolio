@@ -1,5 +1,7 @@
 // src/data/portfolio.js
 
+import resumeUrl from './resume.pdf';
+
 const portfolio = {
   profile: {
     name: 'Muhammad Sabtain Khan',
@@ -91,6 +93,8 @@ const portfolio = {
         'Git',
         'GitHub',
         'Streamlit',
+        'Numpy',
+        'Pandas',
       ],
       achievements: [
         'Successfully developed and delivered multiple Python mini-projects, demonstrating strong proficiency in programming fundamentals and practical software development.',
@@ -280,6 +284,8 @@ const portfolio = {
         'REST APIs',
         'Docker',
         'Docker Compose',
+        'Git',
+        'GitHub',
         'GitHub Actions',
       ],
     },
@@ -402,7 +408,7 @@ const portfolio = {
   ],
 
   resume: {
-    url: '/resume.pdf',
+    url: resumeUrl,
     label: 'Download Resume',
   },
 };

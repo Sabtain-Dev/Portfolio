@@ -1,5 +1,6 @@
 
 import portfolio from '../data/portfolio.js';
+import scrollToSection from '../utils/scrollToSection';
 
 function Footer() {
   const profile = portfolio.profile ?? {};
@@ -23,6 +24,7 @@ function Footer() {
 
           <a
             href="#home"
+            onClick={scrollToSection}
             className="inline-flex min-h-10 items-center gap-2 self-start text-white/45 transition-colors hover:text-[#00d9ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d9ff]/70 sm:self-auto"
           >
             Back to top

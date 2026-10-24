@@ -11,6 +11,10 @@
   --text-secondary: #8a8a8a;
   --text-muted: #5c5c5c;
 
+  /* Tune small labels and supporting text across the About, Experience, and Skill Map sections here. */
+  --section-label-font-size: 0.70rem;
+  --section-copy-font-size: 0.875rem;
+
   --accent: #00d9ff;
   --accent-soft: rgba(0, 217, 255, 0.12);
 
@@ -49,6 +53,20 @@ html {
 /* Keep anchored sections clear of the fixed Navbar */
 section[id] {
   scroll-margin-top: 5.5rem;
+}
+
+.download-progress {
+  animation: download-progress 5s ease-out forwards;
+}
+
+@keyframes download-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 body {
@@ -123,5 +141,9 @@ canvas {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+
+  .download-progress {
+    animation-duration: 0.01ms;
   }
 }
