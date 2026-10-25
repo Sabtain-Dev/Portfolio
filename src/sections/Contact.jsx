@@ -1,6 +1,7 @@
 //src/sections/Contact.jsx
 
 import portfolio from '../data/portfolio.js';
+import { siGithub } from 'simple-icons';
 
 import SectionLabel from '../components/SectionLabel';
 import Button from '../components/Button';
@@ -28,18 +29,21 @@ function Contact() {
   const contactLinks = [
     {
       label: 'Email',
+      icon: 'gmail',
       value: email,
       href: email ? `mailto:${email}` : '',
       external: false,
     },
     {
       label: 'GitHub',
+      icon: siGithub,
       value: formatSocialUrl(social.github),
       href: social.github || '',
       external: true,
     },
     {
       label: 'LinkedIn',
+      icon: 'linkedin',
       value: formatSocialUrl(social.linkedin),
       href: social.linkedin || '',
       external: true,
@@ -128,14 +132,66 @@ function Contact() {
                     }
                     className="group/link flex min-w-0 items-center justify-between gap-3 border-b border-white/[0.12] py-5 transition-colors duration-300 hover:border-[#00d9ff]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00d9ff]/70 sm:py-6"
                   >
-                    <div className="min-w-0">
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#00d9ff]/80 sm:text-[11px]">
-                        {link.label}
+                    <div className="flex min-w-0 items-center gap-4">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.035] transition-colors duration-300 group-hover/link:border-[#00d9ff]/25 group-hover/link:bg-[#00d9ff]/[0.06]"
+                      >
+                        {link.icon === 'gmail' ? (
+                          <svg
+                            viewBox="52 42 88 66"
+                            className="h-6 w-6 drop-shadow-[0_0_5px_rgba(234,67,53,0.25)]"
+                            aria-hidden="true"
+                          >
+                            <path
+                              fill="#4285f4"
+                              d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"
+                            />
+                            <path
+                              fill="#34a853"
+                              d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"
+                            />
+                            <path
+                              fill="#fbbc04"
+                              d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"
+                            />
+                            <path
+                              fill="#ea4335"
+                              d="M72 74V48l24 18 24-18v26L96 92"
+                            />
+                            <path
+                              fill="#c5221f"
+                              d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"
+                            />
+                          </svg>
+                        ) : link.icon === 'linkedin' ? (
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="h-5 w-5 fill-[#0A66C2] drop-shadow-[0_0_5px_rgba(10,102,194,0.3)]"
+                          >
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                          </svg>
+                        ) : (
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="h-5 w-5 fill-[#f4f4f5] drop-shadow-[0_0_5px_rgba(255,255,255,0.15)]"
+                          >
+                            <path
+                              d={link.icon.path}
+                            />
+                          </svg>
+                        )}
                       </span>
 
-                      <span className="mt-2 block break-all text-sm leading-6 text-white/60 transition-colors duration-300 group-hover/link:text-white sm:text-base">
-                        {link.value}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#00d9ff]/80 sm:text-[11px]">
+                          {link.label}
+                        </span>
+
+                        <span className="mt-2 block break-all text-sm leading-6 text-white/60 transition-colors duration-300 group-hover/link:text-white sm:text-base">
+                          {link.value}
+                        </span>
+                      </div>
                     </div>
 
                     <span

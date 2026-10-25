@@ -1,5 +1,7 @@
 // src/data/portfolio.js
 
+import resumeUrl from './resume.pdf';
+
 const portfolio = {
   profile: {
     name: 'Muhammad Sabtain Khan',
@@ -406,7 +408,7 @@ const portfolio = {
   ],
 
   resume: {
-    url: '/resume.pdf',
+    url: resumeUrl,
     label: 'Download Resume',
   },
 };

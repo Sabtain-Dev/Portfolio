@@ -1,5 +1,7 @@
 //src/components/Button.jsx
 
+import scrollToSection from '../utils/scrollToSection';
+
 function Button({
   children,
   href,
@@ -18,6 +20,7 @@ function Button({
   return (
     <a
       href={href}
+      onClick={scrollToSection}
       className={`${baseClasses} ${variants[variant]}`}
     >
       {children}
