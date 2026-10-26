@@ -4,7 +4,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-
 import Button from '../components/Button';
 import SectionLabel from '../components/SectionLabel';
 import portfolio from '../data/portfolio';
@@ -13,8 +12,6 @@ const ThreeDemo = lazy(() => import('../three/Threedemo'));
 
 gsap.registerPlugin(ScrollTrigger);
 
-// OPTIONAL FEATURE: Set portfolio.resume.url to a valid path or URL
-// to show the resume button. Use an empty string or '#' to hide it.
 const resumeUrl = portfolio.resume?.url;
 const showResumeButton = Boolean(resumeUrl && resumeUrl !== '#');
 
@@ -37,6 +34,7 @@ function Hero() {
     }
 
     setIsDownloading(true);
+
     downloadTimeoutRef.current = window.setTimeout(() => {
       setIsDownloading(false);
       downloadTimeoutRef.current = null;
@@ -58,10 +56,10 @@ function Hero() {
             scale: 1,
           },
         );
-
         return;
       }
 
+      // Preserve the existing Hero entrance animation and opacity values.
       const timeline = gsap.timeline({
         defaults: {
           ease: 'power3.out',
@@ -112,6 +110,7 @@ function Hero() {
           '-=0.45',
         );
 
+      // Background grid movement while scrolling.
       gsap.to('.hero-grid', {
         yPercent: 12,
         ease: 'none',
@@ -136,6 +135,7 @@ function Hero() {
         },
       });
 
+      // Preserve the existing text fade on scroll.
       gsap.fromTo(
         '.hero-title, .hero-description, .hero-actions',
         {
@@ -164,9 +164,9 @@ function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="hero-viewport relative flex min-h-screen items-center overflow-hidden px-4 pt-24 sm:px-8 lg:px-10"
+      className="hero-viewport relative flex min-h-screen items-center overflow-hidden px-4 pt-20 sm:px-8 sm:pt-20 lg:px-10 lg:pt-20"
     >
-      {/* Background grid */}
+      {/* Subtle background grid. */}
       <div
         className="hero-grid pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
@@ -178,17 +178,24 @@ function Hero() {
         }}
       />
 
-      {/* Accent glow */}
+      {/* Background accent glow. */}
       <div className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00d9ff]/[0.04] blur-[120px]" />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 py-16 sm:gap-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        {/* Main content */}
-        <div>
+      {/*
+        Shared full-width layout:
+        - Desktop: text stays on the left; the model uses the right side.
+        - Mobile: content and model stack vertically.
+        The model is not restricted to a narrow grid column.
+      */}
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-center gap-0 py-6 sm:py-8 lg:min-h-[680px] lg:py-10">
+
+        {/* Left-side text and buttons. */}
+        <div className="relative z-10 w-full min-w-0 lg:w-[57%] lg:pr-4">
           <div className="hero-label">
             <SectionLabel>{portfolio.profile.role}</SectionLabel>
           </div>
 
-          <h1 className="hero-title max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white min-[375px]:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          <h1 className="hero-title max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white min-[375px]:text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem]">
             I build
             <span className="block text-white/35">
               intelligent systems
@@ -209,7 +216,7 @@ function Hero() {
               Let's Connect
             </Button>
 
-            {/* OPTIONAL FEATURE: Remove this block to remove the resume action. */}
+            {/* Optional resume download button. */}
             {showResumeButton && (
               <a
                 href={resumeUrl}
@@ -232,11 +239,13 @@ function Hero() {
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 17v3h14v-3" />
                 </svg>
+
                 <span aria-live="polite">
                   {isDownloading
                     ? 'Downloading...'
                     : portfolio.resume.label || 'Download Resume'}
                 </span>
+
                 {isDownloading && (
                   <span
                     aria-hidden="true"
@@ -248,94 +257,39 @@ function Hero() {
           </div>
         </div>
 
-        {/* System panel */}
-        <div className="hero-panel relative mx-auto w-full max-w-sm sm:max-w-md lg:ml-auto">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-4 backdrop-blur-sm sm:p-6">
-            {/* Panel header */}
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/35">
-                  System Interface
-                </p>
+        {/*
+          Interactive 3D model:
+          - Desktop: positioned independently on the right.
+          - Mobile/tablet: follows the text in normal document flow.
+          Adjust lg:right-[-4%] to move the model horizontally.
+          Adjust lg:top-[4%] to change its vertical position.
+        */}
+        <div
+          className="
+            hero-panel relative z-0 mx-auto mt-8
+            h-[280px] w-full min-w-0 max-w-xl
+            sm:mt-10 sm:h-[340px]
+            md:mt-12 md:h-[400px]
+            lg:absolute lg:right-[-4%] lg:top-[8%]
+            lg:mt-0 lg:h-[98%] lg:w-[65%] lg:max-w-none
+          "
+        >
+          {/* Soft cyan glow; no visible box or border. */}
+          <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[#00d9ff]/[0.045] blur-3xl" />
 
-                <p className="mt-1 text-sm text-white/75">
-                  AI_CORE_01
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_12px_#00d9ff]" />
-                <span className="text-[10px] uppercase tracking-widest text-[#00d9ff]">
-                  Online
-                </span>
-              </div>
-            </div>
-
-            {/* 3D visualization */}
-            <div className="relative my-5 aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-[#070707] sm:my-6">
-              <Suspense
-                fallback={
-                  <div
-                    className="flex aspect-square w-full items-center justify-center"
-                    aria-label="Loading 3D system visualization"
-                  >
-                    <div className="h-8 w-8 animate-spin rounded-full border border-white/10 border-t-[#00d9ff]" />
-                  </div>
-                }
+          <Suspense
+            fallback={
+              <div
+                className="flex h-full w-full items-center justify-center"
+                role="status"
+                aria-label="Loading 3D desktop computer"
               >
-                <ThreeDemo />
-              </Suspense>
-
-              <div className="absolute inset-0">
-                <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/20" />
-                <div className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/25" />
-                <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00d9ff]/35" />
-
-                <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#00d9ff]/10 ring-1 ring-[#00d9ff]/40">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#00d9ff] shadow-[0_0_20px_#00d9ff]" />
-                </div>
-
-                {/* Data points */}
-                <span className="absolute left-[24%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-                <span className="absolute right-[24%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-                <span className="absolute bottom-[25%] left-[32%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-                <span className="absolute bottom-[30%] right-[30%] h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                <div className="h-8 w-8 animate-spin rounded-full border border-white/10 border-t-[#00d9ff]" />
               </div>
-            </div>
-
-            {/* Metrics */}
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 sm:p-3">
-                <p className="text-[9px] uppercase tracking-widest text-white/30">
-                  MODELS
-                </p>
-                <p className="mt-2 text-xs font-semibold text-white sm:text-sm">
-                  ML / LLM
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="text-[9px] uppercase tracking-widest text-white/30">
-                  SYSTEMS
-                </p>
-                <p className="mt-2 text-sm font-semibold text-white">
-                  RAG / API
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="text-[9px] uppercase tracking-widest text-white/30">
-                  STACK
-                </p>
-                <p className="mt-2 text-sm font-semibold text-white">
-                  Python
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Decorative corner */}
-          <div className="absolute -bottom-3 -right-3 -z-10 h-24 w-24 rounded-full bg-[#00d9ff]/10 blur-2xl" />
+            }
+          >
+            <ThreeDemo />
+          </Suspense>
         </div>
       </div>
     </section>
