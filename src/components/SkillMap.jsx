@@ -1,6 +1,6 @@
 // src/components/SkillMap.jsx
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   siCss,
   siDocker,
@@ -31,6 +31,8 @@ import {
   siVercel,
 } from 'simple-icons';
 import portfolio from '../data/portfolio.js';
+
+const AUTO_ROTATION_INTERVAL = 2000;
 
 const skillIcons = {
   Python: siPython,
@@ -270,7 +272,52 @@ function normalizeSkills(source) {
 
 function SkillMap() {
   const groups = useMemo(() => normalizeSkills(portfolio.skills), []);
+  const sectionRef = useRef(null);
   const [activeId, setActiveId] = useState(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  // Start automatic switching when any part of the SkillMap
+  // enters the viewport. This works for both desktop and mobile,
+  // even when the section is taller than the screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      {
+        threshold: 0,
+      },
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Derive each next domain from the data, so adding or removing groups needs no code changes.
+  useEffect(() => {
+    if (!isVisible || groups.length < 2) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveId((currentId) => {
+        const currentIndex = groups.findIndex(
+          (group) => group.id === currentId,
+        );
+        const activeIndex = currentIndex === -1 ? 0 : currentIndex;
+        const nextIndex = (activeIndex + 1) % groups.length;
+
+        return groups[nextIndex].id;
+      });
+    }, AUTO_ROTATION_INTERVAL);
+
+    return () => window.clearInterval(intervalId);
+  }, [groups, isVisible]);
 
   const activeGroup =
     groups.find((group) => group.id === activeId) || groups[0] || null;
@@ -281,6 +328,7 @@ function SkillMap() {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Technical skills by category"
       className="relative mt-10 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.015]"
     >
@@ -349,9 +397,19 @@ function SkillMap() {
               </h3>
             </div>
 
-            <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.05] px-3 py-1.5 font-mono text-[length:var(--section-label-font-size)] text-[#00d9ff]/80">
-              {activeGroup.skills.length} skills
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {groups.length > 1 && isVisible && (
+                <span
+                  role="status"
+                  aria-label="Automatic domain cycling is active"
+                  title="Automatic domain cycling is active"
+                  className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)] motion-safe:animate-pulse"
+                />
+              )}
+              <span className="rounded-full border border-[#00d9ff]/20 bg-[#00d9ff]/[0.05] px-3 py-1.5 font-mono text-[length:var(--section-label-font-size)] text-[#00d9ff]/80">
+                {activeGroup.skills.length} skills
+              </span>
+            </div>
           </div>
 
           {activeGroup.skills.length > 0 ? (

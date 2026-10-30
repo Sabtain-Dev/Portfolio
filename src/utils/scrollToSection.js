@@ -22,17 +22,8 @@ function scrollToSection(event) {
   event.preventDefault();
   cancelScrollAnimation();
 
-  const prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches;
-
   if (window.location.hash !== href) {
     window.history.pushState(null, '', href);
-  }
-
-  if (prefersReducedMotion) {
-    section.scrollIntoView({ behavior: 'auto', block: 'start' });
-    return;
   }
 
   const rootStyles = window.getComputedStyle(document.documentElement);
