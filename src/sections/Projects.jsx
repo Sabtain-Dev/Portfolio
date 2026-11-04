@@ -1,7 +1,16 @@
 // src/sections/Projects.jsx
 
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Background,
+  BackgroundVariant,
+  Handle,
+  MarkerType,
+  Position,
+  ReactFlow,
+} from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
 
 import Reveal from '../components/Reveal';
 import SectionLabel from '../components/SectionLabel';
@@ -85,6 +94,27 @@ function getProjectFlow(project) {
     : [];
 }
 
+function PipelineNode({ data }) {
+  return (
+    <div className="pipeline-node">
+      <Handle type="target" position={Position.Left} id="left" />
+      <Handle type="source" position={Position.Right} id="right" />
+      <Handle type="target" position={Position.Right} id="right-target" />
+      <Handle type="source" position={Position.Left} id="left-source" />
+      <Handle type="target" position={Position.Top} id="top" />
+      <Handle type="source" position={Position.Bottom} id="bottom" />
+      <span className="pipeline-node__type">{data.stage.type}</span>
+      <span className="pipeline-node__label">{data.stage.label}</span>
+      {data.stage.detail && (
+        <span className="pipeline-node__detail">{data.stage.detail}</span>
+      )}
+    </div>
+  );
+}
+
+const pipelineNodeTypes = { pipelineStage: PipelineNode };
+const pipelineEdgeTypes = {};
+
 function ProjectLinks({ project }) {
   const links = getProjectLinks(project);
 
@@ -116,64 +146,90 @@ function ProjectLinks({ project }) {
 
 function ProjectArchitecture({ project }) {
   const stages = getProjectFlow(project);
+  const { nodes, edges } = useMemo(() => {
+    const graphNodes = stages.map((stage, index) => {
+      const row = Math.floor(index / 2);
+      const column = row % 2 === 0 ? index % 2 : 1 - (index % 2);
+
+      return {
+        id: `stage-${index}`,
+        type: 'pipelineStage',
+        position: { x: column * 145, y: row * 46 },
+        data: { stage },
+        sourcePosition: row % 2 === 0 ? Position.Right : Position.Left,
+        targetPosition: row % 2 === 0 ? Position.Left : Position.Right,
+      };
+    });
+
+    const graphEdges = graphNodes.slice(0, -1).map((node, index) => {
+      const nextNode = graphNodes[index + 1];
+      const isRowTransition =
+        Math.floor(index / 2) !== Math.floor((index + 1) / 2);
+      const direction = Math.floor(index / 2) % 2 === 0 ? 'right' : 'left';
+
+      return {
+        id: `edge-${index}`,
+        source: node.id,
+        target: nextNode.id,
+        sourceHandle: isRowTransition
+          ? 'bottom'
+          : direction === 'right'
+            ? 'right'
+            : 'left-source',
+        targetHandle: isRowTransition
+          ? 'top'
+          : direction === 'right'
+            ? 'left'
+            : 'right-target',
+        type: 'smoothstep',
+        animated: true,
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#00d9ff' },
+      };
+    });
+
+    return { nodes: graphNodes, edges: graphEdges };
+  }, [stages]);
 
   if (!stages.length) return null;
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#080808] p-3 sm:p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-            System Architecture
-          </p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#00d9ff]/80">
-            Processing Pipeline
-          </p>
-        </div>
-
+    <div className="project-flow rounded-xl border border-white/[0.08] bg-[#080808] p-3">
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+          Processing Pipeline
+        </p>
         <span className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-white/40">
           <span className="h-1.5 w-1.5 rounded-full bg-[#00d9ff] shadow-[0_0_8px_rgba(0,217,255,0.8)]" />
           {String(stages.length).padStart(2, '0')} STAGES
         </span>
       </div>
-
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {stages.map((stage, index) => (
-          <div
-            key={`${stage.label}-${index}`}
-            className="relative min-w-0 rounded-lg border border-white/[0.09] bg-white/[0.025] px-2.5 py-2.5 transition-colors duration-300 hover:border-[#00d9ff]/30"
-          >
-            <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[9px] text-[#00d9ff]/70">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-
-              <span className="max-w-[75%] truncate font-mono text-[8px] uppercase tracking-wider text-white/35">
-                {stage.type}
-              </span>
-            </div>
-
-            <p className="mt-2 break-words text-xs font-semibold leading-snug text-white/85 sm:text-[13px]">
-              {stage.label}
-            </p>
-
-            {stage.detail && (
-              <p className="mt-1 break-words text-[10px] leading-relaxed text-white/45 sm:text-[11px]">
-                {stage.detail}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-2.5">
-        <span className="font-mono text-[9px] uppercase tracking-wider text-white/35">
-          System Workflow
-        </span>
-
-        <span className="font-mono text-[9px] text-[#00d9ff]/65">
-          INPUT → OUTPUT
-        </span>
+      <div
+        className="project-flow__canvas"
+        role="img"
+        aria-label={`${project.title} processing pipeline: ${stages.map((stage) => stage.label).join(' to ')}`}
+      >
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={pipelineNodeTypes}
+          edgeTypes={pipelineEdgeTypes}
+          fitView
+          fitViewOptions={{ padding: 0.12, maxZoom: 1, minZoom: 0.55 }}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          elementsSelectable={false}
+          panOnDrag={false}
+          zoomOnScroll={false}
+          zoomOnPinch={false}
+          zoomOnDoubleClick={false}
+        >
+          <Background
+            variant={BackgroundVariant.Dots}
+            gap={16}
+            size={1}
+            color="rgba(255,255,255,0.12)"
+          />
+        </ReactFlow>
       </div>
     </div>
   );
