@@ -51,16 +51,17 @@ const portfolio = {
       endDate: 'August 2025',
       current: false,
       description:
-        'Developed an end-to-end Pashto ASR pipeline using OpenAI Whisper (Medium, Large, and Quantized models) on the Mozilla Common Voice dataset, leveraging language-forced decoding to improve transcription accuracy and evaluating performance using WER and CER metrics. Analyzed speed-accuracy tradeoffs between quantized and full-precision transformer models for deployment optimization while gaining practical experience with transformer-based encoder-decoder architectures for low-resource language speech recognition.',
-      responsibilities: [
-        'Developed and optimized machine learning solutions for speech recognition in low-resource language settings.',
-        'Conducted model evaluation, performance analysis, and benchmarking to identify optimal deployment strategies.',
-        'Worked with transformer-based deep learning architectures for audio processing and sequence-to-sequence modeling.',
-        'Performed data preparation, experimentation, and result analysis to improve system accuracy and efficiency.',
-        'Collaborated on end-to-end AI pipeline development, from data processing and model implementation to performance validation.',
-      ],
+        'Developed an end-to-end Pashto ASR pipeline using OpenAI Whisper on self-created Pashto dataset, leveraging language-forced decoding to improve transcription accuracy and evaluating performance using WER and CER metrics.',
+      // responsibilities: [
+      //   'Developed and optimized machine learning solutions for speech recognition in low-resource language settings.',
+      //   'Conducted model evaluation, performance analysis, and benchmarking to identify optimal deployment strategies.',
+      //   'Worked with transformer-based deep learning architectures for audio processing and sequence-to-sequence modeling.',
+      //   'Performed data preparation, experimentation, and result analysis to improve system accuracy and efficiency.',
+      //   'Collaborated on end-to-end AI pipeline development, from data processing and model implementation to performance validation.',
+      // ],
       technologies: [
         'Python',
+        'Kaggle',
         'FastAPI',
         'Docker',
         'Streamlit',
@@ -85,9 +86,9 @@ const portfolio = {
       current: false,
       description:
         'Built a strong foundation in Python programming by learning core concepts and developing mini-projects to apply theoretical knowledge in practical scenarios. Utilized Git for version control and strengthened problem-solving abilities through hands-on coding, debugging, and project-based learning.',
-      responsibilities: [
-        'Actively contributed to the development and maintenance of Python-based applications, managed source code using Git, participated in debugging and code optimization activities, and applied analytical thinking to solve programming challenges while following software development best practices.',
-      ],
+      // responsibilities: [
+      //   'Actively contributed to the development and maintenance of Python-based applications, managed source code using Git, participated in debugging and code optimization activities, and applied analytical thinking to solve programming challenges while following software development best practices.',
+      // ],
       technologies: [
         'Python',
         'Git',
@@ -97,8 +98,8 @@ const portfolio = {
         'Pandas',
       ],
       achievements: [
-        'Successfully developed and delivered multiple Python mini-projects, demonstrating strong proficiency in programming fundamentals and practical software development.',
-        'Improved coding efficiency and collaboration readiness by adopting Git version control and strengthening problem-solving skills through hands-on debugging and project implementation.',
+        'Successfully developed and delivered multiple Python mini-projects, demonstrating proficiency in fundamentals and practical development.',
+        'Improved coding efficiency, collaboration by adopting Git version control and strengthening problem-solving skills through project implementation.',
       ],
     },
   ],
@@ -253,6 +254,7 @@ const portfolio = {
       label: 'AI / MACHINE LEARNING',
       skills: [
         'Python',
+        'Kaggle',
         'PyTorch',
         'Tensorflow',
         'Pandas',
