@@ -284,7 +284,26 @@ function Hero() {
                 role="status"
                 aria-label="Loading 3D desktop computer"
               >
-                <div className="h-8 w-8 animate-spin rounded-full border border-white/10 border-t-[#00d9ff]" />
+                <span className="sr-only">Loading 3D desktop computer...</span>
+                <div
+                  aria-hidden="true"
+                  className="flex w-[min(82%,420px)] flex-col items-center"
+                >
+                  <div className="w-full rounded-[22px] border border-white/10 bg-white/[0.025] p-3 sm:p-4">
+                    <div className="skeleton-shimmer aspect-[1.5] rounded-[14px] border border-[#00d9ff]/15 p-4">
+                      <div className="skeleton-shimmer h-2 w-1/3 rounded-full" />
+                      <div className="mt-5 grid grid-cols-3 gap-3">
+                        <div className="skeleton-shimmer aspect-square rounded-lg" />
+                        <div className="skeleton-shimmer aspect-square rounded-lg" />
+                        <div className="skeleton-shimmer aspect-square rounded-lg" />
+                      </div>
+                      <div className="skeleton-shimmer mt-4 h-2 w-2/3 rounded-full" />
+                      <div className="skeleton-shimmer mt-2 h-2 w-1/2 rounded-full" />
+                    </div>
+                  </div>
+                  <div className="skeleton-shimmer h-12 w-14 border-x border-white/10" />
+                  <div className="skeleton-shimmer h-2 w-1/3 rounded-full" />
+                </div>
               </div>
             }
           >

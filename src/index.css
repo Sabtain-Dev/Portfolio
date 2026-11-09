@@ -1,5 +1,7 @@
 /* src/index.css */
 
+@layer skeleton-framework, theme, base, components, utilities;
+@import "skeleton-css/css/skeleton.css" layer(skeleton-framework);
 @import "tailwindcss";
 
 :root {
@@ -48,6 +50,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   background: var(--background);
+  font-size: 16px;
 }
 
 /* Keep anchored sections clear of the fixed Navbar */
@@ -59,6 +62,77 @@ section[id] {
   animation: download-progress 5s ease-out forwards;
 }
 
+.skeleton-shimmer {
+  background-color: rgba(255, 255, 255, 0.045);
+  background-image: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(0, 217, 255, 0.12) 48%,
+    transparent 66%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+.engineering-path-active .engineering-path-progress {
+  animation: engineering-path-draw 5s ease-in-out infinite;
+}
+
+.engineering-path-active .engineering-path-node {
+  animation: engineering-path-node-glow 5s ease-in-out infinite;
+  animation-delay: calc(var(--path-index) * 1s);
+}
+
+@keyframes engineering-path-draw {
+  0%,
+  4% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  82% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  96%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes engineering-path-node-glow {
+  0% {
+    border-color: rgba(0, 217, 255, 0.1);
+    color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 rgba(0, 217, 255, 0);
+  }
+
+  2% {
+    border-color: rgba(0, 217, 255, 0.8);
+    color: #00d9ff;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.55);
+  }
+
+  18% {
+    border-color: rgba(0, 217, 255, 0.8);
+    color: #00d9ff;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.55);
+  }
+
+  24%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 rgba(0, 217, 255, 0);
+  }
+}
+
 @keyframes download-progress {
   from {
     transform: scaleX(0);
@@ -66,6 +140,16 @@ section[id] {
 
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
   }
 }
 
@@ -145,6 +229,25 @@ canvas {
 
   .download-progress {
     animation-duration: 0.01ms;
+  }
+
+  .skeleton-shimmer {
+    animation: none;
+    background-position: 50% 0;
+  }
+
+  .engineering-path-progress {
+    animation: none !important;
+    transform: scaleX(1);
+    opacity: 0.25;
+  }
+
+  .engineering-path-active .engineering-path-node {
+    animation-name: engineering-path-node-glow;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: calc(var(--path-index) * 1s);
   }
 
 }

@@ -1,6 +1,6 @@
 // src/sections/About.jsx
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -41,9 +41,83 @@ const engineeringPath = [
   ['05', 'DEPLOY'],
 ];
 
+function EngineeringPathIcon({ label }) {
+  const paths = {
+    MODEL: (
+      <>
+        <path d="M12 3.5a3 3 0 0 0-3 3v1a3 3 0 0 0-3 3v1a3 3 0 0 0 3 3v1a3 3 0 0 0 6 0v-1a3 3 0 0 0 3-3v-1a3 3 0 0 0-3-3v-1a3 3 0 0 0-3-3Z" />
+        <path d="M12 6.5v11" />
+      </>
+    ),
+    DATA: (
+      <>
+        <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+        <path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" />
+      </>
+    ),
+    API: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+    UI: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+      </>
+    ),
+    DEPLOY: (
+      <>
+        <path d="M12 16V4m0 0L8 8m4-4 4 4" />
+        <path d="M5 14v5h14v-5" />
+      </>
+    ),
+  };
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-3.5 w-3.5 text-white/35"
+    >
+      {paths[label]}
+    </svg>
+  );
+}
+
 function About() {
   const aboutRef = useRef(null);
+  const engineeringPathRef = useRef(null);
+  const [isEngineeringPathVisible, setIsEngineeringPathVisible] = useState(false);
   const services = portfolio.services ?? [];
+
+  useEffect(() => {
+    const path = engineeringPathRef.current;
+
+    if (!path || isEngineeringPathVisible) return undefined;
+
+    if (!('IntersectionObserver' in window)) {
+      const frameId = window.requestAnimationFrame(() => {
+        setIsEngineeringPathVisible(true);
+      });
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsEngineeringPathVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(path);
+
+    return () => observer.disconnect();
+  }, [isEngineeringPathVisible]);
 
   useGSAP(
     () => {
@@ -230,7 +304,7 @@ function About() {
 
                       <div className="mt-5 h-px w-7 bg-white/[0.08] transition-all duration-500 group-hover/principle:w-12 group-hover/principle:bg-[#00d9ff]/30" />
 
-                      <h3 className="mt-5 text-sm font-semibold text-white/80 transition-colors group-hover/principle:text-[#00d9ff]">
+                      <h3 className="mt-5 text-sm font-semibold tracking-normal text-white/80 transition-colors group-hover/principle:text-[#00d9ff]">
                         {principle.title}
                       </h3>
 
@@ -329,11 +403,23 @@ function About() {
                   </div>
 
                   <div className="group/path relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4 transition-colors duration-500 hover:border-[#00d9ff]/20 hover:bg-white/[0.02]">
-                    <div className="relative grid grid-cols-5 gap-1 text-white/40 sm:gap-2">
+                    <div
+                      ref={engineeringPathRef}
+                      className={`engineering-path-rail relative grid grid-cols-5 gap-1 px-1 text-white/40 sm:gap-2 ${
+                        isEngineeringPathVisible
+                          ? 'engineering-path-active'
+                          : ''
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="engineering-path-progress pointer-events-none absolute left-[10%] right-[10%] top-[18px] z-[1] h-px origin-left bg-gradient-to-r from-[#00d9ff]/70 via-[#00d9ff]/45 to-[#00d9ff]/20"
+                      />
                       {engineeringPath.map(([number, label], index) => (
                         <div
                           key={label}
                           className="group/path-node relative flex min-w-0 flex-col items-center"
+                          style={{ '--path-index': index }}
                         >
                           {index < engineeringPath.length - 1 && (
                             <span
@@ -342,12 +428,15 @@ function About() {
                             />
                           )}
 
-                          <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[length:var(--section-label-font-size)] text-white/35 transition-all duration-300 group-hover/path-node:border-[#00d9ff]/40 group-hover/path-node:text-[#00d9ff]">
+                          <div
+                            className="engineering-path-node relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#050505] font-mono text-[length:var(--section-label-font-size)] text-white/35 group-hover/path-node:border-[#00d9ff]/40 group-hover/path-node:text-[#00d9ff]"
+                          >
                             {number}
                           </div>
 
-                          <span className="mt-3 text-center font-mono text-[length:var(--section-label-font-size)] uppercase tracking-[0.12em] text-white/40 transition-colors group-hover/path-node:text-white/70">
+                          <span className="mt-3 inline-flex min-w-0 items-center justify-center gap-1 whitespace-nowrap text-center font-mono text-[9px] uppercase tracking-[0.06em] text-white/40 transition-colors group-hover/path-node:text-white/70 sm:text-[length:var(--section-label-font-size)] sm:tracking-[0.12em]">
                             {label}
+                            <EngineeringPathIcon label={label} />
                           </span>
                         </div>
                       ))}
