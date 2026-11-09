@@ -1,8 +1,8 @@
 /* src/index.css */
 
+@layer skeleton-framework, theme, base, components, utilities;
+@import "skeleton-css/css/skeleton.css" layer(skeleton-framework);
 @import "tailwindcss";
-
-@import "@xyflow/react/dist/style.css";
 
 :root {
   --background: #050505;
@@ -50,6 +50,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   background: var(--background);
+  font-size: 16px;
 }
 
 /* Keep anchored sections clear of the fixed Navbar */
@@ -61,74 +62,75 @@ section[id] {
   animation: download-progress 5s ease-out forwards;
 }
 
-.project-flow__canvas {
-  height: 190px;
-  margin-top: 0.35rem;
+.skeleton-shimmer {
+  background-color: rgba(255, 255, 255, 0.045);
+  background-image: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(0, 217, 255, 0.12) 48%,
+    transparent 66%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
 }
 
-.project-flow .react-flow__edge-path {
-  stroke: rgba(0, 217, 255, 0.65);
-  stroke-width: 1.5;
+.engineering-path-active .engineering-path-progress {
+  animation: engineering-path-draw 5s ease-in-out infinite;
 }
 
-.project-flow .react-flow__edge.animated path {
-  stroke: #00d9ff;
+.engineering-path-active .engineering-path-node {
+  animation: engineering-path-node-glow 5s ease-in-out infinite;
+  animation-delay: calc(var(--path-index) * 1s);
 }
 
-.project-flow .react-flow__attribution {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-  background: rgba(8, 8, 8, 0.85);
-  color: rgba(255, 255, 255, 0.45);
-  padding: 1px 3px;
-  font-size: 7px;
-  opacity: 0.5;
+@keyframes engineering-path-draw {
+  0%,
+  4% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  82% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  96%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
 }
 
-.pipeline-node {
-  display: flex;
-  width: 118px;
-  height: 38px;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.5rem;
-  background: #101010;
-  padding: 0 0.45rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-}
+@keyframes engineering-path-node-glow {
+  0% {
+    border-color: rgba(0, 217, 255, 0.1);
+    color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 rgba(0, 217, 255, 0);
+  }
 
-.pipeline-node .react-flow__handle {
-  opacity: 0;
-}
+  2% {
+    border-color: rgba(0, 217, 255, 0.8);
+    color: #00d9ff;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.55);
+  }
 
-.pipeline-node__type,
-.pipeline-node__label,
-.pipeline-node__detail {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  18% {
+    border-color: rgba(0, 217, 255, 0.8);
+    color: #00d9ff;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.55);
+  }
 
-.pipeline-node__type {
-  color: rgba(0, 217, 255, 0.7);
-  font: 7px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pipeline-node__label {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.pipeline-node__detail {
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 7px;
-  line-height: 1.1;
+  24%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 rgba(0, 217, 255, 0);
+  }
 }
 
 @keyframes download-progress {
@@ -138,6 +140,16 @@ section[id] {
 
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
   }
 }
 
@@ -219,7 +231,23 @@ canvas {
     animation-duration: 0.01ms;
   }
 
-  .project-flow .react-flow__edge.animated path {
-    animation-duration: 0.01ms !important;
+  .skeleton-shimmer {
+    animation: none;
+    background-position: 50% 0;
   }
+
+  .engineering-path-progress {
+    animation: none !important;
+    transform: scaleX(1);
+    opacity: 0.25;
+  }
+
+  .engineering-path-active .engineering-path-node {
+    animation-name: engineering-path-node-glow;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: calc(var(--path-index) * 1s);
+  }
+
 }

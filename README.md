@@ -1,175 +1,113 @@
-# Muhammad Sabtain Khan Portfolio
+# Muhammad Sabtain Khan — Portfolio
 
-A modern portfolio website built for an AI Engineer and Full-Stack Developer. The site presents experience, technical strengths, selected AI and software projects, and contact information in a polished, animated layout.
+A responsive, single-page portfolio for an AI Engineer and Full-Stack Developer. It presents a profile, engineering approach, skills, services, experience, selected projects, and contact links.
 
-This project is built with React, Vite, Tailwind CSS, GSAP, and Three.js / React Three Fiber to create a high-end personal brand experience with motion, layered visuals, and responsive sections.
+## Features
 
-## Project overview
-
-This portfolio showcases:
-
-- AI and ML engineering work
-- LLM, RAG, and intelligent systems projects
-- Full-stack product development experience
-- Clean, dark-mode brand presentation
-- Animated scroll and interaction effects
-- 3D visuals and immersive UI motion
-
-## Current folder structure
-
-```text
-Portfolio/
-├── README.md
-├── eslint.config.js
-├── index.html
-├── package.json
-├── vite.config.js
-├── docs/
-├── public/
-│   ├── favicon.svg
-│   └── icons.svg
-├── src/
-│   ├── App.jsx
-│   ├── index.css
-│   ├── main.jsx
-│   ├── components/
-│   │   ├── Button.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── Reveal.jsx
-│   │   ├── ScrollProgress.jsx
-│   │   ├── SectionLabel.jsx
-│   │   └── SkillMap.jsx
-│   ├── data/
-│   │   └── portfolio.js
-│   ├── sections/
-│   │   ├── About.jsx
-│   │   ├── Contact.jsx
-│   │   ├── Experience.jsx
-│   │   ├── Hero.jsx
-│   │   └── Projects.jsx
-│   └── three/
-│       ├── AICore.jsx
-│       ├── AIScene.jsx
-│       └── Threedemo.jsx
-└── package-lock.json
-```
+- Responsive dark interface built with React and Tailwind CSS.
+- Single-page navigation with a mobile menu and scroll progress indicator.
+- GSAP reveal and hero animations, with reduced-motion handling.
+- Interactive technical skills map with category selection and automatic rotation while visible.
+- Lazy-loaded, interactive Three.js desktop model in the hero, with a skeleton loading placeholder.
+- Profile, experience, project, skills, services, education, and certification data maintained in one file.
+- Downloadable resume, email contact, and GitHub and LinkedIn links.
+- Page metadata, favicon, and social-sharing title and description.
 
 ## Tech stack
 
-- React 19
-- Vite 8
-- Tailwind CSS 4
-- GSAP and ScrollTrigger
-- Three.js
-- React Three Fiber
-- @react-three/drei
-- @react-three/postprocessing
-- ESLint for code quality
+- React 19 and Vite 8
+- Tailwind CSS 4 and Skeleton CSS 2
+- GSAP and `@gsap/react`
+- Three.js, React Three Fiber, Drei, and postprocessing
+- ESLint
 
-## Main application structure
+## Project structure
 
-### Core app entry
-- `src/App.jsx` sets up the page layout and main sections
-- `src/main.jsx` boots the application
-
-### UI and reusable components
-- `src/components/Navbar.jsx` for the fixed navigation and mobile menu
-- `src/components/ScrollProgress.jsx` for the scroll indicator
-- `src/components/Button.jsx` for CTA buttons
-- `src/components/Footer.jsx` for footer content and links
-- `src/components/Reveal.jsx` for reveal-based motion effects
-- `src/components/SectionLabel.jsx` and `src/components/SkillMap.jsx` for content styling and skill presentation
-
-### Portfolio data
-- `src/data/portfolio.js` stores profile, role, experience, projects, and contact metadata
-
-### Page sections
-- `src/sections/Hero.jsx` for introduction and hero layout
-- `src/sections/About.jsx` for profile and focus summary
-- `src/sections/Experience.jsx` for career timeline and responsibilities
-- `src/sections/Projects.jsx` for project portfolio cards and highlights
-- `src/sections/Contact.jsx` for professional contact details
-
-### 3D and animation layer
-- `src/three/Threedemo.jsx` renders the 3D hero visual
-- `src/three/AIScene.jsx` and `src/three/AICore.jsx` support the interactive AI-driven visual system
+```text
+Portfolio/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── eslint.config.js
+├── public/
+│   ├── favicon.png
+│   ├── snapdeploy-icon.png
+│   └── desktop_pc/
+│       ├── scene.gltf
+│       ├── scene.bin
+│       ├── license.txt
+│       └── textures/
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── index.css
+    ├── components/
+    │   ├── Button.jsx
+    │   ├── Footer.jsx
+    │   ├── Navbar.jsx
+    │   ├── Reveal.jsx
+    │   ├── ScrollProgress.jsx
+    │   ├── SectionLabel.jsx
+    │   └── SkillMap.jsx
+    ├── data/
+    │   ├── portfolio.js
+    │   └── resume.pdf
+    ├── sections/
+    │   ├── About.jsx
+    │   ├── Contact.jsx
+    │   ├── Experience.jsx
+    │   ├── Hero.jsx
+    │   └── Projects.jsx
+    ├── three/
+    │   ├── AICore.jsx
+    │   ├── AIScene.jsx
+    │   └── Threedemo.jsx
+    └── utils/
+        └── scrollToSection.js
+```
 
 ## Getting started
 
-### Prerequisites
-
-- Node.js 18+ recommended
-- npm or another package manager
-
-### Install dependencies
+Use a Node.js version supported by Vite 8 and npm.
 
 ```bash
 npm install
-```
-
-### Run locally
-
-```bash
 npm run dev
 ```
 
-This starts the Vite development server, usually at:
+Vite prints the local development URL after the server starts.
 
-```text
-http://localhost:5173
-```
+## Available scripts
 
-### Build for production
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create the production build in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
 
-```bash
-npm run build
-```
+## Updating portfolio content
 
-### Preview production build
+Edit [`src/data/portfolio.js`](./src/data/portfolio.js) to update the profile, contact details, experience, projects, featured project IDs, skills, services, education, certifications, and resume label. The page currently renders the profile, skills, services, experience, selected projects, and contact information; education and certification data are stored there but do not currently have page sections.
 
-```bash
-npm run preview
-```
+The hero model is loaded from `public/desktop_pc/`. The project and social links are configured in the portfolio data. Update the metadata in `index.html` when changing the portfolio owner or publishing on a production domain.
 
-### Lint the project
+## Deployment
+
+Run the production build and lint checks before deployment:
 
 ```bash
 npm run lint
+npm run build
 ```
 
-## Scripts
-
-From `package.json`:
-
-```json
-{
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  }
-}
-```
-
-## Notes
-
-- The portfolio is structured as a single-page React app with strong emphasis on visual identity and story-driven sections.
-- The design uses a dark, futuristic aesthetic with cyan highlights and sci-fi inspired interface patterns.
-- Content is driven from `src/data/portfolio.js`, making it easy to update personal information, roles, experience, and projects.
-- The 3D scene and GSAP animations are optional enhancements designed to give the portfolio a premium creative tone.
+Deploy the contents of `dist/` to a static host configured to serve the single-page app entry point for page requests. The GLTF model and its textures are served from `public/desktop_pc/` as static assets.
 
 ## Author
 
-Muhammad Sabtain Khan
+Muhammad Sabtain Khan — AI Engineer / Full-Stack Developer
 
-AI Engineer / Full-Stack Developer
-
-- GitHub: https://github.com/Sabtain-Dev
-- LinkedIn: https://www.linkedin.com/in/msabtainkhan/
-- Email: msabtainkhan131@gmail.com
-
-## License
-
-This project is currently for personal portfolio use. Review the repository settings and any legal requirements before commercial reuse or redistribution.
+- GitHub: <https://github.com/Sabtain-Dev>
+- LinkedIn: <https://www.linkedin.com/in/msabtainkhan/>
+- Email: <mailto:msabtainkhan131@gmail.com>

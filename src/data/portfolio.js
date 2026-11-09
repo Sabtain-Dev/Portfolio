@@ -107,146 +107,211 @@ const portfolio = {
   projects: [
     {
       id: 'speech-to-text-pashto',
-      title: 'Speech-to-Text Finetuning — Pashto',
-      category: 'AI / ASR / FINE-TUNING',
-      featured: true,
+      title: 'STT Whisper Pashto',
+      category: 'JUPYTER NOTEBOOK',
       description:
-        'An end-to-end Automatic Speech Recognition (ASR) system for Pakistani Pashto built by fine-tuning OpenAI Whisper using LoRA. The project includes a FastAPI backend, Streamlit frontend, Docker support, GitHub Actions CI, and Hugging Face integration for datasets and models.',
-      problem: 'Describe the problem this project was designed to solve.',
-      solution: 'Describe your technical solution and architecture.',
-      technologies: [
-        'Python',
-        'Whisper',
-        'LoRA / PEFT',
-        'FastAPI',
-        'Streamlit',
-        'Docker',
-      ],
-      metrics: ['WER: 43.83%', '5,000+ audio samples'],
+        'A LoRA-fine-tuned Whisper system that turns Pashto speech into text, deployed as a real-time Streamlit web app.',
       github: 'https://github.com/Sabtain-Dev/STT-Whisper-Pashto',
-      demo: 'https://youtu.be/vtoy1w7FSd0',
-      caseStudy: '',
-      image: '',
 
-      // Featured projects use a vertical pipeline.
-      systemFlow: [
-        { type: 'INPUT', label: 'Audio', detail: 'Pashto speech' },
-        { type: 'UI', label: 'Streamlit', detail: 'User interface' },
-        { type: 'API', label: 'FastAPI', detail: 'POST /transcribe' },
-        { type: 'PROCESS', label: 'Preprocess', detail: 'Audio validation' },
-        { type: 'MODEL', label: 'Whisper + LoRA', detail: 'ASR inference' },
-        { type: 'OUTPUT', label: 'Transcription', detail: 'Structured response' },
-        { type: 'UI', label: 'Result', detail: 'Editable output' },
-      ],
+      // System design: Streamlit UI -> FastAPI -> audio preprocessing -> Whisper-Small + LoRA -> transcript.
     },
-
-    {
-      id: 'lumeluxe-rag',
-      title: 'Lumeluxe RAG Chatbot',
-      category: 'AI / RAG / PRODUCTION',
-      featured: false,
-      description:
-        'A production-oriented RAG chatbot capable of working with product information and conversational context.',
-      problem: 'Describe the problem.',
-      solution: 'Describe the RAG architecture and implementation.',
-      technologies: [
-        'FastAPI',
-        'ChromaDB',
-        'MongoDB Atlas',
-        'Groq',
-        'BGE Embeddings',
-        'Docker',
-      ],
-      metrics: [
-        'Live product data',
-        'Conversation memory',
-        'Rate limiting',
-      ],
-      github: 'https://github.com/Sabtain-Dev/RAG-Chatbot',
-      demo: 'https://lumeluxe-chatbot.vercel.app/',
-      caseStudy: '',
-      image: '',
-
-      systemFlow: [
-        { type: 'INPUT', label: 'User Query', detail: 'Customer question' },
-        { type: 'UI', label: 'Chat Widget', detail: 'Web interface' },
-        { type: 'API', label: 'FastAPI', detail: 'POST /chat' },
-        { type: 'RETRIEVE', label: 'BGE + ChromaDB', detail: 'Relevant context' },
-        { type: 'CONTEXT', label: 'Grounded Prompt', detail: 'Context + memory' },
-        { type: 'MODEL', label: 'Groq LLM', detail: 'Response generation' },
-        { type: 'OUTPUT', label: 'Answer / Fallback', detail: 'Grounded response' },
-      ],
-    },
-
     {
       id: 'multimodal-ai-detection',
       title: 'Multimodal AI Content Detection Agent',
-      category: 'AI / MULTIMODAL / DETECTION',
-      featured: false,
+      category: 'PYTHON',
       description:
-        'A multimodal system designed to detect potentially AI-generated text, images, audio, and video using open-source pretrained models.',
-      problem: 'Describe the detection problem.',
-      solution: 'Describe the multimodal architecture and model pipeline.',
-      technologies: [
-        'PyTorch',
-        'Transformers',
-        'Hugging Face',
-        'LangGraph',
-        'FastAPI',
-        'Gradio',
-      ],
-      metrics: [
-        '84.16% historical validated accuracy',
-        '3-model text ensemble',
-        'Image ensemble',
-      ],
+        'Detects AI-generated text, images, and audio with pretrained models; video detection is planned.',
       github:
         'https://github.com/Sabtain-Dev/Multimodal-AI-Content-Detection-Agent',
-      demo: '',
-      caseStudy: '',
-      image: '',
 
-      systemFlow: [
-        { type: 'INPUT', label: 'Content', detail: 'Text / image / audio' },
-        { type: 'ROUTER', label: 'Modality', detail: 'Input detection' },
-        { type: 'PIPELINE', label: 'Detector', detail: 'Specialized pipeline' },
-        { type: 'MODEL', label: 'AI Models', detail: 'Model inference' },
-        { type: 'ENSEMBLE', label: 'Ensemble', detail: 'Model comparison' },
-        { type: 'DECISION', label: 'Decision', detail: 'Normalized result' },
-        { type: 'OUTPUT', label: 'Detection', detail: 'AI / Human' },
-      ],
+      // System design: file router -> text majority-vote or audio detector pipeline, or image score ensemble -> normalized result; video is planned.
     },
-
     {
-      id: 'ai-fashion',
-      title: 'AI-Fashion — E-Commerce Website',
-      category: 'WEB / E-COMMERCE / UI',
-      featured: false,
+      id: 'rag-chatbot',
+      title: 'RAG Chatbot',
+      category: 'PYTHON',
       description:
-        'AI-Fashion is a frontend-focused e-commerce website project with multiple pages, product catalog, and authentication interface.',
-      problem: 'Describe the project objective.',
-      solution: 'Describe the implementation.',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP'],
-      metrics: [
-        'Multi-page UI',
-        'Product catalog',
-        'Authentication interface',
-      ],
-      github: 'https://github.com/Sabtain-Dev/E-Commerce-Website',
-      demo: 'https://sabtain-dev.github.io/E-Commerse-Website/',
-      caseStudy: '',
-      image: '',
+        'An e-commerce support chatbot with a CLI and FastAPI backend, using BGE embeddings, ChromaDB, and an LLM.',
+      github: 'https://github.com/Sabtain-Dev/RAG-Chatbot',
 
-      systemFlow: [
-        { type: 'INPUT', label: 'User', detail: 'Customer interaction' },
-        { type: 'UI', label: 'Frontend', detail: 'HTML / CSS / JS' },
-        { type: 'REQUEST', label: 'Request', detail: 'Application action' },
-        { type: 'API', label: 'PHP', detail: 'Server logic' },
-        { type: 'DATA', label: 'App Data', detail: 'Products / users' },
-        { type: 'PROCESS', label: 'Response', detail: 'Processed result' },
-        { type: 'OUTPUT', label: 'Interface', detail: 'Updated UI' },
-      ],
+      // System design: customer query -> FastAPI or CLI -> BGE embeddings + ChromaDB retrieval -> LLM response.
     },
+    {
+      id: 'lumeluxe-e-commerce-store',
+      title: 'LumeLuxe E-Commerce Store',
+      category: 'JAVASCRIPT',
+      description:
+        'An e-commerce storefront for skincare and beauty products.',
+      github: 'https://github.com/Sabtain-Dev/LumeLuxe-E-Commerce-Store',
+
+      // System design: storefront UI -> product catalog -> shopping experience.
+    },
+    {
+      id: 'e-commerce-website',
+      title: 'AI-Fashion E-Commerce Website',
+      category: 'HTML',
+      description:
+        'A multi-page fashion storefront with concept-level personalization in its UI; AI/ML integration is a future possibility.',
+      github: 'https://github.com/Sabtain-Dev/E-Commerce-Website',
+
+      // System design: customer -> multi-page storefront -> product catalog and authentication UI.
+    },
+    {
+      id: 'a-star-visualizer',
+      title: 'A* Pathfinding Visualizer',
+      category: 'PYTHON',
+      description:
+        'A Streamlit visualizer for setting start and end points, adding barriers, and watching A* pathfinding step by step.',
+      github: 'https://github.com/Sabtain-Dev/A-Star-Visualizer-Streamlit',
+
+      // System design: interactive grid input -> A* search -> step-by-step Streamlit visualization.
+    },
+    {
+      id: 'virtual-desktop-assistant',
+      title: 'Virtual Desktop Assistant',
+      category: 'PYTHON',
+      description:
+        'A voice-enabled desktop assistant combining speech recognition, Python, and AI.',
+      github: 'https://github.com/Sabtain-Dev/Virtual-Desktop-Assistant',
+
+      // System design: microphone input -> speech recognition -> assistant logic -> spoken or desktop response.
+    },
+    {
+      id: 'web-development',
+      title: 'Web Development',
+      category: 'HTML',
+      description:
+        'A collection documenting hands-on learning across frontend and backend web technologies.',
+      github: 'https://github.com/Sabtain-Dev/Web-Development',
+
+      // System design: learning examples spanning frontend interfaces and backend technologies.
+    },
+    {
+      id: 'pytorch',
+      title: 'PyTorch Learning Projects',
+      category: 'JUPYTER NOTEBOOK',
+      description:
+        'A hands-on PyTorch collection covering tensors, models, training loops, and deep learning projects.',
+      github: 'https://github.com/Sabtain-Dev/Pytorch',
+
+      // System design: notebook examples progress from tensor operations to model training workflows.
+    },
+    {
+      id: 'tensorflow',
+      title: 'TensorFlow CNN Projects',
+      category: 'JUPYTER NOTEBOOK',
+      description:
+        'CNN and Keras exercises covering image preprocessing, classification, callbacks, and visualization.',
+      github: 'https://github.com/Sabtain-Dev/Tensorflow',
+
+      // System design: image preprocessing -> CNN training and callbacks -> classification and visualizations.
+    },
+    {
+      id: 'artificial-intelligence',
+      title: 'Artificial Intelligence Learning',
+      category: 'JUPYTER NOTEBOOK',
+      description:
+        'A hands-on collection of machine learning and deep learning notebooks.',
+      github: 'https://github.com/Sabtain-Dev/Artificial-Intelligence',
+
+      // System design: independent notebooks explore machine learning and deep learning topics.
+    },
+    {
+      id: 'video-caption-generator',
+      title: 'Video Caption Generator',
+      category: 'JUPYTER NOTEBOOK',
+      description:
+        'A notebook project that generates captions based on video content.',
+      github: 'https://github.com/Sabtain-Dev/Video-Caption-Generator',
+
+      // System design: video input -> visual content analysis -> generated caption.
+    },
+    {
+      id: 'projects',
+      title: 'Programming Projects Collection',
+      category: 'JUPYTER NOTEBOOK',
+      description:
+        'A collection of projects reflecting a growing programming journey.',
+      github: 'https://github.com/Sabtain-Dev/Projects',
+
+      // System design: a collection of standalone programming exercises and projects.
+    },
+    {
+      id: 'bank-management-system',
+      title: 'Bank Management System',
+      category: 'C++',
+      description:
+        'A C++ banking application for account operations with file-based data storage.',
+      github: 'https://github.com/Sabtain-Dev/Bank-Management-System',
+
+      // System design: account operations -> banking logic -> file-based account storage.
+    },
+    {
+      id: 'inventory-management-system',
+      title: 'Inventory Management System',
+      category: 'C++',
+      description:
+        'A console inventory system with admin/user roles, product CRUD, sorting, linked lists, and file persistence.',
+      github: 'https://github.com/Sabtain-Dev/Inventory-Management-System',
+
+      // System design: role-based console UI -> product CRUD and sorting -> linked-list data -> file persistence.
+    },
+    {
+      id: 'food-delivery-system',
+      title: 'Food Delivery System',
+      category: 'C++',
+      description:
+        'A C++ food-ordering application with payment processing for restaurant orders.',
+      github: 'https://github.com/Sabtain-Dev/Food-Delivery-System',
+
+      // System design: customer order -> menu and order handling -> payment processing.
+    },
+    {
+      id: 'git-mastery',
+      title: 'Git Mastery',
+      category: 'PYTHON',
+      description:
+        'A sandbox repository for experimenting with Git and version-control workflows.',
+      github: 'https://github.com/Sabtain-Dev/Git-Mastery',
+
+      // System design: independent exercises demonstrate version-control workflows.
+    },
+    {
+      id: 'portfolio',
+      title: 'Portfolio Website',
+      category: 'JAVASCRIPT',
+      description:
+        'A personal portfolio website introducing the developer and their work.',
+      github: 'https://github.com/Sabtain-Dev/Portfolio',
+
+      // System design: portfolio UI -> profile, experience, skills, and project content.
+    },
+  ],
+
+  githubStats: {
+    username: 'Sabtain-Dev',
+  },
+
+  // Remove project IDs here to hide their cards; add IDs from projects to show them.
+  featuredProjectIds: [
+    'speech-to-text-pashto',
+    'multimodal-ai-detection',
+    'rag-chatbot',
+    // 'lumeluxe-e-commerce-store',
+    'e-commerce-website',
+    // 'a-star-visualizer',
+    // 'virtual-desktop-assistant',
+    // 'web-development',
+    // 'pytorch',
+    // 'tensorflow',
+    // 'artificial-intelligence',
+    // 'video-caption-generator',
+    // 'projects',
+    // 'bank-management-system',
+    // 'inventory-management-system',
+    // 'food-delivery-system',
+    // 'git-mastery',
+    // 'portfolio',
   ],
 
   skills: {

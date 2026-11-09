@@ -35,6 +35,8 @@ function ThreeDemo() {
   return (
     <div className="h-full w-full">
       <Canvas
+        tabIndex={0}
+        aria-label="Interactive 3D desktop computer. Drag to rotate or use the arrow keys."
         camera={{
           position: [0, 0, 9],
           fov: 35,
@@ -84,11 +86,15 @@ function ThreeDemo() {
         <OrbitControls
           makeDefault
           enableRotate
+          enableKeys
+          keyEvents
           enableZoom={false}
           enablePan={false}
           enableDamping
           dampingFactor={0.08}
           rotateSpeed={0.7}
+          autoRotate
+          autoRotateSpeed={0.75}
           minPolarAngle={Math.PI / 2}
           maxPolarAngle={Math.PI / 2}
           target={[0, 0, 0]}
