@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 const resumeUrl = portfolio.resume?.url;
 const showResumeButton = Boolean(resumeUrl && resumeUrl !== '#');
 
-function Hero() {
+function Hero({ onModelProgress }) {
   const heroRef = useRef(null);
   const downloadTimeoutRef = useRef(null);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -307,7 +307,7 @@ function Hero() {
               </div>
             }
           >
-            <ThreeDemo />
+            <ThreeDemo onModelProgress={onModelProgress} />
           </Suspense>
         </div>
       </div>
