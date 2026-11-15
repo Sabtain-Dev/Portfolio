@@ -68,36 +68,33 @@ function LoadingScreen({ progress, isExiting }) {
         <div className="portfolio-loader__grid" aria-hidden="true" />
         <div className="portfolio-loader__glow" aria-hidden="true" />
 
-        <div className="portfolio-loader__decor" aria-hidden="true">
-          <span className="portfolio-loader__orbit portfolio-loader__orbit--outer" />
-          <span className="portfolio-loader__orbit portfolio-loader__orbit--inner" />
-          <span className="portfolio-loader__orb portfolio-loader__orb--one" />
-          <span className="portfolio-loader__orb portfolio-loader__orb--two" />
-          <span className="portfolio-loader__orb portfolio-loader__orb--three" />
-          <span className="portfolio-loader__glass portfolio-loader__glass--left">
-            <span />
-            <span />
-            <span />
+        {/* Elliptical planet paths sit behind the box layout shown in the PDF. */}
+        <div className="portfolio-loader__solar-system" aria-hidden="true">
+          <span className="portfolio-loader__orbit portfolio-loader__orbit--one">
+            <i className="portfolio-loader__planet portfolio-loader__planet--one" />
           </span>
-          <span className="portfolio-loader__glass portfolio-loader__glass--right">
-            <span />
-            <span />
+          <span className="portfolio-loader__orbit portfolio-loader__orbit--two">
+            <i className="portfolio-loader__planet portfolio-loader__planet--two" />
+          </span>
+          <span className="portfolio-loader__orbit portfolio-loader__orbit--three">
+            <i className="portfolio-loader__planet portfolio-loader__planet--three" />
+          </span>
+          <span className="portfolio-loader__orbit portfolio-loader__orbit--four">
+            <i className="portfolio-loader__planet portfolio-loader__planet--four" />
           </span>
         </div>
 
-        <div className="portfolio-loader__content">
+        <div className="portfolio-loader__card">
           <div className="portfolio-loader__avatar-wrap">
             <div className="portfolio-loader__avatar">
               <img src={profileImage} alt="Muhammad Sabtain Khan" />
             </div>
             <span className="portfolio-loader__avatar-ring" />
+            <span className="portfolio-loader__avatar-orbit" aria-hidden="true" />
           </div>
 
           <div className="portfolio-loader__identity">
             <h1>Muhammad Sabtain Khan</h1>
-            <span className="portfolio-loader__percentage" aria-hidden="true">
-              {percentage}%
-            </span>
           </div>
 
           <div
@@ -111,8 +108,12 @@ function LoadingScreen({ progress, isExiting }) {
             <span style={{ transform: `scaleX(${progress / 100})` }} />
           </div>
 
+          <span className="portfolio-loader__percentage" aria-hidden="true">
+            {percentage}%
+          </span>
+
           <p className="portfolio-loader__caption" aria-hidden="true">
-            Preparing your experience
+            Prepare your experience
           </p>
         </div>
       </div>

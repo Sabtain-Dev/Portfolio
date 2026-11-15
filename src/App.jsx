@@ -12,6 +12,11 @@ import Projects from './sections/Projects';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
 
+const LOADER_EXIT_START_DELAY_MS = 180;
+const LOADER_CROSSFADE_DURATION_MS = 2500;
+const LOADER_REMOVE_DELAY_MS =
+  LOADER_EXIT_START_DELAY_MS + LOADER_CROSSFADE_DURATION_MS + 100;
+
 function App() {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [pageAssetsReady, setPageAssetsReady] = useState(false);
@@ -105,8 +110,15 @@ function App() {
       return undefined;
     }
 
-    const exitTimer = window.setTimeout(() => setIsExiting(true), 180);
-    const removeTimer = window.setTimeout(() => setIsLoading(false), 850);
+    // Keep the loader mounted until its full crossfade to the portfolio finishes.
+    const exitTimer = window.setTimeout(
+      () => setIsExiting(true),
+      LOADER_EXIT_START_DELAY_MS,
+    );
+    const removeTimer = window.setTimeout(
+      () => setIsLoading(false),
+      LOADER_REMOVE_DELAY_MS,
+    );
 
     return () => {
       window.clearTimeout(exitTimer);
