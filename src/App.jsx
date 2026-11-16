@@ -14,8 +14,7 @@ import Footer from './components/Footer';
 
 const LOADER_EXIT_START_DELAY_MS = 180;
 const LOADER_CROSSFADE_DURATION_MS = 2500;
-const LOADER_REMOVE_DELAY_MS =
-  LOADER_EXIT_START_DELAY_MS + LOADER_CROSSFADE_DURATION_MS + 100;
+const LOADER_REMOVE_DELAY_MS = LOADER_CROSSFADE_DURATION_MS + 100;
 
 function App() {
   const [loadingProgress, setLoadingProgress] = useState(0);
@@ -115,16 +114,23 @@ function App() {
       () => setIsExiting(true),
       LOADER_EXIT_START_DELAY_MS,
     );
+
+    return () => window.clearTimeout(exitTimer);
+  }, [loadingProgress]);
+
+  useEffect(() => {
+    if (!isExiting) {
+      return undefined;
+    }
+
+    // Let the exit state paint before starting the unmount timer on slower devices.
     const removeTimer = window.setTimeout(
       () => setIsLoading(false),
       LOADER_REMOVE_DELAY_MS,
     );
 
-    return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(removeTimer);
-    };
-  }, [loadingProgress]);
+    return () => window.clearTimeout(removeTimer);
+  }, [isExiting]);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#050505] text-white">

@@ -777,9 +777,13 @@ canvas {
     transition-duration: 0.01ms;
   }
 
-  .portfolio-loader__orbit,
   .portfolio-loader__avatar-orbit {
     animation: none;
+  }
+
+  /* Keep the solar system moving on reduced-motion devices, at a slower pace. */
+  .portfolio-loader__orbit {
+    animation-duration: 36s;
   }
 
   .portfolio-loader__track span {

@@ -1,6 +1,6 @@
 // src/data/portfolio.js
 
-import resumeUrl from './resume.pdf';
+import resumeUrl from './Sabtain_Khan_Resume.pdf';
 
 const portfolio = {
   profile: {
@@ -121,6 +121,17 @@ const portfolio = {
         'An e-commerce support chatbot with a CLI and FastAPI backend, using BGE embeddings, ChromaDB, and an LLM.',
       github: 'https://github.com/Sabtain-Dev/RAG-Chatbot',
       // System design: customer query -> FastAPI or CLI -> BGE embeddings + ChromaDB retrieval -> LLM response.
+    },
+    {
+      id: 'autonomous-job-application-agent',
+      title: 'Autonomous Job Application Agent',
+      category: 'PYTHON',
+      description:
+        'An AI-powered job application assistant built to automate job discovery, resume customization, and targeted application workflows.',
+      github: 'https://github.com/Shujaullah-Dev/Autonomous-Job-Application-Agent',
+      author: 'Shujaullah-Dev',
+      collaborator: 'Muhammad Sabtain Khan',
+      // System design: job search -> resume matching -> tailored applications -> workflow automation.
     },
     {
       id: 'lumeluxe-e-commerce-store',
@@ -264,8 +275,9 @@ const portfolio = {
     'speech-to-text-pashto',
     'multimodal-ai-detection',
     'rag-chatbot',
-    // 'lumeluxe-e-commerce-store',
+    'autonomous-job-application-agent',
     'e-commerce-website',
+    // 'lumeluxe-e-commerce-store',
     // 'a-star-visualizer',
     // 'virtual-desktop-assistant',
     // 'web-development',

@@ -11,9 +11,14 @@ import {
   useProgress,
 } from '@react-three/drei';
 
-function DesktopPCModel() {
+function DesktopPCModel({ onModelProgress }) {
   // Load the computer model and its textures.
   const { scene } = useGLTF('/desktop_pc/scene.gltf');
+
+  useEffect(() => {
+    // The model being ready is more reliable than the loader's final percentage.
+    onModelProgress(100);
+  }, [onModelProgress]);
 
   return (
     <Center>
@@ -91,7 +96,7 @@ function ThreeDemo({ onModelProgress }) {
 
         <Suspense fallback={null}>
           <Bounds fit clip observe margin={0.9}>
-            <DesktopPCModel />
+            <DesktopPCModel onModelProgress={onModelProgress} />
           </Bounds>
         </Suspense>
 
