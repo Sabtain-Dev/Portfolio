@@ -1,18 +1,24 @@
 // src/three/Threedemo.jsx
 
 
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import {
   Bounds,
   Center,
   OrbitControls,
   useGLTF,
+  useProgress,
 } from '@react-three/drei';
 
-function DesktopPCModel() {
+function DesktopPCModel({ onModelProgress }) {
   // Load the computer model and its textures.
   const { scene } = useGLTF('/desktop_pc/scene.gltf');
+
+  useEffect(() => {
+    // The model being ready is more reliable than the loader's final percentage.
+    onModelProgress(100);
+  }, [onModelProgress]);
 
   return (
     <Center>
@@ -31,7 +37,17 @@ function DesktopPCModel() {
   );
 }
 
-function ThreeDemo() {
+function LoadProgressReporter({ onProgress }) {
+  const { progress } = useProgress();
+
+  useEffect(() => {
+    onProgress(progress);
+  }, [onProgress, progress]);
+
+  return null;
+}
+
+function ThreeDemo({ onModelProgress }) {
   return (
     <div className="h-full w-full">
       <Canvas
@@ -54,6 +70,8 @@ function ThreeDemo() {
           gl.setClearColor('#000000', 0);
         }}
       >
+        <LoadProgressReporter onProgress={onModelProgress} />
+
         {/* Main lighting */}
         <ambientLight intensity={1.8} />
 
@@ -78,7 +96,7 @@ function ThreeDemo() {
 
         <Suspense fallback={null}>
           <Bounds fit clip observe margin={0.9}>
-            <DesktopPCModel />
+            <DesktopPCModel onModelProgress={onModelProgress} />
           </Bounds>
         </Suspense>
 
