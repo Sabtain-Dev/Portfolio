@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import profileImage from '../data/profile.png';
 
-function LoadingScreen({ progress, isExiting }) {
+function LoadingScreen({ progress, isExiting, loadingMessage }) {
   const percentage = Math.round(progress);
   const sceneRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -112,8 +112,12 @@ function LoadingScreen({ progress, isExiting }) {
             {percentage}%
           </span>
 
-          <p className="portfolio-loader__caption" aria-hidden="true">
-            Prepare your experience
+          <p
+            className="portfolio-loader__caption"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {loadingMessage}
           </p>
         </div>
       </div>

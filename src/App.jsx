@@ -28,6 +28,13 @@ function App() {
       ? 100
       : Math.min(95, 12 + modelProgress * 0.83)
     : 8;
+  const loadingMessage = !pageAssetsReady
+    ? modelProgress > 0 && modelProgress < 100
+      ? 'Loading portfolio images, fonts & 3D model'
+      : 'Loading portfolio images & fonts'
+    : modelProgress < 100
+      ? 'Loading 3D desktop model & textures'
+      : 'Finalizing portfolio';
 
   useEffect(() => {
     if (!isLoading) {
@@ -164,7 +171,11 @@ function App() {
       </div>
 
       {isLoading && (
-        <LoadingScreen progress={loadingProgress} isExiting={isExiting} />
+        <LoadingScreen
+          progress={loadingProgress}
+          isExiting={isExiting}
+          loadingMessage={loadingMessage}
+        />
       )}
     </div>
   );
