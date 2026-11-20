@@ -66,7 +66,7 @@ const skillIcons = {
   'MongoDB Atlas': siMongodb,
   'Hugging Face Spaces': siHuggingface,
   Netlify: siNetlify,
-  Superbase: siSupabase,
+  Supabase: siSupabase,
 };
 
 function normalizeSkillLabel(label) {

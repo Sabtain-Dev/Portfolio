@@ -736,6 +736,10 @@ canvas {
   max-width: 100%;
 }
 
+.hero-panel canvas {
+  touch-action: pan-y !important;
+}
+
 /* Mobile browser viewport support for the Hero section */
 .hero-viewport {
   min-height: 100vh;
