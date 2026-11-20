@@ -6,6 +6,7 @@
 A responsive, single-page portfolio for Muhammad Sabtain Khan, an AI Engineer and Full-Stack Developer. The site presents his profile, focus areas, skills, services, experience, featured projects, downloadable resume, and contact links.
 
 **Live repository:** <https://github.com/Sabtain-Dev/Portfolio>
+**Live Portfolio:** <https://sabtaindev.pages.dev/>
 
 ## Features
 
